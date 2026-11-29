@@ -26,15 +26,15 @@ latest_posts:
   enabled: false
 ---
 
-I'm Jacopo Zacchigna, a final-year Master's student in Data Science and Artificial Intelligence at the University of Trieste, focused on <a class="research-link" href="{{ '/projects/' | relative_url }}#Machine%20Learning">deep learning</a> and <a class="research-link" href="{{ '/projects/' | relative_url }}#Mechanistic%20Interpretability">mechanistic interpretability</a>.
+I'm Jacopo Zacchigna, a final-year master's student in Data Science and Artificial Intelligence at the University of Trieste. I'm interested in <a class="research-link" href="{{ '/projects/' | relative_url }}#Machine%20Learning">deep learning</a> and <a class="research-link" href="{{ '/projects/' | relative_url }}#Mechanistic%20Interpretability">mechanistic interpretability</a>.
 
-I study what language models represent internally and how those representations shape what they say and do. I'm open to research collaborations. <a href="mailto:{{ site.data.socials.email | encode_email }}">Get in touch</a>.
+I study how language models represent information from context and how that shapes what they say and do. If you'd like to work together, <a href="mailto:{{ site.data.socials.email | encode_email }}">get in touch</a>.
 
 ---
 
-I am a Research Visitor at UCL Linguistics, working with [Mario Giulianelli](https://glnmario.github.io/) and [Gabriele Sarti](https://gsarti.com/) on **white-box auditing of LLM agents** with [Parallax](https://parallx.ai/), supported by a [BlueDot Impact grant](https://bluedot.org/grants/rapid).
+I'm a Research Visitor at UCL Linguistics, where I work with [Mario Giulianelli](https://glnmario.github.io/) and [Gabriele Sarti](https://gsarti.com/) on **white-box auditing of LLM agents** with [Parallax](https://parallx.ai/), supported by a [BlueDot Impact grant](https://bluedot.org/grants/rapid).
 
-Previously, I was a [SPAR](https://sparai.org) Research Fellow (Feb–May 2026), where I worked on [Implicit Personalization]({% link _projects/01_implicit_personalization.md %}) and studied internal user representations in LLMs (persona vectors). See <a class="featured-link" href="{{ '/projects/' | relative_url }}">my projects</a> for more.
+As a [SPAR](https://sparai.org) Research Fellow (Feb–May 2026), I worked on [Implicit Personalization]({% link _projects/01_implicit_personalization.md %}), using persona vectors to probe how LLMs represent user traits across realistic synthetic personas.
 
 ---
 
