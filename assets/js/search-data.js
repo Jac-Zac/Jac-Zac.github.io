@@ -58,7 +58,7 @@ ninja.data = [{
               window.location.href = "/projects/04_self_attention_kernels/";
             },},{id: "projects-lora-amp-dora-in-tinygrad",
           title: 'LoRA &amp;amp; DoRA in TinyGrad',
-          description: "From-scratch Low-Rank Adaptation and Weight-Decomposed LoRA implemented in TinyGrad",
+          description: "A from-scratch LoRA implementation and a DoRA prototype for tinygrad linear layers",
           section: "Projects",handler: () => {
               window.location.href = "/projects/05_lora_tinygrad/";
             },},{id: "projects-ga-for-neural-network-pruning",
