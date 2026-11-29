@@ -2,7 +2,7 @@
 layout: page
 title: Self-Attention Kernels
 math: true
-description: Optimized causal multi-head self-attention in CUDA, OpenMP, and SIMD, reaching 1.09× naive PyTorch on A100
+description: Causal self-attention kernels in CUDA, OpenMP, and SIMD, with 94× OpenMP speedup from 1 to 128 threads
 img: assets/img/sak_benchmark_strong_scaling.png
 thumbnail_padded: true
 importance: 1
