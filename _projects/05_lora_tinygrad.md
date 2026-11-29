@@ -18,7 +18,7 @@ I implemented **LoRA** (Low-Rank Adaptation) and prototyped **DoRA** (Weight-Dec
 
 LoRA keeps the pretrained weight matrix frozen and learns a low-rank update as the product of two smaller matrices. The learned update can be merged into the original weights before inference.
 
-{% include figure.liquid path="assets/img/lora_linear_transformation.png" class="img-fluid rounded z-depth-1 d-block mx-auto my-3" max-width="596px" sizes="(min-width: 630px) 596px, 95vw" alt="Slide comparing a full-rank weight matrix with two low-rank factors" %}
+{% include figure.liquid path="assets/img/lora_linear_transformation.png" class="img-fluid rounded z-depth-1 d-block mx-auto my-3" max-width="596px" sizes="(min-width: 630px) 596px, 95vw" alt="Slide comparing a full-rank weight matrix with two low-rank factors" zoomable=true zoom_original=true %}
 
 DoRA separates a weight matrix into magnitude and direction. My prototype adds a low-rank update to the direction and rescales the output. It omits renormalizing the updated direction, which is part of [the published DoRA method](https://arxiv.org/abs/2402.09353).
 

@@ -53,6 +53,6 @@ Shared-memory tiling in v5 increased runtime from 142 ms to 160 ms at sequence l
 
 In a separate Nsight Compute run of v3 on an **RTX 3060 Laptop GPU**, the global-memory load for V accounted for **26% of attributed stalls**. The profiling report gives an L1 hit rate of about **37%**, consistent with limited reuse of K and V in this kernel.
 
-{% include figure.liquid path="assets/img/sak_v3_nsight.png" class="img-fluid rounded z-depth-1 my-3" alt="Nsight Compute screenshot showing the global-memory load for V in the v3 kernel on an RTX 3060 Laptop GPU" zoomable=true %}
+{% include figure.liquid path="assets/img/sak_v3_nsight.png" class="img-fluid rounded z-depth-1 my-3" alt="Nsight Compute screenshot showing the global-memory load for V in the v3 kernel on an RTX 3060 Laptop GPU" zoomable=true zoom_original=true %}
 
 On the A100, fused SDPA is about **4.7× faster than v4.6**. Those timings used FP32 with TF32 disabled. Fusing more work across queries and increasing reuse of K and V are potential ways to narrow the gap.

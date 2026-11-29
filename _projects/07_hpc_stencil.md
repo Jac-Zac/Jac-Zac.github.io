@@ -14,7 +14,7 @@ A 5-point stencil solver for 2D heat diffusion, written in C and parallelized wi
 
 {% include project_actions.liquid %}
 
-{% include figure.liquid path="assets/img/hpc_stencil_simulation.gif" class="img-fluid rounded z-depth-1 d-block mx-auto my-3" sizes="(min-width: 675px) 640px, 95vw" max-width="640px" alt="Five heat sources diffusing on a 2D grid with periodic, wrap-around boundaries" %}
+{% include figure.liquid path="assets/img/hpc_stencil_simulation.webp" class="img-fluid rounded z-depth-1 d-block mx-auto my-3" max-width="640px" alt="Five heat sources diffusing on a 2D grid with periodic, wrap-around boundaries" avoid_scaling=true %}
 
 _Five sources diffusing with periodic boundaries: heat leaving one edge re-enters the opposite side._
 
