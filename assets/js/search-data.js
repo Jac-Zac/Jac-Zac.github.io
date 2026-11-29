@@ -53,7 +53,7 @@ ninja.data = [{
               window.location.href = "/projects/03_bayesianflow/";
             },},{id: "projects-self-attention-kernels",
           title: 'Self-Attention Kernels',
-          description: "Optimized causal multi-head self-attention in CUDA, OpenMP, and SIMD, reaching 1.09× naive PyTorch on A100",
+          description: "Causal self-attention kernels in CUDA, OpenMP, and SIMD, with 94× OpenMP speedup from 1 to 128 threads",
           section: "Projects",handler: () => {
               window.location.href = "/projects/04_self_attention_kernels/";
             },},{id: "projects-lora-amp-dora-in-tinygrad",
