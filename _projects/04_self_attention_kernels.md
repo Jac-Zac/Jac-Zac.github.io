@@ -3,7 +3,7 @@ layout: page
 title: Self-Attention Kernels
 math: true
 description: Optimized causal multi-head self-attention in CUDA, OpenMP, and SIMD, reaching 1.09× naive PyTorch on A100
-img: assets/img/attention_mechanism.png
+img: assets/img/sak_benchmark_strong_scaling.png
 thumbnail_padded: true
 importance: 1
 category: HPC
