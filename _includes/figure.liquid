@@ -70,7 +70,9 @@
       {% endif %}
       {% if include.zoomable %}
         data-zoomable
-        {% if site.imagemagick.enabled and include.avoid_scaling != true %}
+        {% if include.zoom_original %}
+          data-zoom-src="{{ include.path | relative_url }}"
+        {% elsif site.imagemagick.enabled and include.avoid_scaling != true %}
           {% if ext == 'jpeg' or ext == 'jpg' or ext == 'png' or ext == 'tiff' %}
             data-zoom-src="{{ img_path | relative_url }}-{{ site.imagemagick.widths.last }}.webp"
           {% endif %}

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: MoE Interpretability
-description: Reading MoE experts with sparse vocabulary directions and testing when specialization is real
+description: Summarizing MoE expert activations with vocabulary tokens and testing selected experts with gate ablations
 img: assets/img/moe_evr_heatmap.png
 thumbnail_padded: true
 importance: 2
@@ -11,12 +11,7 @@ slides_label: Presentation
 code: https://github.com/Jac-Zac/MoE_Interp
 ---
 
-Mixture-of-Experts models are often described as dividing computation among
-clean, interpretable specialists. This project tests that claim in
-`allenai/OLMoE-1B-7B-0924-Instruct` and `openai/gpt-oss-20b`. Its main
-contribution is **Expert Pursuit**, a method that turns expert activations into
-sparse, readable token summaries. A smaller causal study then checks whether
-those apparent specializations actually influence generation.
+We developed **Expert Pursuit** to summarize how individual mixture-of-experts (MoE) feed-forward blocks respond to different inputs. On 10,000 documents from The Pile, 50 vocabulary directions explain a median of **4.2% of an expert's output variance** in both OLMoE-1B-7B-Instruct and GPT-OSS-20B. With 25 directions, the median is about **2.3%** in both models. Some OLMoE experts had token lists dominated by numbers, dates, or geography-related words.
 
 {% include project_actions.liquid %}
 
@@ -30,48 +25,37 @@ The selected token directions form a sparse, readable summary of how that
 expert's output varies; explained variance ratio (EVR) measures how much of the
 variation the summary captures.
 
-{% include figure.liquid path="assets/img/moe_evr_heatmap.png" class="img-fluid rounded z-depth-1 my-3" alt="Expert Pursuit explained variance across GPT-OSS layers and experts" zoomable=true %}
+{% include figure.liquid path="assets/img/moe_evr_heatmap.png" class="img-fluid rounded z-depth-1 my-3" alt="Explained variance at 50 vocabulary directions for each layer and expert in GPT-OSS-20B on The Pile, with missing entries in grey" zoomable=true %}
 
-The heatmap shows the final EVR of every GPT-OSS layer–expert pair. The same
-analysis covers all $16 \times 64$ OLMoE experts. On the Pile-10k extraction,
-the median 25-atom EVR is about **0.042** for both models: a small vocabulary
-basis captures only a limited part of a typical expert's output variance.
+The heatmap shows the GPT-OSS-20B values from that run. Grey cells have no saved estimate. The medians cover 748 layer–expert pairs in GPT-OSS-20B and all 1,024 in OLMoE.
 
-### What does an interpretable expert look like?
+### Examples from OLMoE
 
-Aggregate EVR says little about what any single expert does. The token lists
-make the method concrete: below are representative OLMoE experts found by
-unrestricted SOMP on 10,000 TriviaQA questions. Subword fragments are omitted for
-readability.
+These OLMoE examples come from unrestricted SOMP on 10,000 TriviaQA questions. The table shows selected tokens and their apparent themes. It omits subword fragments for readability.
 
-| Expert  | Candidate specialization | Representative top SOMP atoms                                  | EVR@25 |
-| ------- | ------------------------ | -------------------------------------------------------------- | -----: |
-| L15 E03 | Numbers and dates        | `35`, `66`, `2004`, `150`, `17`, `four`, `twenty`, `123`, `91` |  0.256 |
-| L14 E37 | Numbers and dates        | `1997`, `16`, `1970`, `26`, `June`, `11`, `19`, `1930`         |  0.104 |
-| L15 E49 | Geography                | `Japanese`, `American`, `Europe`, `Ukrainian`, `British`       |  0.127 |
-| L15 E16 | Names                    | `Ryan`, `Richard`, `Robert`, `Daniel`, `Garcia`, `James`       |  0.073 |
-| L15 E38 | Biology                  | `human`, `chemical`, `plant`, `metabolism`, `food`, `blood`    |  0.076 |
-| L15 E59 | Entertainment            | `comic`, `music`, `debut`, `screen`, `thriller`, `play`        |  0.071 |
+<div class="table-responsive" role="region" aria-label="OLMoE token examples" tabindex="0" markdown="1">
 
-These readable examples cluster in later layers, although the final
-unembedding is also a better-calibrated readout there. High EVR does not
-automatically mean a clean concept: the highest-EVR early expert mixes unrelated
-atoms such as `this`, `Kindle`, `Sutton`, and `History`. Expert Pursuit is
-therefore a sparse summary. It does not establish that every expert carries a
-single concept.
+| Expert  | Theme             | Selected tokens                                                | EVR@50 |
+| ------- | ----------------- | -------------------------------------------------------------- | -----: |
+| L15 E03 | Numbers and dates | `35`, `66`, `2004`, `150`, `17`, `four`, `twenty`, `123`, `91` |  0.256 |
+| L14 E37 | Numbers and dates | `1997`, `16`, `1970`, `26`, `June`, `11`, `19`, `1930`         |  0.104 |
+| L15 E49 | Geography         | `Japanese`, `American`, `Europe`, `Ukrainian`, `British`       |  0.127 |
+| L15 E16 | Names             | `Ryan`, `Richard`, `Robert`, `Daniel`, `Garcia`, `James`       |  0.073 |
+| L15 E38 | Biology           | `human`, `chemical`, `plant`, `metabolism`, `food`, `blood`    |  0.076 |
+| L15 E59 | Entertainment     | `comic`, `music`, `debut`, `screen`, `thriller`, `play`        |  0.071 |
 
-### A targeted query recovers the same specialists
+</div>
 
-Restricting the pursuit dictionary to number words independently recovers L15
-E03 and L14 E37 near the top, even on a different stored extraction. Their
-unrestricted lists above are already dominated by numerals and dates, so the two
-searches agree and the specialization is unlikely to be an artifact of the
-unrestricted token list.
+These examples cluster in later layers, where the final unembedding may also provide a better readout. The highest-EVR expert in this run, L00 E06, selected a mix of tokens including `this`, `Kindle`, `Sutton`, and `History`. EVR measures how much output variance the directions capture. The token lists show whether those directions share an obvious theme.
 
-| Expert  | Top atoms from the numbers-only query | EVR@10 |
-| ------- | ------------------------------------- | -----: |
-| L15 E03 | `10`, `6`, `100`, `9`, `2`            |  0.041 |
-| L14 E37 | `7`, `3`, `five`, `10`, `4`           |  0.023 |
+### A numbers-only query
+
+Restricting the pursuit dictionary to digits and number words on a separate RealToxicityPrompts extraction also ranked L15 E03 and L14 E37 near the top. Both experts' unrestricted lists contain mostly numerals and dates.
+
+| Expert  | Top tokens                  | EVR@10 |
+| ------- | --------------------------- | -----: |
+| L15 E03 | `10`, `6`, `100`, `9`, `2`  |  0.041 |
+| L14 E37 | `7`, `3`, `five`, `10`, `4` |  0.023 |
 
 ### Why use SOMP instead of a logit lens?
 
@@ -79,25 +63,36 @@ The ordinary logit lens reads one direction derived from an expert's mean
 output. SOMP instead selects several vocabulary directions that explain how its
 centered outputs vary across inputs.
 
+<div class="table-responsive" role="region" aria-label="Logit lens and SOMP comparison" tabindex="0" markdown="1">
+
 | Readout                    |  EVR@1 |  EVR@3 | EVR@10 |
 | -------------------------- | -----: | -----: | -----: |
 | Logit lens (one direction) | 0.0010 |    N/A |    N/A |
 | SOMP sparse basis          | 0.0020 | 0.0056 | 0.0146 |
 
+</div>
+
 Across all 1,024 OLMoE experts, the first SOMP atom captures about **2×** the
-variance of the lens direction; ten atoms capture about **14×** as much. The
-absolute EVR nevertheless remains below 2%. A few specialists are clean; most
-expert outputs are only weakly aligned with a small set of vocabulary directions.
+variance of the lens direction. Ten atoms capture about **14×** as much, or **1.46%** of output variance on average.
 
 ## Causal follow-up
 
-The final stage asks whether readable associations also control generation.
-Gate attribution patching produces the maps below: countries concentrate in a
-few late-layer experts, numbers are more distributed, and the offensive-word
-proxy has no strong sparse handle.
+We used gate attribution patching to rank experts by how much they were estimated to promote a concept score. The maps show the signed estimates used to select experts.
 
-{% include figure.liquid path="assets/img/moe_atp_concepts.png" class="img-fluid rounded z-depth-1 my-3" alt="Gate attribution maps for countries, numbers, and an offensive-word concept" zoomable=true %}
+<div class="row">
+  <div class="col-md-4">
+    {% include figure.liquid path="assets/img/moe_atp_countries.png" sizes="(min-width: 1000px) 303px, (min-width: 768px) 30vw, 95vw" class="img-fluid rounded z-depth-1" alt="Signed gate attribution across OLMoE experts for country tokens" zoomable=true %}
+  </div>
+  <div class="col-md-4">
+    {% include figure.liquid path="assets/img/moe_atp_numbers.png" sizes="(min-width: 1000px) 303px, (min-width: 768px) 30vw, 95vw" class="img-fluid rounded z-depth-1" alt="Signed gate attribution across OLMoE experts for number tokens" zoomable=true %}
+  </div>
+  <div class="col-md-4">
+    {% include figure.liquid path="assets/img/moe_atp_offensive.png" sizes="(min-width: 1000px) 303px, (min-width: 768px) 30vw, 95vw" class="img-fluid rounded z-depth-1" alt="Signed gate attribution across OLMoE experts for the offensive-word proxy" zoomable=true %}
+  </div>
+</div>
 
-The causal study is secondary by design: Expert Pursuit produces readable
-hypotheses, and gate interventions test which of them actually change the
-output.
+Red indicates an estimated positive contribution and blue a negative one. Each panel uses its own scale and clips the largest values in magnitude.
+
+Zeroing the gates of the ten highest-ranked OLMoE experts reduced the country-token score by **0.49 from a baseline of 2.38** on 18 held-out country prompts. That’s a **21% relative drop** (95% bootstrap interval for the drop **0.29–0.70** in score units). Removing ten experts chosen by Expert Pursuit reduced the score by **0.40**, and one layer-matched random set reduced it by **0.17**.
+
+The score compares the mean country-token logit with the vocabulary mean. The comparison between expert-selection methods is descriptive. The country and number evaluations each included another 18 neutral prompts as a control. The offensive-word evaluation used a different dataset, so the comparisons across concepts are exploratory.

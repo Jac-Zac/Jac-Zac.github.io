@@ -28,7 +28,7 @@ latest_posts:
 
 I'm Jacopo Zacchigna, a final-year Master's student in Data Science and Artificial Intelligence at the University of Trieste, focused on <a class="research-link" href="{{ '/projects/' | relative_url }}#Machine%20Learning">deep learning</a> and <a class="research-link" href="{{ '/projects/' | relative_url }}#Mechanistic%20Interpretability">mechanistic interpretability</a>.
 
-I want to understand _how_ LLMs work internally and how we can use that knowledge to build **better** and **safer** systems for the future. I'm open to research collaborations. <a href="mailto:{{ site.data.socials.email | encode_email }}">Reach out</a>.
+I study what language models represent internally and how those representations shape what they say and do. I'm open to research collaborations. <a href="mailto:{{ site.data.socials.email | encode_email }}">Get in touch</a>.
 
 ---
 

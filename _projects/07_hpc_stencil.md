@@ -14,7 +14,7 @@ A 5-point stencil solver for 2D heat diffusion, written in C and parallelized wi
 
 {% include project_actions.liquid %}
 
-{% include figure.liquid path="assets/img/hpc_stencil_simulation.gif" class="img-fluid rounded z-depth-1 my-3" alt="Five heat sources diffusing on a 2D grid with periodic, wrap-around boundaries" %}
+{% include figure.liquid path="assets/img/hpc_stencil_simulation.gif" class="img-fluid rounded z-depth-1 d-block mx-auto my-3" sizes="(min-width: 675px) 640px, 95vw" max-width="640px" alt="Five heat sources diffusing on a 2D grid with periodic, wrap-around boundaries" %}
 
 _Five sources diffusing with periodic boundaries: heat leaving one edge re-enters the opposite side._
 
@@ -22,8 +22,8 @@ _Five sources diffusing with periodic boundaries: heat leaving one edge re-enter
 | ------------------ | ---------------------------------------------------------- |
 | Single-core tuning | ~43% from loop hoisting, ~33% from non-temporal stores     |
 | OpenMP (1 node)    | ~27× at 112 threads; `spread` ≈ 2.2× `close` at 32 threads |
-| MPI strong scaling | 16.76× over 16 nodes (3 to 48 tasks)                       |
-| MPI weak scaling   | ~100% efficiency out to 48 tasks                           |
+| MPI strong scaling | 16.76× going from 1 to 16 nodes (3 to 48 MPI ranks)        |
+| MPI weak scaling   | ~100% efficiency out to 48 ranks                           |
 
 ## Single-thread optimization
 
@@ -42,11 +42,11 @@ Thread binding then dominates, structured by the node's 8 NUMA regions. On one 1
 
 ## MPI
 
-The grid is decomposed into per-process blocks, each framed by a one-cell halo of ghost cells holding the neighbours' edges. Halos are exchanged each step with non-blocking `MPI_Isend` / `MPI_Irecv`, and computation overlaps communication: each process updates its interior while the halos are in flight, then calls `MPI_Waitall` and updates the borders once the data arrives. Communication stays a small fraction of runtime and decreases as nodes are added.
+The grid is decomposed into per-process blocks, each framed by a one-cell halo of ghost cells holding the neighbours' edges. Each process starts a non-blocking halo exchange, updates its interior, then waits for the data it needs to update the borders. Across the runs, the maximum communication time over ranks is much lower than the maximum computation time. It is **2.26 s at 3 ranks**, peaks at **4.68 s at 6 ranks**, and falls to **0.72 s at 48 ranks**.
 
-{% include figure.liquid path="assets/img/hpc_mpi_time_breakdown.png" class="img-fluid rounded z-depth-1 my-3" alt="MPI time breakdown: computation dominates, communication stays small and decreases with task count" zoomable=true %}
+{% include figure.liquid path="assets/img/hpc_mpi_time_breakdown.png" class="img-fluid rounded z-depth-1 my-3" alt="Maximum per-rank computation and communication times for each MPI run" zoomable=true caption="Computation and communication times are maximized separately over ranks. The two values can come from different ranks." %}
 
-Strong scaling (50,000² grid, 1000 iterations, 3 tasks per node, 8 threads per task) reaches 16.76× across 16 nodes, slightly above ideal: spreading the fixed problem over more nodes shrinks each rank's working set and adds aggregate memory bandwidth, so the kernel becomes less memory-bound as it scales. Smaller grids would fit cache entirely and run much faster, but that regime does not represent the large systems this targets. Weak scaling holds ~100% efficiency out to 48 tasks.
+With a 50,000 × 50,000 grid and 1,000 iterations, **16 nodes run 16.76× faster than one node**, using three MPI ranks per node and eight threads per rank. The smaller working set per rank and higher aggregate memory bandwidth may account for the slight gain above linear scaling. Weak-scaling efficiency stays near 100% through 48 ranks.
 
 <div class="row">
 <div class="col-sm-6 mt-3 mt-md-0">
@@ -59,4 +59,4 @@ Strong scaling (50,000² grid, 1000 iterations, 3 tasks per node, 8 threads per 
 
 ## Closing remarks
 
-Profile-guided optimization and huge pages were tested without benefit (cluster TLB miss rates are already low). MPI Cartesian topology, temporal blocking, and `MPI_Waitsome` on borders remain as future work. Every number above was measured on the hardware it describes.
+Profile-guided optimization and huge pages gave no measurable benefit in these runs.

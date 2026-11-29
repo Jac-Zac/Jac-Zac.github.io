@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Implicit Personalization
-description: Detecting and attributing the user models that LLMs build implicitly during conversation
+description: Probing how language models represent user attributes and testing whether steering changes their answers
 img: assets/img/implicit_personalization.png
 thumbnail_padded: true
 importance: 1
@@ -20,17 +20,17 @@ slides_label: Lightning talk slides
 
 I worked on persona-vector extraction and probing, and built a web interface for running steering experiments and inspecting the vectors.
 
-Linear probes on Gemma-3-27B recovered residence at age 16 with **97.2% balanced accuracy across 10 classes**. In separate pilot experiments on the same model, ActAdd changed the probability of the persona-consistent answer by at most **3 percentage points** in the reported no-context setting.
+We averaged Gemma-3-27B-IT's answer-token activations across questions with a synthetic biography in the prompt. A linear probe predicted residence at age 16 across 10 categories, reaching **97.2% balanced accuracy** at the best-performing layer on a stratified 80/20 split. In a separate steering pilot without biographies in the prompt, the largest reported shift for this model was a **3 percentage-point decrease** in the probability of the persona-consistent answer for the group with a high school education or less.
 
 ## Codebases
 
-**`persona-data`**: Dataset utilities for **SynthPersona**: 1,000 synthetic personas and approximately 788,000 QA pairs (explicit + implicit, FRQ + MCQ) covering a range of demographic and ideological profiles. Released on the [HF Hub](https://huggingface.co/datasets/implicit-personalization/synth-persona) with leakage-aware train/test splits.
+**`persona-data`** loads [SynthPersona](https://huggingface.co/datasets/implicit-personalization/synth-persona), a dataset with 1,000 synthetic personas and about 788,000 question–answer pairs in free-response and multiple-choice formats. The release includes IDs linking related questions so users can keep them together when constructing train and test splits.
 
-{% include figure.liquid path="assets/img/persona_vector_extraction.png" class="img-fluid rounded z-depth-1 my-3" alt="SynthPersona dataset overview" zoomable=true %}
+{% include figure.liquid path="assets/img/persona_vector_extraction.png" class="img-fluid rounded z-depth-1 my-3" alt="How synthetic persona biographies and interview records are used to construct explicit and implicit questions" zoomable=true zoom_original=true %}
 
 **`persona-vectors`**: Extract per-persona hidden-state directions from LLMs (e.g. Gemma-3-27B-IT) using `nnsight` / `nnterp`, then use them for probing, PCA / UMAP analysis, and inference-time steering. Extracted vectors released on the Hub: [synth-persona-vectors](https://huggingface.co/datasets/implicit-personalization/synth-persona-vectors).
 
-{% include figure.liquid path="assets/img/what_are_rich_persona_vectors.png" class="img-fluid rounded z-depth-1 my-3" alt="What are rich persona vectors" zoomable=true %}
+{% include figure.liquid path="assets/img/what_are_rich_persona_vectors.png" class="img-fluid rounded z-depth-1 my-3" alt="Persona vectors are computed by averaging answer-token activations across questions under biography or template conditioning" zoomable=true zoom_original=true %}
 
 **`persona-ui`**: A Streamlit app on [HF Spaces](https://huggingface.co/spaces/implicit-personalization/persona-ui) for chatting with persona-steered models, running extraction, training probes, and viewing the projections.
 
