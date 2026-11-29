@@ -28,13 +28,13 @@ latest_posts:
 
 I'm Jacopo Zacchigna, a final-year master's student in Data Science and Artificial Intelligence at the University of Trieste. I'm interested in <a class="research-link" href="{{ '/projects/' | relative_url }}#Machine%20Learning">deep learning</a> and <a class="research-link" href="{{ '/projects/' | relative_url }}#Mechanistic%20Interpretability">mechanistic interpretability</a>.
 
-I study how language models represent information from context and how that shapes what they say and do. If you'd like to work together, <a href="mailto:{{ site.data.socials.email | encode_email }}">get in touch</a>.
+I study how language models represent the information they're given and how that shapes their decisions. If you'd like to work together, <a href="mailto:{{ site.data.socials.email | encode_email }}">get in touch</a>.
 
 ---
 
-I'm a Research Visitor at UCL Linguistics, where I work with [Mario Giulianelli](https://glnmario.github.io/) and [Gabriele Sarti](https://gsarti.com/) on **white-box auditing of LLM agents** with [Parallax](https://parallx.ai/), supported by a [BlueDot Impact grant](https://bluedot.org/grants/rapid).
+I'm a Research Visitor at UCL Linguistics, where I work with [Mario Giulianelli](https://glnmario.github.io/) and [Gabriele Sarti](https://gsarti.com/) on **white-box auditing of LLM agents** with [Parallax](https://parallx.ai/), supported by a [BlueDot Impact grant](https://bluedot.org/grants/rapid). I built tools that let us replay an agent's decisions and study what it infers as it explores a simulated network.
 
-As a [SPAR](https://sparai.org) Research Fellow (Feb–May 2026), I worked on [Implicit Personalization]({% link _projects/01_implicit_personalization.md %}), using persona vectors to probe how LLMs represent user traits across realistic synthetic personas.
+As a [SPAR](https://sparai.org) Research Fellow (Feb–May 2026), I worked on [Implicit Personalization]({% link _projects/01_implicit_personalization.md %}), using persona vectors to study how LLMs represent user traits across _realistic_ synthetic personas.
 
 ---
 
