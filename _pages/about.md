@@ -26,11 +26,13 @@ latest_posts:
   enabled: false
 ---
 
-I'm a final-year master's student in Data Science and Artificial Intelligence at the University of Trieste. I use <a class="research-link" href="{{ '/projects/' | relative_url }}#Mechanistic%20Interpretability">mechanistic interpretability</a> to study what language models infer from the information they get. If you'd like to work together, <a href="mailto:{{ site.data.socials.email | encode_email }}">get in touch</a>.
+I'm Jacopo Zacchigna, a final-year master's student in Data Science and Artificial Intelligence at the University of Trieste. I'm interested in <a class="research-link" href="{{ '/projects/' | relative_url }}#Machine%20Learning">deep learning</a> and <a class="research-link" href="{{ '/projects/' | relative_url }}#Mechanistic%20Interpretability">mechanistic interpretability</a>.
+
+I study how language models represent beliefs and goals in their activations. If you'd like to work together, <a href="mailto:{{ site.data.socials.email | encode_email }}">get in touch</a>.
 
 ---
 
-As a [Parallax](https://parallx.ai/) Research Fellow and a visitor at UCL Linguistics, I work with [Mario Giulianelli](https://glnmario.github.io/) and [Gabriele Sarti](https://gsarti.com/) on auditing language model agents. I built a viewer that replays each decision and compares what the agent saw with the hidden state of the simulated network. In a separate bandit experiment, I compare agents' forecasts with Bayesian estimates and test whether model activations help predict those forecasts. A [BlueDot Impact grant](https://bluedot.org/grants/rapid) supports our work on agent beliefs.
+As a [Parallax](https://parallx.ai/) Research Fellow and a visitor at UCL Linguistics, I work with [Mario Giulianelli](https://glnmario.github.io/) and [Gabriele Sarti](https://gsarti.com/) to infer what language model agents believe about hidden properties of a simulated computer network. A [BlueDot Impact grant](https://bluedot.org/grants/rapid) supports this work.
 
 During my [SPAR](https://sparai.org) fellowship, I worked on [Implicit Personalization]({% link _projects/01_implicit_personalization.md %}), testing which user traits I could recover from model activations after the model read a synthetic biography.
 

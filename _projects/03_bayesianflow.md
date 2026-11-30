@@ -4,7 +4,7 @@ title: BayesianFlow
 description: A flow-matching prototype for estimating pixel-level uncertainty in generated images
 img: assets/img/bayesianflow.png
 thumbnail_padded: true
-importance: 1
+importance: 2
 category: Machine Learning
 code: https://github.com/Jac-Zac/BayesianFlow
 slides: https://canva.link/vteuehldupg5bv3

@@ -4,7 +4,7 @@ title: GA for Neural Network Pruning
 description: Comparing ways to prune whole neurons from a Fashion-MNIST classifier without retraining
 img: assets/img/ga_pruning.png
 thumbnail_padded: true
-importance: 2
+importance: 1
 category: Machine Learning
 code: https://github.com/Jac-Zac/GA_Pruning
 report: https://jac-zac.github.io/GA_Pruning/
