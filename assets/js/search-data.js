@@ -11,21 +11,21 @@ ninja.data = [{
     },
   },{id: "nav-projects",
           title: "Projects",
-          description: "Selected research projects in mechanistic interpretability, machine learning, deep learning, and high-performance computing.",
+          description: "My work on language model interpretability, machine learning, and high-performance computing.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
           },
         },{id: "nav-publications",
           title: "Publications",
-          description: "My peer-reviewed publications, with abstracts, full text, code, and citation details.",
+          description: "Peer-reviewed papers with links to the full text and code.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
           },
         },{id: "nav-cv",
           title: "CV",
-          description: "My curriculum vitae, including research, experience, education, publications, projects, and technical skills.",
+          description: "Research, education, and professional experience.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
@@ -33,8 +33,8 @@ ninja.data = [{
         },{id: "news-my-team-jsr-placed-3rd-in-the-black-box-track-of-aletheia-s-quest-an-ai-lie-detection-competition-slides",
           title: 'My team, JSR, placed 3rd in the black-box track of Aletheia’s Quest, an...',
           description: "",
-          section: "News",},{id: "news-awarded-a-6-000-bluedot-impact-rapid-grant-to-develop-and-test-methods-for-auditing-llm-agents-knowledge-and-beliefs-in-a-partially-observed-cybersecurity-environment",
-          title: 'Awarded a $6,000 BlueDot Impact Rapid Grant to develop and test methods for...',
+          section: "News",},{id: "news-a-6-000-bluedot-impact-rapid-grant-supports-our-work-on-auditing-what-language-model-agents-infer-in-a-cybersecurity-simulation-where-they-can-only-see-part-of-the-network",
+          title: 'A $6,000 BlueDot Impact Rapid Grant supports our work on auditing what language...',
           description: "",
           section: "News",},{id: "projects-implicit-personalization",
           title: 'Implicit Personalization',
@@ -43,7 +43,7 @@ ninja.data = [{
               window.location.href = "/projects/01_implicit_personalization/";
             },},{id: "projects-moe-interpretability",
           title: 'MoE Interpretability',
-          description: "Using vocabulary tokens to summarize mixture-of-experts outputs and testing candidate experts by zeroing their routing weights",
+          description: "Summarizing expert outputs with vocabulary tokens and measuring what changes when experts are disabled",
           section: "Projects",handler: () => {
               window.location.href = "/projects/02_moe_interpretability/";
             },},{id: "projects-bayesianflow",
@@ -63,7 +63,7 @@ ninja.data = [{
               window.location.href = "/projects/05_lora_tinygrad/";
             },},{id: "projects-ga-for-neural-network-pruning",
           title: 'GA for Neural Network Pruning',
-          description: "Comparing ways to prune whole neurons from a FashionMNIST classifier without retraining",
+          description: "Comparing ways to prune whole neurons from a Fashion-MNIST classifier without retraining",
           section: "Projects",handler: () => {
               window.location.href = "/projects/06_genetic_pruning/";
             },},{id: "projects-parallel-heat-stencil",
