@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-description: Jacopo Zacchigna is a Data Science and AI master's student and AI researcher at the University of Trieste, focused on mechanistic interpretability and safer language models.
+description: Jacopo Zacchigna is a Data Science & AI master's student at the University of Trieste and a Research Visitor at UCL Linguistics working on mechanistic interpretability.
 subtitle: >
   Master's student in Data Science & AI · Research Visitor at UCL Linguistics
 
@@ -26,15 +26,13 @@ latest_posts:
   enabled: false
 ---
 
-I'm Jacopo Zacchigna, a final-year master's student in Data Science and Artificial Intelligence at the University of Trieste. I'm interested in <a class="research-link" href="{{ '/projects/' | relative_url }}#Machine%20Learning">deep learning</a> and <a class="research-link" href="{{ '/projects/' | relative_url }}#Mechanistic%20Interpretability">mechanistic interpretability</a>.
-
-I study how language models represent the information they're given and how that shapes their decisions. If you'd like to work together, <a href="mailto:{{ site.data.socials.email | encode_email }}">get in touch</a>.
+I'm a final-year master's student in Data Science and Artificial Intelligence at the University of Trieste. I use <a class="research-link" href="{{ '/projects/' | relative_url }}#Mechanistic%20Interpretability">mechanistic interpretability</a> to study what language models infer from the information they get. If you'd like to work together, <a href="mailto:{{ site.data.socials.email | encode_email }}">get in touch</a>.
 
 ---
 
-I'm a Research Visitor at UCL Linguistics, where I work with [Mario Giulianelli](https://glnmario.github.io/) and [Gabriele Sarti](https://gsarti.com/) on **white-box auditing of LLM agents** with [Parallax](https://parallx.ai/), supported by a [BlueDot Impact grant](https://bluedot.org/grants/rapid). I built tools that let us replay an agent's decisions and study what it infers as it explores a simulated network.
+As a [Parallax](https://parallx.ai/) Research Fellow and a visitor at UCL Linguistics, I work with [Mario Giulianelli](https://glnmario.github.io/) and [Gabriele Sarti](https://gsarti.com/) on auditing language model agents. I built a viewer that replays each decision and compares what the agent saw with the hidden state of the simulated network. In a separate bandit experiment, I compare agents' forecasts with Bayesian estimates and test whether model activations help predict those forecasts. A [BlueDot Impact grant](https://bluedot.org/grants/rapid) supports our work on agent beliefs.
 
-As a [SPAR](https://sparai.org) Research Fellow (Feb–May 2026), I worked on [Implicit Personalization]({% link _projects/01_implicit_personalization.md %}), using persona vectors to study how LLMs represent user traits across _realistic_ synthetic personas.
+During my [SPAR](https://sparai.org) fellowship, I worked on [Implicit Personalization]({% link _projects/01_implicit_personalization.md %}), testing which user traits I could recover from model activations after the model read a synthetic biography.
 
 ---
 
@@ -98,7 +96,7 @@ As a [SPAR](https://sparai.org) Research Fellow (Feb–May 2026), I worked on [I
         <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
         <div>
           <strong>AI Consultant</strong>
-          <span><a href="https://obloo.vc/">Obloo</a> (IT), 2024–2025</span>
+          <span><a href="https://obloo.com/">Obloo</a> (IT), 2024–2025</span>
         </div>
       </li>
     </ul>

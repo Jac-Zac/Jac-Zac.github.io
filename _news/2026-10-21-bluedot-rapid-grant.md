@@ -5,4 +5,4 @@ inline: true
 sitemap: false
 ---
 
-Awarded a **$6,000 [BlueDot Impact Rapid Grant](https://bluedot.org/grants/rapid)** to develop and test methods for auditing LLM agents’ knowledge and beliefs in a partially observed cybersecurity environment.
+A **$6,000 [BlueDot Impact Rapid Grant](https://bluedot.org/grants/rapid)** supports our work on auditing what language model agents infer in a cybersecurity simulation where they can only see part of the network.

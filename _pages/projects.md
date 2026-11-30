@@ -2,7 +2,7 @@
 layout: page
 title: Projects
 permalink: /projects/
-description: Selected research projects in mechanistic interpretability, machine learning, deep learning, and high-performance computing.
+description: My work on language model interpretability, machine learning, and high-performance computing.
 nav: true
 nav_order: 2
 display_categories: [Mechanistic Interpretability, Machine Learning, HPC]

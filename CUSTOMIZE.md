@@ -119,8 +119,7 @@ The project is structured as follows, focusing on the main components that you w
 └── 📂 _sass/: contains the SASS files that define the style of the website
     ├── 📂 font-awesome/: contains the SCSS files for Font Awesome
     ├── 📄 _blog.scss: blog post, tags, and pagination styles
-    ├── 📄 _components.scss: reusable component styles (cards, profiles, CV, projects)
-    ├── 📄 _cv.scss: style of the CV page
+    ├── 📄 _components.scss: reusable component styles (cards, profiles, projects)
     ├── 📄 _distill.scss: style of the Distill articles
     ├── 📄 _footer.scss: footer styles
     ├── 📄 _layout.scss: overall layout styles
@@ -314,7 +313,7 @@ Understanding how these technologies work together will help you customize al-fo
 
 ## Modifying the CV information
 
-Replace [`assets/pdf/CV.pdf`](assets/pdf/CV.pdf) to update the CV. The [CV page](_pages/cv.md) embeds and links to that PDF.
+Replace [`assets/pdf/CV.pdf`](assets/pdf/CV.pdf) to update the CV. The [CV page](_pages/cv.md) and the About page’s CV link use the path in [`_data/socials.yml`](_data/socials.yml).
 
 ## Modifying the user and repository information
 

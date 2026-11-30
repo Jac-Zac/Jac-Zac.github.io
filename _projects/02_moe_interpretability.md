@@ -1,7 +1,7 @@
 ---
 layout: page
 title: MoE Interpretability
-description: Summarizing MoE expert activations with vocabulary tokens and testing selected experts with gate ablations
+description: Summarizing expert outputs with vocabulary tokens and measuring what changes when experts are disabled
 img: assets/img/moe_evr_heatmap.png
 thumbnail_padded: true
 importance: 2
@@ -11,27 +11,21 @@ slides_label: Presentation
 code: https://github.com/Jac-Zac/MoE_Interp
 ---
 
-We developed **Expert Pursuit** to summarize how individual mixture-of-experts (MoE) feed-forward blocks respond to different inputs. On 10,000 documents from The Pile, 50 vocabulary directions explain a median of **4.2% of an expert's output variance** in both OLMoE-1B-7B-Instruct and GPT-OSS-20B. With 25 directions, the median is about **2.3%** in both models. Some OLMoE experts had token lists dominated by numbers, dates, or geography-related words.
+I developed **Expert Pursuit** to see whether a short list of vocabulary tokens could describe how individual experts in a mixture-of-experts (MoE) model respond to different inputs. On 10,000 documents from The Pile, 50 vocabulary directions explained a median of **4.2% of an expert's output variance** in both OLMoE-1B-7B-Instruct and GPT-OSS-20B. With 25 directions, the median was about **2.3%** in both models. In a separate TriviaQA run, some OLMoE experts had lists dominated by numbers, dates, or places.
 
 {% include project_actions.liquid %}
 
 ## Expert Pursuit
 
-The method adapts **[HeadPursuit](https://github.com/lorenzobasile/HeadPursuit)**
-from attention heads to MoE feed-forward experts. The pipeline captures each
-expert's gated output across many prompts and runs **Simultaneous Orthogonal
-Matching Pursuit (SOMP)** against the model's normalized unembedding dictionary.
-The selected token directions form a sparse, readable summary of how that
-expert's output varies; explained variance ratio (EVR) measures how much of the
-variation the summary captures.
+I adapted **[HeadPursuit](https://github.com/lorenzobasile/HeadPursuit)** from attention heads to MoE feed-forward experts. I collected each expert's output, scaled by its routing weight, at the final token of each prompt. **Simultaneous Orthogonal Matching Pursuit (SOMP)** then selects token directions from the model's normalized unembedding matrix to explain how those outputs vary. Explained variance ratio (EVR) is the fraction of variance captured by the selected directions.
 
 {% include figure.liquid path="assets/img/moe_evr_heatmap.png" class="img-fluid rounded z-depth-1 my-3" alt="Explained variance at 50 vocabulary directions for each layer and expert in GPT-OSS-20B on The Pile, with missing entries in grey" zoomable=true %}
 
-The heatmap shows the GPT-OSS-20B values from that run. Grey cells have no saved estimate. The medians cover 748 layer–expert pairs in GPT-OSS-20B and all 1,024 in OLMoE.
+In The Pile run, 748 of 768 layer–expert pairs had enough data for an estimate in GPT-OSS-20B. The other 20 cells are grey. The OLMoE median covers all 1,024 pairs.
 
 ### Examples from OLMoE
 
-These OLMoE examples come from unrestricted SOMP on 10,000 TriviaQA questions. The table shows selected tokens and their apparent themes. It omits subword fragments for readability.
+I ran SOMP over the full vocabulary on 10,000 TriviaQA questions. Every prompt ended in the same chat-template token, so only 334 of 1,024 OLMoE experts had enough activations to analyse. The table shows a few readable tokens from each example.
 
 <div class="table-responsive" role="region" aria-label="OLMoE token examples" tabindex="0" markdown="1">
 
@@ -46,38 +40,35 @@ These OLMoE examples come from unrestricted SOMP on 10,000 TriviaQA questions. T
 
 </div>
 
-These examples cluster in later layers, where the final unembedding may also provide a better readout. The highest-EVR expert in this run, L00 E06, selected a mix of tokens including `this`, `Kindle`, `Sutton`, and `History`. EVR measures how much output variance the directions capture. The token lists show whether those directions share an obvious theme.
+The selected examples come from later layers, where the final unembedding may be a better readout. A high EVR can still come with a mixed token list. L00 E06 had the highest EVR on TriviaQA and its list included `this`, `Kindle`, `Sutton`, and `History`.
 
 ### A numbers-only query
 
-Restricting the pursuit dictionary to digits and number words on a separate RealToxicityPrompts extraction also ranked L15 E03 and L14 E37 near the top. Both experts' unrestricted lists contain mostly numerals and dates.
+I repeated the search on RealToxicityPrompts, allowing only digit tokens and number words. L15 E03 ranked first and L14 E37 ranked fourth after ten directions. Both also had number-heavy lists on TriviaQA.
 
 | Expert  | Top tokens                  | EVR@10 |
 | ------- | --------------------------- | -----: |
 | L15 E03 | `10`, `6`, `100`, `9`, `2`  |  0.041 |
 | L14 E37 | `7`, `3`, `five`, `10`, `4` |  0.023 |
 
-### Why use SOMP instead of a logit lens?
+### Comparison with a logit lens
 
-The ordinary logit lens reads one direction derived from an expert's mean
-output. SOMP instead selects several vocabulary directions that explain how its
-centered outputs vary across inputs.
+I compared SOMP with a baseline that ranks vocabulary directions by how well they align with an expert's mean output. I measured how much variance the top one, three, and ten directions from each method captured on The Pile. The table shows the mean across all 1,024 OLMoE experts. [Comparison code](https://github.com/Jac-Zac/MoE_Interp/blob/ebbeaf10937689749455bb2e870be1a21637ea40/src/moe_interp/analysis/logit_lens.py)
 
 <div class="table-responsive" role="region" aria-label="Logit lens and SOMP comparison" tabindex="0" markdown="1">
 
-| Readout                    |  EVR@1 |  EVR@3 | EVR@10 |
-| -------------------------- | -----: | -----: | -----: |
-| Logit lens (one direction) | 0.0010 |    N/A |    N/A |
-| SOMP sparse basis          | 0.0020 | 0.0056 | 0.0146 |
+| Selection method    | 1 direction | 3 directions | 10 directions |
+| ------------------- | ----------: | -----------: | ------------: |
+| Mean-output ranking |       0.10% |        0.25% |         0.69% |
+| SOMP                |       0.20% |        0.56% |         1.46% |
 
 </div>
 
-Across all 1,024 OLMoE experts, the first SOMP atom captures about **2×** the
-variance of the lens direction. Ten atoms capture about **14×** as much, or **1.46%** of output variance on average.
+At ten directions, SOMP captured about twice as much variance as the baseline. Both captured less than 2% on average.
 
 ## Causal follow-up
 
-We used gate attribution patching to rank experts by how much they were estimated to promote a concept score. The maps show the signed estimates used to select experts.
+I used gate attribution patching to estimate how disabling each expert would change a score for a group of tokens. I ranked experts by that estimate, then zeroed the top experts' routing weights during generation.
 
 <div class="row">
   <div class="col-md-4">
@@ -91,8 +82,8 @@ We used gate attribution patching to rank experts by how much they were estimate
   </div>
 </div>
 
-Red indicates an estimated positive contribution and blue a negative one. Each panel uses its own scale and clips the largest values in magnitude.
+Red marks experts whose removal is estimated to lower the score. Blue marks those whose removal is estimated to raise it. Each panel uses its own colour scale and clips the most extreme values.
 
-Zeroing the gates of the ten highest-ranked OLMoE experts reduced the country-token score by **0.49 from a baseline of 2.38** on 18 held-out country prompts. That’s a **21% relative drop** (95% bootstrap interval for the drop **0.29–0.70** in score units). Removing ten experts chosen by Expert Pursuit reduced the score by **0.40**, and one layer-matched random set reduced it by **0.17**.
+On 18 held-out prompts written to elicit country names, zeroing the routing weights of the ten highest-ranked OLMoE experts reduced the country-token score by **0.49 from a baseline of 2.38**. The 95% paired bootstrap interval for the drop was **0.29–0.70**. Zeroing ten experts chosen by Expert Pursuit reduced the score by **0.40**, and one random set from the same layers reduced it by **0.17**.
 
-The score compares the mean country-token logit with the vocabulary mean. The comparison between expert-selection methods is descriptive. The country and number evaluations each included another 18 neutral prompts as a control. The offensive-word evaluation used a different dataset, so the comparisons across concepts are exploratory.
+The score is the mean country-token logit minus the vocabulary mean, averaged over the generated continuation. The interval compares the top-ranked ablation with the unmodified model. Differences between selection methods are descriptive. The country and number evaluations each included another 18 neutral prompts as a control. The full prompt lists are absent from the public repository. The offensive-word evaluation used a separate dataset and a lexical proxy, so the comparisons across concepts are exploratory.

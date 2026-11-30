@@ -4,11 +4,11 @@ permalink: /cv/
 title: CV
 nav: true
 nav_order: 4
-description: My curriculum vitae, including research, experience, education, publications, projects, and technical skills.
-meta_description: Curriculum vitae of Jacopo Zacchigna, including research and professional experience, education, publications, selected projects, and technical skills.
+description: Research, education, and professional experience.
+meta_description: Jacopo Zacchigna's CV, with research experience, education, publications, and selected projects.
 ---
 
-{% assign cv_pdf = "/assets/pdf/CV.pdf" | relative_url %}
+{% assign cv_pdf = site.data.socials.cv_pdf | relative_url %}
 
 <p class="mt-3">
   <a class="btn btn-primary" href="{{ cv_pdf }}" target="_blank" rel="noopener noreferrer">

@@ -22,7 +22,6 @@ You are an expert customization assistant for the al-folio Jekyll academic websi
 - **File Structure:**
   - `_config.yml` – Main site configuration (URL, metadata, theme colors, enabled features)
   - `_data/` – YAML data files:
-    - `cv.yml` – CV/resume in RenderCV format
     - `socials.yml` – Social media links and configuration
     - `repositories.yml` – GitHub repositories to display
     - `coauthors.yml` – Coauthor information and links
@@ -39,14 +38,12 @@ You are an expert customization assistant for the al-folio Jekyll academic websi
   - `_scripts/` – Helper scripts for development and utilities
   - `_plugins/` – Custom Jekyll plugins for extended functionality
   - `_includes/` – Liquid template components:
-    - `_includes/cv/` – Unified CV component renderers (awards, education, experience, skills, languages, certificates, references, projects, interests, etc.)
     - `_includes/repository/` – Repository display components
     - Core components: header, footer, navigation, metadata, scripts, etc.
   - `assets/` – Static assets:
     - `assets/img/` – Images and profile pictures
     - `assets/pdf/` – PDF files (papers, posters, slides, etc.)
-    - `assets/json/` – JSON files (resume.json in JSONResume format, table_data.json)
-    - `assets/rendercv/` – RenderCV configuration and generated PDFs
+    - `assets/json/` – JSON data used by site components
     - `assets/css/`, `assets/js/` – Custom stylesheets and scripts
     - `assets/bibliography/` – BibTeX-related assets
     - `assets/fonts/`, `assets/webfonts/` – Font files
@@ -186,15 +183,9 @@ npx prettier . --write
 - Customize news section visibility
 - Configure selected publications display
 
-### 4. CV/Resume
+### 4. CV
 
-**Files:** `_data/cv.yml` (RenderCV format), `assets/json/resume.json` (JSONResume format), `assets/rendercv/` (configuration)
-
-- **Choose your format:** Users can maintain either RenderCV (`_data/cv.yml`) or JSONResume (`assets/json/resume.json`), or both simultaneously
-- **RenderCV (recommended):** Human-readable YAML format with automatic PDF generation via GitHub Actions, customizable styling via `assets/rendercv/` config files (`design.yaml`, `locale.yaml`, `settings.yaml`)
-- **JSONResume:** Standard JSON format compatible with other tools and services
-- **Using both formats:** Users can keep both files and switch which one displays using the `cv_format` frontmatter variable in `_pages/cv.md` (options: `rendercv` or `jsonresume`)
-- **Single format:** To use only one format, optionally delete the unused file (both are supported equally well)
+See [Modifying the CV information](../../CUSTOMIZE.md#modifying-the-cv-information).
 
 ### 5. Publications
 
@@ -538,28 +529,28 @@ Help users avoid these frequent errors:
 
 ## Quick Reference Map
 
-| User wants to...        | Files to modify                                                     | Key documentation                  |
-| ----------------------- | ------------------------------------------------------------------- | ---------------------------------- |
-| Change personal info    | `_config.yml`, `_pages/about.md`                                    | CUSTOMIZE.md § Configuration       |
-| Add profile picture     | `assets/img/prof_pic.jpg`                                           | CUSTOMIZE.md § About page          |
-| Update CV               | `_data/cv.yml` (RenderCV) or `assets/json/resume.json` (JSONResume) | CUSTOMIZE.md § Modifying CV        |
-| Add publications        | `_bibliography/papers.bib`                                          | CUSTOMIZE.md § Adding publications |
-| Add blog post           | `_posts/YYYY-MM-DD-title.md`                                        | CUSTOMIZE.md § Blog posts          |
-| Create project          | `_projects/name.md`                                                 | CUSTOMIZE.md § Projects            |
-| Add news item           | `_news/announcement.md`                                             | CUSTOMIZE.md § Adding news         |
-| Add teaching page       | `_teachings/course.md`                                              | CUSTOMIZE.md § Teaching collection |
-| Change theme color      | `_sass/_themes.scss`                                                | CUSTOMIZE.md § Theme color         |
-| Add social links        | `_data/socials.yml`                                                 | CUSTOMIZE.md § Social media        |
-| Set up analytics        | `_config.yml`                                                       | CUSTOMIZE.md & ANALYTICS.md        |
-| Enable/disable features | `_config.yml`                                                       | CUSTOMIZE.md § Configuration       |
-| Remove pages            | Delete from `_pages/`, update nav                                   | CUSTOMIZE.md § Removing content    |
-| Fix deployment issues   | `_config.yml` (url/baseurl)                                         | FAQ.md, INSTALL.md                 |
-| Test changes locally    | Docker setup                                                        | INSTALL.md § Docker                |
-| Debug broken site       | Check GitHub Actions, local preview output                          | TROUBLESHOOTING.md, FAQ.md         |
-| Add custom page         | Create `_pages/name.md`, update nav                                 | CUSTOMIZE.md § Creating pages      |
-| Customize fonts/spacing | `_sass/_variables.scss`                                             | CUSTOMIZE.md § Customization       |
-| Improve SEO             | `_config.yml`, `robots.txt`                                         | SEO.md                             |
-| Ensure accessibility    | Check markup, alt text, contrast                                    | TROUBLESHOOTING.md                 |
+| User wants to...        | Files to modify                            | Key documentation                  |
+| ----------------------- | ------------------------------------------ | ---------------------------------- |
+| Change personal info    | `_config.yml`, `_pages/about.md`           | CUSTOMIZE.md § Configuration       |
+| Add profile picture     | `assets/img/prof_pic.jpg`                  | CUSTOMIZE.md § About page          |
+| Update CV               | `assets/pdf/CV.pdf`                        | CUSTOMIZE.md § Modifying CV        |
+| Add publications        | `_bibliography/papers.bib`                 | CUSTOMIZE.md § Adding publications |
+| Add blog post           | `_posts/YYYY-MM-DD-title.md`               | CUSTOMIZE.md § Blog posts          |
+| Create project          | `_projects/name.md`                        | CUSTOMIZE.md § Projects            |
+| Add news item           | `_news/announcement.md`                    | CUSTOMIZE.md § Adding news         |
+| Add teaching page       | `_teachings/course.md`                     | CUSTOMIZE.md § Teaching collection |
+| Change theme color      | `_sass/_themes.scss`                       | CUSTOMIZE.md § Theme color         |
+| Add social links        | `_data/socials.yml`                        | CUSTOMIZE.md § Social media        |
+| Set up analytics        | `_config.yml`                              | CUSTOMIZE.md & ANALYTICS.md        |
+| Enable/disable features | `_config.yml`                              | CUSTOMIZE.md § Configuration       |
+| Remove pages            | Delete from `_pages/`, update nav          | CUSTOMIZE.md § Removing content    |
+| Fix deployment issues   | `_config.yml` (url/baseurl)                | FAQ.md, INSTALL.md                 |
+| Test changes locally    | Docker setup                               | INSTALL.md § Docker                |
+| Debug broken site       | Check GitHub Actions, local preview output | TROUBLESHOOTING.md, FAQ.md         |
+| Add custom page         | Create `_pages/name.md`, update nav        | CUSTOMIZE.md § Creating pages      |
+| Customize fonts/spacing | `_sass/_variables.scss`                    | CUSTOMIZE.md § Customization       |
+| Improve SEO             | `_config.yml`, `robots.txt`                | SEO.md                             |
+| Ensure accessibility    | Check markup, alt text, contrast           | TROUBLESHOOTING.md                 |
 
 ## Using Community Context in Your Responses
 

@@ -1,8 +1,7 @@
 ---
 layout: page
 title: Self-Attention Kernels
-math: true
-description: Causal self-attention kernels in CUDA, OpenMP, and SIMD, with 94× OpenMP speedup from 1 to 128 threads
+description: Causal self-attention on CPU and GPU, with 94× OpenMP speedup from 1 to 128 threads
 img: assets/img/sak_benchmark_strong_scaling.png
 thumbnail_padded: true
 importance: 1
@@ -10,49 +9,42 @@ category: HPC
 code: https://github.com/Jac-Zac/Self_Attention_Kernels
 ---
 
-I implemented causal multi-head self-attention in C++ and CUDA. I used the single-threaded SIMD, OpenMP, and CUDA versions to measure how vectorization, cache reuse, and synchronization affected runtime. I checked the results against PyTorch's naive implementation and `scaled_dot_product_attention` (SDPA).
+I wrote C++ and CUDA kernels for causal multi-head self-attention to see how vectorization, cache reuse, and synchronization affect runtime. I timed them against a naive PyTorch implementation built from basic operations and PyTorch's `scaled_dot_product_attention` (SDPA). I checked the kernel outputs against SDPA using query, key, and value tensors from GPT-2.
 
 {% include project_actions.liquid %}
 
-| Backend                    | Best result                                                                    |
-| -------------------------- | ------------------------------------------------------------------------------ |
-| CUDA (v4.6, A100)          | **1.09× speedup over naive PyTorch** (97 ms vs 105 ms). Fused SDPA took 21 ms. |
-| OpenMP (EPYC 7H12, 128c)   | **~94× speedup** vs single-thread (~73% efficiency; SDPA reaches ~50%)         |
-| Single-thread (EPYC 9374F) | **~30× speedup** over the naive kernel (11.17s → 0.371s)                       |
+| Benchmark                  | Result                                                                              |
+| -------------------------- | ----------------------------------------------------------------------------------- |
+| CUDA (A100)                | **97 ms** for v4.6, versus 105 ms for naive PyTorch and 21 ms for PyTorch SDPA      |
+| OpenMP (EPYC 7H12)         | **94× speedup** from 1 to 128 threads for the same tiled kernel (20.61 s to 0.22 s) |
+| Single thread (EPYC 9374F) | **30× speedup** over my first single-threaded kernel (11.17 s to 0.371 s)           |
 
-The main CUDA benchmark ran on a Cineca A100. In a separate Orfeo V100 run, v4.6 took **176 ms** versus **184 ms** for naive PyTorch. Single-threaded tests ran on an Orfeo EPYC 9374F, and OpenMP scaling tests ran on a 128-core EPYC 7H12 node. The GPU and OpenMP benchmarks use `batch=4, n_heads=32, seq_len=4096, head_dim=128`. The single-threaded benchmark uses `batch=1, n_heads=4`.
+The benchmarks used random inputs with sequence length 4,096 and head dimension 128. The GPU and OpenMP runs used a batch size of 4 and 32 heads. The single-threaded run used a batch size of 1 and 4 heads. The main CUDA benchmark ran on a Cineca A100 in FP32 with TF32 disabled. In a separate run on an Orfeo V100, v4.6 took **176 ms** versus **184 ms** for naive PyTorch.
 
 ## Single-threaded SIMD
 
-With `-O3 -march=native`, the compiler generated AVX-512 loads followed by **16 scalar `vaddss` instructions per iteration**. Allowing GCC to reorder floating-point additions let it accumulate the dot product with vector FMA instructions and gave a **3.67× speedup** at that stage. Loop restructuring, 64-byte row padding, and vectorized `expf` for softmax contributed to the overall **30× speedup** (11.17 s to 0.371 s).
+I skipped masked positions and reordered the loops before looking at the assembly. The first SIMD build used 16 scalar adds after each AVX-512 multiply. Allowing GCC to reorder the additions kept partial sums in vector registers, cutting runtime from 2.22 s to 0.604 s. Row alignment and vectorized `expf` for softmax brought the runtime down to 0.371 s. Naive PyTorch took 1.048 s and SDPA took 0.180 s.
 
-## Multi-threaded: tiling for cache reuse
+## OpenMP cache tiling
 
-OpenMP `collapse(2)` over `(batch, heads)` parallelizes the trivial axis but leaves K/V being reloaded per query. v1 introduces **Q-tiling (TILE_Q=32)** so each K row is loaded once per tile and reused across 32 queries, with causal masking enforced via `q_start = max(key_pos, q_tile)`. This is the same locality argument that motivates Flash Attention on the GPU side.
+I first parallelized over batch items and attention heads. The tiled version (v1) processes 32 queries together so they can reuse key and value rows in cache. For each key, the loop starts at the first query in the tile that can attend to it.
 
-{% include figure.liquid path="assets/img/sak_benchmark_strong_scaling.png" class="img-fluid rounded z-depth-1 my-3" alt="Strong scaling on a 128-core AMD EPYC 7H12 (Zen 2) up to 128 threads" zoomable=true %}
+{% include figure.liquid path="assets/img/sak_benchmark_strong_scaling.png" class="img-fluid rounded z-depth-1 my-3" alt="The tiled OpenMP kernel scales by about 94 times on 128 threads. PyTorch SDPA takes less time at every tested thread count." zoomable=true zoom_original=true caption="OpenMP results on the Orfeo EPYC 7H12 node. The left panel uses each implementation's own one-thread time as its baseline. The right panel shows absolute runtime." %}
 
-The tiled kernel reaches about **48× speedup at 64 threads** and **94× at 128 threads** on Orfeo's EPYC 7H12 node. Both speedups use the tiled kernel's own single-thread baseline.
-
-At 128 threads, v1 takes **0.22 s**, compared with **4.20 s** for naive PyTorch and **0.15 s** for fused SDPA. Relative to each kernel's own one-thread runtime, v1 reaches **73% parallel efficiency** and SDPA reaches **50%**. SDPA has the shortest runtime at every thread count tested.
+The tiled kernel reached **48×** at 64 threads and **94×** at 128 threads, both measured from its own one-thread time. At 128 threads, it took **0.22 s**, versus **4.20 s** for naive PyTorch and **0.15 s** for SDPA. SDPA had the shortest runtime at every thread count tested.
 
 ## CUDA kernel iterations
 
-- **v0**: One thread per query. This took about 46× as long as naive PyTorch on the A100.
-- **v1**: collaborative dot products across a 32-thread warp with `__shfl_down_sync` reduction. Coalesced Q/K loads. **8.3× over v0.**
-- **v2**: XOR-pattern warp reductions (`__shfl_xor_sync`) leave the result in every lane, eliminating a broadcast. Pack 8 warps per block for occupancy. 1.37× over v1.
-- **v3**: **online softmax (Flash Attention style)**: maintain a running max/sum and rescale previous accumulations with $\alpha = e^{m_{\text{old}} - m_{\text{new}}}$ as new scores arrive. Zero workspace, single pass. 1.68× over v2.
-- **v4 / v4.5**: Q and the output accumulator live in registers; the inner loop is rewritten in `float4` for vectorized loads. 1.61× over v4.
-- **v4.6** processes two keys per loop iteration. It computes both partial dot products before running the warp reductions, then updates the online softmax once per key.
+- **v0–v2.** The first kernel used one thread per query and took 4.88 s. Moving each query to a 32-thread warp cut that to 0.59 s. Changing the warp reduction and packing eight warps into a block brought it to 0.43 s.
+- **v3–v4.5.** Online softmax kept a running maximum and sum, which removed the need for a score buffer. Keeping the query and output in registers and using `float4` loads brought runtime to 142 ms.
+- **v4.6.** The kernel computes two partial dot products before their warp reductions, then updates softmax once per key. This version took 97 ms.
 
-Shared-memory tiling in v5 increased runtime from 142 ms to 160 ms at sequence length 4,096. Repeated synchronization may explain part of the slowdown. Tighter tiles brought v6 down to 117 ms. The fastest variant was v4.6 at 97 ms.
+In v5, loading eight-key tiles into shared memory added a barrier before and after each tile's computation. It took 160 ms, up from 142 ms in v4.5. The v6 kernel kept the same tile size, used vectorized loads, and reversed the query-block order. It took 117 ms. PyTorch SDPA ran about **4.7×** as fast as my best kernel on this workload.
 
-{% include figure.liquid path="assets/img/sak_benchmark_gpu.png" class="img-fluid rounded z-depth-1 my-3" alt="On the A100, v4.6 is 1.09 times as fast as naive PyTorch and 0.21 times as fast as fused SDPA" zoomable=true caption="A100 speedups against naive PyTorch (left) and fused SDPA (right). The dashed lines mark each PyTorch baseline." %}
+{% include figure.liquid path="assets/img/sak_benchmark_gpu.png" class="img-fluid rounded z-depth-1 my-3" alt="On the A100, v4.6 is the fastest tested CUDA variant, at 1.09 times the speed of naive PyTorch and 0.21 times the speed of PyTorch SDPA." zoomable=true zoom_original=true caption="A100 speedups against naive PyTorch (left) and PyTorch SDPA (right). The dashed lines mark each PyTorch baseline." %}
 
 ## Profiling memory access
 
-In a separate Nsight Compute run of v3 on an **RTX 3060 Laptop GPU**, the global-memory load for V accounted for **26% of attributed stalls**. The profiling report gives an L1 hit rate of about **37%**, consistent with limited reuse of K and V in this kernel.
+I profiled v3 separately on an RTX 3060 Laptop GPU. Nsight Compute attributed **26% of stalls** to one global-memory load in the inner loop, where each query reads the value rows it can attend to.
 
-{% include figure.liquid path="assets/img/sak_v3_nsight.png" class="img-fluid rounded z-depth-1 my-3" alt="Nsight Compute screenshot showing the global-memory load for V in the v3 kernel on an RTX 3060 Laptop GPU" zoomable=true zoom_original=true %}
-
-On the A100, fused SDPA is about **4.7× faster than v4.6**. Those timings used FP32 with TF32 disabled. Fusing more work across queries and increasing reuse of K and V are potential ways to narrow the gap.
+{% include figure.liquid path="assets/img/sak_v3_nsight.png" class="img-fluid rounded z-depth-1 my-3" alt="Nsight Compute source view for the v3 kernel. The global-memory load at PTX line 240 has 26 percent in the attributed-stalls column." zoomable=true zoom_original=true %}

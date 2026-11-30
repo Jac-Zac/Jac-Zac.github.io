@@ -6,7 +6,7 @@ title: blank # the website title (if blank, full name will be used instead)
 first_name: Jacopo
 last_name: Zacchigna
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Jacopo Zacchigna is a Data Science and AI master's student at the University of Trieste researching mechanistic interpretability, LLMs, and implicit personalization.
+  Jacopo Zacchigna is a Data Science & AI master's student at the University of Trieste and a Research Visitor at UCL Linguistics. He studies how language models represent user traits and what agents infer from partial observations.
 footer_text: >
   Built with <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> &amp; the <a href="https://github.com/alshedivat/al-folio" target="_blank">al-folio</a> theme · hosted on <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 keywords: mechanistic interpretability, LLM, AI safety, deep learning, persona vectors, implicit personalization
@@ -118,7 +118,10 @@ kramdown:
 # Includes & excludes
 include: ["_pages", "_scripts"]
 exclude:
+  - AGENTS.md
+  - ANALYTICS.md
   - bin/
+  - CLAUDE.md
   - CONTRIBUTING.md
   - CUSTOMIZE.md
   - Dockerfile
@@ -132,8 +135,12 @@ exclude:
   - package.json
   - package-lock.json
   - purgecss.config.js
+  - QUICKSTART.md
   - README.md
   - readme_preview/
+  - requirements.txt
+  - SEO.md
+  - TROUBLESHOOTING.md
   - vendor
 keep_files:
   - CNAME

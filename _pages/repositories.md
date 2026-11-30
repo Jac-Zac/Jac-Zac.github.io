@@ -2,7 +2,7 @@
 layout: page
 permalink: /repositories/
 title: Repositories
-description: Open-source repositories maintained by Jacopo Zacchigna for AI research, mechanistic interpretability, and machine learning.
+description: Code for my projects and this site.
 nav: false
 nav_order: 4
 ---

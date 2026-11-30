@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Parallel Heat Stencil
-description: A hybrid MPI and OpenMP heat stencil scaled from one CPU core to multiple Leonardo nodes
+description: A C heat-diffusion solver using OpenMP within each node and MPI across 16 Leonardo nodes
 img: assets/img/hpc_mpi_strong_speedup.png
 thumbnail_padded: true
 importance: 2
@@ -10,7 +10,9 @@ code: https://github.com/Jac-Zac/HPC_Final_Project
 slides: https://canva.link/eyg24os7b2z8kkh
 ---
 
-A 5-point stencil solver for 2D heat diffusion, written in C and parallelized with MPI + OpenMP. Each iteration updates every cell to a weighted average of its four neighbours (center 0.5, neighbours 0.125), with fixed sources injecting energy. Arithmetic intensity is very low, so the kernel is memory-bound and almost all of the optimization work goes into memory traffic. Benchmarked on Cineca Leonardo and the Orfeo EPYC cluster, and validated against a Python reference for energy conservation.
+I wrote a C heat-diffusion solver to test how runtime scales across threads and nodes. At each step, the solver adds heat at fixed points and updates each cell using half its current value and one eighth of each of its four neighbours' values. I used OpenMP to update cells within a block and MPI to exchange boundary values between blocks.
+
+I benchmarked the solver on Orfeo and Cineca Leonardo. The [correctness tests](https://github.com/Jac-Zac/HPC_Final_Project/blob/main/python_src/testing/test_stencil.py) compare the C and Python results cell by cell on small grids with periodic and non-periodic boundaries.
 
 {% include project_actions.liquid %}
 
@@ -28,48 +30,43 @@ A 5-point stencil solver for 2D heat diffusion, written in C and parallelized wi
     <source src="{{ '/assets/img/hpc_stencil_simulation.mp4' | relative_url }}" type="video/mp4">
     <a href="{{ '/assets/img/hpc_stencil_simulation.webp' | relative_url }}">Open the heat diffusion animation</a>
   </video>
-  <figcaption id="heat-stencil-caption" class="caption">Five heat sources diffuse across the grid. Heat that leaves one edge re-enters on the opposite side.</figcaption>
+  <figcaption id="heat-stencil-caption" class="caption">Heat spreads from five fixed sources and wraps around the edges of the grid.</figcaption>
 </figure>
 
-| Experiment         | Result                                                     |
-| ------------------ | ---------------------------------------------------------- |
-| Single-core tuning | ~43% from loop hoisting, ~33% from non-temporal stores     |
-| OpenMP (1 node)    | ~27× at 112 threads; `spread` ≈ 2.2× `close` at 32 threads |
-| MPI strong scaling | 16.76× going from 1 to 16 nodes (3 to 48 MPI ranks)        |
-| MPI weak scaling   | ~100% efficiency out to 48 ranks                           |
+| Experiment         | Result                                                |
+| ------------------ | ----------------------------------------------------- |
+| Single thread      | 35.49 s to 20.09 s across two versions on Orfeo       |
+| OpenMP             | 27.5× speedup from 1 to 112 threads on one node       |
+| MPI strong scaling | 16.76× speedup from 1 to 16 nodes (3 to 48 MPI ranks) |
+| MPI weak scaling   | 98.8–101.1% efficiency through 48 ranks               |
 
 ## Single-thread optimization
 
-Two single-thread optimizations (10,000² grid, 100 iterations, Orfeo THIN partition):
+I moved row-address calculations outside the inner loop. On an Orfeo THIN node with a 10,000 × 10,000 grid and 100 iterations, the newer version ran in **20.09 s**, down from **35.49 s**. The two versions also logged different final energy totals, so the timing compares the versions as a whole.
 
-- **Row-offset hoisting:** precompute per-row pointers outside the inner loop, so offsets are computed once per row instead of once per cell. ~43% runtime reduction over the initial version.
-- **Non-temporal stores:** the output is not reused soon, so streaming it past the cache avoids cache pollution on this memory-bound kernel. ~33% reduction.
+The slides report a separate ~33% improvement from non-temporal stores, which keep the output grid from filling the cache. Profile-guided optimization made little difference in the reported tests.
 
 ## OpenMP
 
-The plane update and the energy reduction are parallelized across rows with `#pragma omp parallel for schedule(static)`, preserving cache locality. NUMA placement is the main factor: thread-pinning variables (`OMP_PLACES`, `OMP_PROC_BIND`) are not sufficient if the grid is first zeroed by a single thread, because every page is then allocated on one NUMA node. Initializing under the same parallel schedule (first-touch) places each thread's pages on its local node.
+The solver divides the grid into rows for the OpenMP update. I initialized the grid with the same row schedule so each thread would first touch the memory it later uses, placing those pages near its own core.
 
-Thread binding then dominates, structured by the node's 8 NUMA regions. On one 112-core Leonardo node (25,000² grid, 200 iterations), `spread` scales near-linearly up to 8 threads (7.83× on 8): each thread lands in its own region and gets that region's full memory bandwidth. Past 8 threads, regions hold multiple threads and their bandwidth saturates, so efficiency falls. `close` instead packs threads into one region at a time, saturating it early so the extra cores there add little: 7.93× at 32 threads, against 17.49× for `spread` (a 2.2× difference). At full occupancy the node's aggregate bandwidth is the ceiling, so both bindings converge near 27×.
+On one Leonardo node, I ran 200 iterations on a 25,000 × 25,000 grid. Spreading threads across the eight memory regions (`spread`) gave **7.83×** at eight threads and ran **2.2×** as fast as `close` at 32 threads. Both placements reached about **27.5×** at 112 threads. That pattern is consistent with threads competing for memory bandwidth as each region fills up.
 
-{% include figure.liquid path="assets/img/hpc_openmp_speedup.png" class="img-fluid rounded z-depth-1 my-3" alt="OpenMP speedup on Leonardo: spread binding above close until bandwidth saturates near 27x" zoomable=true %}
+{% include figure.liquid path="assets/img/hpc_openmp_speedup.png" class="img-fluid rounded z-depth-1 my-3" alt="The spread placement scales faster at moderate thread counts. Both placements reach about 27.5 times the one-thread speed at 112 threads." zoomable=true zoom_original=true %}
 
 ## MPI
 
-The grid is decomposed into per-process blocks, each framed by a one-cell halo of ghost cells holding the neighbours' edges. Each process starts a non-blocking halo exchange, updates its interior, then waits for the data it needs to update the borders. Across the runs, the maximum communication time over ranks is much lower than the maximum computation time. It is **2.26 s at 3 ranks**, peaks at **4.68 s at 6 ranks**, and falls to **0.72 s at 48 ranks**.
+Each MPI rank owns one block. It starts sending and receiving edge cells, updates the interior, then waits for the incoming data before updating the border. The highest communication time across ranks peaked at **4.68 s** with six ranks and fell to **0.72 s** with 48 ranks.
 
-{% include figure.liquid path="assets/img/hpc_mpi_time_breakdown.png" class="img-fluid rounded z-depth-1 my-3" alt="Maximum per-rank computation and communication times for each MPI run" zoomable=true caption="Computation and communication times are maximized separately over ranks. The two values can come from different ranks." %}
+{% include figure.liquid path="assets/img/hpc_mpi_time_breakdown.png" class="img-fluid rounded z-depth-1 my-3" alt="The maximum computation time exceeds the maximum communication time at every tested rank count." zoomable=true zoom_original=true caption="The stacked bars show two maxima, which can come from different ranks. The speedup plots use elapsed wall time." %}
 
-With a 50,000 × 50,000 grid and 1,000 iterations, **16 nodes run 16.76× faster than one node**, using three MPI ranks per node and eight threads per rank. The smaller working set per rank and higher aggregate memory bandwidth may account for the slight gain above linear scaling. Weak-scaling efficiency stays near 100% through 48 ranks.
+For strong scaling, I kept a 50,000 × 50,000 grid and 1,000 iterations fixed. Wall time fell from **178.75 s on one node to 10.67 s on 16 nodes**, a **16.76×** speedup. Both runs used three MPI ranks per node and eight threads per rank. In the weak-scaling runs, I grew the grid with the node count and wall time stayed around **44 s** through 48 ranks.
 
 <div class="row">
 <div class="col-sm-6 mt-3 mt-md-0">
-{% include figure.liquid path="assets/img/hpc_mpi_strong_speedup.png" sizes="(min-width: 1000px) 470px, (min-width: 576px) 47vw, 95vw" class="img-fluid rounded z-depth-1" alt="MPI strong-scaling speedup tracking ideal up to 48 tasks" zoomable=true %}
+{% include figure.liquid path="assets/img/hpc_mpi_strong_speedup.png" sizes="(min-width: 1000px) 470px, (min-width: 576px) 47vw, 95vw" class="img-fluid rounded z-depth-1" alt="MPI strong scaling reaches 16.76 times the three-rank baseline at 48 ranks." zoomable=true zoom_original=true %}
 </div>
 <div class="col-sm-6 mt-3 mt-md-0">
-{% include figure.liquid path="assets/img/hpc_mpi_weak_efficiency.png" sizes="(min-width: 1000px) 470px, (min-width: 576px) 47vw, 95vw" class="img-fluid rounded z-depth-1" alt="MPI weak-scaling efficiency near 100% up to 48 tasks" zoomable=true %}
+{% include figure.liquid path="assets/img/hpc_mpi_weak_efficiency.png" sizes="(min-width: 1000px) 470px, (min-width: 576px) 47vw, 95vw" class="img-fluid rounded z-depth-1" alt="MPI weak-scaling efficiency ranges from 98.8 to 101.1 percent across three to 48 ranks." zoomable=true zoom_original=true %}
 </div>
 </div>
-
-## Closing remarks
-
-Profile-guided optimization and huge pages gave no measurable benefit in these runs.

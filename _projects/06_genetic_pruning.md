@@ -1,40 +1,34 @@
 ---
 layout: page
 title: GA for Neural Network Pruning
-description: Evolving structured pruning masks for a FashionMNIST MLP while keeping its trained weights frozen
+description: Comparing ways to prune whole neurons from a Fashion-MNIST classifier without retraining
 img: assets/img/ga_pruning.png
 thumbnail_padded: true
 importance: 2
 category: Machine Learning
 code: https://github.com/Jac-Zac/GA_Pruning
 report: https://jac-zac.github.io/GA_Pruning/
-report_label: Explore the interactive report
+report_label: Interactive report
 ---
 
-Structured pruning usually comes with a retraining step. This project asks whether a genetic algorithm can find a good pruning mask for a network that is never retrained, using a `784 → 256 → 256 → 256 → 10` ReLU MLP trained on FashionMNIST.
+I tested how much accuracy a Fashion-MNIST classifier could retain when I used genetic search to remove whole neurons without retraining. The model was a `784 → 256 → 256 → 256 → 10` ReLU network.
 
 {% include project_actions.liquid %}
 
 ## Method
 
-1. **Train and freeze one model.** AdamW trains the MLP for 10 epochs using a fixed
-   30% validation split. The checkpoint with the lowest validation loss is retained.
-2. **Encode a compact pruning mask.** Each chromosome contains one bit for each of
-   the 768 hidden neurons. A zero disables that neuron and all connections that
-   depend on it, so the result can be materialized as smaller dense layers.
-3. **Evolve masks at an exact sparsity.** A population of 100 masks undergoes
-   tournament selection, crossover, bit-flip mutation, exact-cardinality repair,
-   and elitism. The GA with uniform crossover, the GA with two-point crossover, hill climbing, and random search each evaluate **25,000 masks per seed and sparsity level**.
-4. **Separate selection from evaluation.** Full validation accuracy is the fitness
-   function. Each search run evaluates its best mask on the test set after selection.
-   Results average five search seeds and include deterministic per-layer magnitude pruning as a baseline.
+I trained the model with AdamW for 10 epochs, holding out 30% of the training set for validation. I froze the checkpoint with the lowest validation loss. Each mask had one bit for each of the 768 hidden neurons. A zero disables that neuron's contribution to the next layer.
+
+The two genetic searches, hill climbing, and random search each scored **25,000 masks per seed and sparsity level**. Every mask at a given level kept the same number of neurons. Each genetic search evolved a population of 100 masks, using either uniform or two-point crossover, and restored the keep count after mutation. Each run selected its best mask by validation accuracy, then evaluated that mask on the official test set. I repeated each search with five seeds and included a deterministic baseline that ranks neurons within each layer by the norm of their incoming weights.
 
 ## Results
 
-{% include figure.liquid path="assets/img/ga_pruning_accuracy.svg" class="img-fluid rounded z-depth-1 my-3" alt="Test accuracy of structured pruning methods across neuron sparsity levels" zoomable=true %}
+{% include figure.liquid path="assets/img/ga_pruning_accuracy.svg" class="img-fluid rounded z-depth-1 my-3" alt="Uniform and two-point genetic search retain more test accuracy than the other plotted pruning methods at high neuron sparsity" caption="Lines show mean test accuracy over five search seeds, or a single result for per-layer magnitude pruning. The dashed horizontal line marks the dense model's accuracy." zoomable=true %}
 
-At **85% neuron sparsity**, uniform-crossover GA reaches **80.26 ± 2.81%** test accuracy (mean ± standard deviation across five seeds), compared with **88.92%** for the dense model. Hill climbing reaches **68.94%**, random search **49.79%**, and per-layer magnitude pruning **27.23%**. At **90% sparsity**, uniform-crossover GA averages **61.85 ± 8.69%** versus **53.30 ± 1.08%** for hill climbing.
+At **85% neuron sparsity**, uniform crossover averaged **80.26% test accuracy** with a standard deviation of 2.81 percentage points. The dense model scored 88.92%. Hill climbing averaged 68.94%, random search 49.79%, and per-layer magnitude pruning scored 27.23%.
 
-{% include figure.liquid path="assets/img/ga_pruning_convergence.svg" class="img-fluid rounded z-depth-1 my-3" alt="Validation accuracy convergence of genetic algorithms, hill climbing, and random search at 85 percent neuron sparsity" zoomable=true %}
+At **90% sparsity**, uniform crossover averaged 61.85%, with individual runs ranging from 53.46% to 72.91%. Two-point crossover averaged 59.87% with a smaller spread of 3.24 percentage points (standard deviation). Hill climbing averaged 53.30% with a standard deviation of 1.08 points.
 
-At 85% sparsity, the two GA variants find higher-scoring masks earlier than hill climbing and random search. The curves track the best validation accuracy found so far at the same number of mask evaluations.
+{% include figure.liquid path="assets/img/ga_pruning_convergence.svg" class="img-fluid rounded z-depth-1 my-3" alt="At 85 percent neuron sparsity, both genetic searches reach higher validation accuracy within 25,000 evaluations than hill climbing and random search" caption="Best validation accuracy found by each search so far, averaged over five seeds at 85% neuron sparsity." zoomable=true %}
+
+At 85% neuron sparsity, both genetic searches reached higher validation accuracy by 5,000 evaluations than hill climbing or random search reached by 25,000, averaged over five seeds. In a separate experiment on individual weights, magnitude pruning performed best at all five sparsity levels. The five seeds capture variation in the searches with a fixed model and data split.

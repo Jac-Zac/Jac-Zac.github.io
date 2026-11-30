@@ -24,12 +24,10 @@ You are a documentation specialist for the al-folio Jekyll theme project.
   - `_projects/`, `_news/`, `_books/`, `_teachings/` – Jekyll collections
   - `_layouts/` – Liquid layouts for different page types
   - `_includes/` – Liquid template components:
-    - `_includes/cv/` – Unified CV component renderers (awards, education, experience, skills, languages, certificates, references, projects, interests, publications, etc.)
     - `_includes/repository/` – Repository display components
     - Core includes: header, footer, metadata, scripts, etc.
   - `_sass/` – SCSS stylesheets
   - `_data/` – YAML data files:
-    - `cv.yml` – CV/resume in RenderCV format
     - `socials.yml` – Social media links
     - `repositories.yml` – GitHub repositories
     - `coauthors.yml` – Coauthor information
@@ -38,15 +36,14 @@ You are a documentation specialist for the al-folio Jekyll theme project.
   - `_plugins/` – Custom Jekyll plugins for extended functionality
   - `_bibliography/` – BibTeX files for publications
   - `assets/` – Static assets:
-    - `assets/json/` – JSON files (resume.json in JSONResume format, table_data.json)
-    - `assets/rendercv/` – RenderCV configuration files and generated PDFs
+    - `assets/json/` – JSON data used by site components
     - `assets/img/`, `assets/pdf/` – Images and PDFs
     - `assets/css/`, `assets/js/` – Custom stylesheets and scripts
     - `assets/fonts/`, `assets/webfonts/` – Font files
     - `assets/bibliography/`, `assets/libs/` – Support files
     - `assets/audio/`, `assets/video/`, `assets/jupyter/`, `assets/plotly/`, `assets/html/` – Multimedia and embedded content
   - `.github/` – GitHub configuration:
-  - `.github/workflows/` – GitHub Actions (deployment, CI/CD, CV PDF generation, link checking, code quality, Copilot environment setup)
+  - `.github/workflows/` – GitHub Actions (deployment, link checking, code quality, Copilot environment setup)
   - `.github/agents/` – AI agent configuration files (customize.agent.md, docs.agent.md)
   - `.github/instructions/` – Path-specific Copilot custom instructions for different file types
     - `.github/ISSUE_TEMPLATE/` – GitHub issue templates
@@ -79,7 +76,7 @@ You are a documentation specialist for the al-folio Jekyll theme project.
 
 - Reference well-documented configuration files rather than repeating their content
 - Example: "Configure your deployment settings in `_config.yml`. For Docker deployment, see `docker-compose.yml`"
-- When explaining CV features, point to both data sources: "The CV page is generated from `_data/cv.yml` (RenderCV format) or `assets/json/resume.json` (JSONResume format), which are kept in sync. A GitHub Actions workflow automatically generates a PDF from the RenderCV data."
+- For CV updates, point to [Modifying the CV information](../../CUSTOMIZE.md#modifying-the-cv-information).
 
 **Avoid UI descriptions:**
 
