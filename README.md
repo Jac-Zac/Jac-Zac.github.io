@@ -1,3 +1,30 @@
+# Jacopo Zacchigna
+
+[Research](https://jac-zac.github.io/) · [Projects](https://jac-zac.github.io/projects/) · [Publications](https://jac-zac.github.io/publications/) · [CV](https://jac-zac.github.io/cv/)
+
+My master’s thesis asks how language model agents update their beliefs as they explore a simulated computer network. This repository contains my website and write-ups of my earlier projects.
+
+**Where to start**
+
+- [Implicit Personalization](_projects/01_implicit_personalization.md) asks whether steering a model’s representation of a fictional user changes its answers.
+- [Expert Pursuit](_projects/02_moe_interpretability.md) tests whether the words associated with an expert predict what happens when I switch it off.
+- [Parallel Heat Stencil](_projects/07_hpc_stencil.md) shows how thread placement affected runtime. The [OpenMP comparison](_includes/openmp_comparison.liquid) uses [nine measurements per placement](_data/openmp.csv), in seconds.
+
+**Editing the site**
+
+The [homepage](_pages/about.md) and [CV](_pages/cv.md) share [education and experience](_data/background.yml). The [PDF](assets/pdf/CV.pdf) is updated separately. Each [project](_projects/) supplies its own links and search terms. [News](_news/) and [papers](_bibliography/papers.bib) also appear on the homepage.
+
+**Local checks**
+
+Run `npm ci` once for the formatter. Run `npx prettier . --write` and `docker compose up --build` from the repository root. Open [localhost:8080](http://localhost:8080), check the navigation and images in both themes, then run `docker compose exec jekyll bundle exec ruby bin/check_site.rb` in a second terminal. The [deployment workflow](.github/workflows/deploy.yml) checks links, images and structured data in the production HTML.
+
+Built with [Jekyll](https://jekyllrb.com/) and the [al-folio theme](https://github.com/alshedivat/al-folio) under the [MIT license](LICENSE).
+
+<details>
+<summary>Original al-folio guide, community examples and credits</summary>
+
+The examples, badges and speed tests below refer to the upstream theme.
+
 # al-folio
 
 <div align="center">
@@ -253,6 +280,7 @@ Run the test yourself: [Google Lighthouse PageSpeed Insights](https://pagespeed.
 
 <!--ts-->
 
+- [Jacopo Zacchigna](#jacopo-zacchigna)
 - [al-folio](#al-folio)
   - [User community](#user-community)
   - [Lighthouse PageSpeed Insights](#lighthouse-pagespeed-insights)
@@ -560,3 +588,5 @@ Our most active contributors are welcome to join the maintainers team. If you ar
 The theme is available as open source under the terms of the [MIT License](https://github.com/alshedivat/al-folio/blob/main/LICENSE).
 
 Originally, **al-folio** was based on the [\*folio theme](https://github.com/bogoli/-folio) (published by [Lia Bogoev](https://liabogoev.com) and under the MIT license). Since then, it got a full re-write of the styles and many additional cool features.
+
+</details>

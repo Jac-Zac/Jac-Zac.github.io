@@ -8,25 +8,20 @@ applyTo: "_scripts/**/*.js"
 
 The `_scripts/` directory contains JavaScript files that provide frontend functionality for the al-folio website. These scripts handle:
 
-- **Search functionality** – Ninja-keys integration for search bar
 - **Analytics setup** – Google Analytics, Cronitor, Open Panel integrations
 - **Gallery functionality** – PhotoSwipe lightbox initialization
-- **Liquid template processing** – Files with `.liquid.js` extension process Jekyll Liquid syntax
+- **Liquid template processing** – Jekyll expands Liquid in scripts with front matter
 
 ## Key Script Files
 
-### `search.liquid.js`
+### Site search
 
-- **Purpose:** Generates searchable navigation data for the Ninja-keys search component
-- **Type:** Liquid + JavaScript hybrid (Jekyll processes `.liquid.js` files)
-- **Output:** Compiled to `/assets/js/search-data.js` via permalink frontmatter
-- **Content:** Builds `ninja.data` array from site pages, posts, and navigation structure
-- **Usage:** Included in `_includes/scripts.liquid` and loaded in layouts
+[`_includes/search.liquid`](../../_includes/search.liquid) renders the search dialog and its links. [`assets/js/search-setup.js`](../../assets/js/search-setup.js) filters those links and handles keyboard navigation. Both are included by `_includes/scripts.liquid` when `search_enabled` is set.
 
 ### `photoswipe-setup.js`
 
 - **Purpose:** Initializes PhotoSwipe lightbox for image galleries
-- **Type:** Pure JavaScript with ES6 imports
+- **Type:** ES6 imports with URLs supplied by Liquid
 - **Output:** Compiled to `/assets/js/photoswipe-setup.js`
 - **Dependencies:** PhotoSwipe library (referenced via `site.third_party_libraries`)
 - **Functionality:** Automatically converts `.pswp-gallery` elements into interactive lightbox galleries
@@ -51,41 +46,14 @@ permalink: /assets/js/filename.js
 
 **Key frontmatter fields:**
 
-- `permalink:` – Specifies output path in compiled site (e.g., `/assets/js/search-data.js`)
+- `permalink:` – Specifies output path in compiled site (e.g., `/assets/js/photoswipe-setup.js`)
 - Comments/empty – Files with only JavaScript and no frontmatter are processed as-is
-
-**Processing:**
-
-- `.liquid.js` files – Processed by Jekyll's Liquid engine before JavaScript compilation
-- `.js` files – Processed normally, passed through to assets directory
-- **Note:** Files in `_scripts/` are ignored by Prettier (see `.prettierignore`) because `.liquid.js` files mix Liquid template syntax with JavaScript, which Prettier doesn't support
 
 ## JavaScript Patterns in al-folio
 
-### Liquid + JavaScript Mixing (in `.liquid.js` files)
+### Liquid in scripts
 
-Example from `search.liquid.js`:
-
-```javascript
----
-permalink: /assets/js/search-data.js
----
-// Regular JavaScript
-const ninja = document.querySelector('ninja-keys');
-
-// Liquid processing - Jekyll loops and variables
-ninja.data = [
-  {%- for page in site.pages -%}
-    {
-      id: "nav-{{ page.title | slugify }}",
-      title: "{{ page.title }}",
-      handler: () => {
-        window.location.href = "{{ page.url | relative_url }}";
-      },
-    },
-  {%- endfor -%}
-];
-```
+Scripts with front matter can refer to Jekyll settings. For example, `_scripts/photoswipe-setup.js` uses Liquid to resolve the configured import paths. The `_scripts/` directory is excluded from Prettier because the files mix Liquid and JavaScript. Plain scripts in `assets/js/` are formatted normally.
 
 **Important:**
 
@@ -151,21 +119,9 @@ myservice_enabled: false
 
 ### Modifying Search Data Structure
 
-In `search.liquid.js`:
-
-1. Identify the Liquid loop building `ninja.data` array
-2. Add new properties to each object:
-
-```javascript
-{
-  id: "nav-{{ title | slugify }}",
-  title: "{{ title }}",
-  newField: "{{ page.new_property }}",  // Add new field
-  handler: () => { ... }
-}
-```
-
-3. Rebuild: `docker compose up` will regenerate `/assets/js/search-data.js`
+1. For new keywords, add `search_terms` to the page or project front matter.
+2. To index additional fields, update `data-keywords` in `_includes/search.liquid`. Escape values used in HTML attributes.
+3. Rebuild and test the dialog with a page title, a keyword and a query with no matches. Test keyboard selection and Escape.
 
 ### Updating Gallery Functionality
 
@@ -181,7 +137,7 @@ In `photoswipe-setup.js`:
 
 Files in `_scripts/` are **excluded from Prettier formatting** (defined in `.prettierignore`) because:
 
-- `.liquid.js` files contain mixed Liquid template syntax and JavaScript
+- Scripts with front matter mix Liquid template syntax and JavaScript
 - Prettier doesn't understand or support this hybrid format
 - Manual formatting consistency is required for these files
 
@@ -212,7 +168,7 @@ After `docker compose up`, verify scripts compiled correctly:
 ls _site/assets/js/
 
 # Verify no Liquid syntax in generated output (should be pure JavaScript)
-cat _site/assets/js/search-data.js | head -20
+head -20 _site/assets/js/photoswipe-setup.js
 ```
 
 ### Debugging Script Issues
@@ -239,7 +195,7 @@ cat _site/assets/js/search-data.js | head -20
 
 When modifying JavaScript scripts:
 
-- `.liquid.js` files must have valid Liquid syntax AND valid JavaScript that remains valid after Jekyll processes the Liquid
+- Scripts with front matter need valid Liquid syntax and must produce valid JavaScript after Jekyll renders them
 - Do NOT run Prettier on `_scripts/` files (they are in `.prettierignore` because of Liquid + JavaScript mixing)
 - Test locally with `docker compose up` to verify build succeeds and scripts work
 - For site-wide script inclusion, modify `_includes/scripts.liquid`

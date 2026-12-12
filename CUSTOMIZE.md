@@ -23,7 +23,6 @@ Here we will give you some tips on how to customize the website. One important t
     - [Key Integration Points](#key-integration-points)
   - [Modifying the CV information](#modifying-the-cv-information)
   - [Modifying the user and repository information](#modifying-the-user-and-repository-information)
-    - [Configuring external service URLs](#configuring-external-service-urls)
   - [Creating new pages](#creating-new-pages)
   - [Creating new blog posts](#creating-new-blog-posts)
   - [Creating new projects](#creating-new-projects)
@@ -106,7 +105,9 @@ The project is structured as follows, focusing on the main components that you w
 ├── 📂 _books/: contains the bookshelf pages
 ├── 📄 _config.yml: the configuration file of the template
 ├── 📂 _data/: contains some of the data used in the template
-│   ├── 📄 repositories.yml: users and repositories info in YAML format
+│   ├── 📄 background.yml: education and experience for About and CV
+│   ├── 📄 openmp.csv: heat stencil timings in seconds
+│   ├── 📄 repositories.yml: additional GitHub repositories
 │   └── 📄 socials.yml: your social media and contact info in YAML format
 ├── 📂 _includes/: contains code parts that are included in the main HTML file
 │   └── 📄 news.liquid: defines the news section layout in the about page
@@ -313,35 +314,18 @@ Understanding how these technologies work together will help you customize al-fo
 
 ## Modifying the CV information
 
-Replace [`assets/pdf/CV.pdf`](assets/pdf/CV.pdf) to update the CV. The [CV page](_pages/cv.md) and the About page’s CV link use the path in [`_data/socials.yml`](_data/socials.yml).
+Edit [`_data/background.yml`](_data/background.yml) to change the education and experience shown on About and the CV. The CV uses the longer descriptions and dates when present. Edit [`_pages/cv.md`](_pages/cv.md) for selected work and skills.
+
+Replace [`assets/pdf/CV.pdf`](assets/pdf/CV.pdf) separately. If the file moves, update `cv_pdf` in [`_data/socials.yml`](_data/socials.yml).
 
 ## Modifying the user and repository information
 
-The user and repository information is defined in [\_data/repositories.yml](_data/repositories.yml). You can add as many users and repositories as you want. Both informations are used in the `repositories` section.
-
-### Configuring external service URLs
-
-The repository page uses external services to display GitHub statistics and trophies. By default, these are:
-
-- `github-readme-stats.vercel.app` for user stats and repository cards
-- `github-profile-trophy.vercel.app` for GitHub profile trophies
-
-**Important:** These default services are hosted by third parties and may not be available 100% of the time. For better reliability, privacy, and customization, you can self-host these services and configure your website to use your own instances.
-
-To use your own instances of these services, configure the URLs in [\_config.yml](_config.yml):
+The [repository page](_pages/repositories.md) links to the GitHub account in [`_data/socials.yml`](_data/socials.yml). It lists [projects](_projects/) that have a `code` URL. List other repositories in [`_data/repositories.yml`](_data/repositories.yml) using a title and a path on GitHub.
 
 ```yaml
-external_services:
-  github_readme_stats_url: https://github-readme-stats.vercel.app
-  github_profile_trophy_url: https://github-profile-trophy.vercel.app
+- title: This website
+  path: Jac-Zac/Jac-Zac.github.io
 ```
-
-To self-host these services, follow the deployment instructions in their respective repositories:
-
-- [github-readme-stats](https://github.com/anuraghazra/github-readme-stats)
-- [github-profile-trophy](https://github.com/ryo-ma/github-profile-trophy)
-
-Once deployed, update the URLs above to point to your custom deployment.
 
 ## Creating new pages
 
@@ -756,23 +740,9 @@ navbar_fixed: true
 
 ## Adding social media information
 
-Social media information is managed through the [`jekyll-socials` plugin](https://github.com/george-gca/jekyll-socials). To add your social media links:
+Edit [`_data/socials.yml`](_data/socials.yml) to change contact information and profile URLs. The [contact links](_includes/contact_links.liquid) template controls the visible links, icons and order under the portrait and in search. Edit that template when adding a new profile.
 
-1. Edit [`_data/socials.yml`](_data/socials.yml) to add your social profiles
-2. The plugin will automatically display the social icons based on the order they are defined in the file (see the comments at the top of `_data/socials.yml`)
-
-The template supports icons from:
-
-- [Academicons](https://jpswalsh.github.io/academicons/)
-- [Font Awesome](https://fontawesome.com/)
-- [Scholar Icons](https://louisfacun.github.io/scholar-icons/)
-
-Social media links will appear at the bottom of the `About` page and in the search results by default. You can customize this behavior in [`_config.yml`](_config.yml):
-
-- `enable_navbar_social: true` – Display social links in the navigation bar
-- `socials_in_search: false` – Remove social links from search results
-
-For more details, see the [`jekyll-socials` documentation](https://github.com/george-gca/jekyll-socials).
+In [`_config.yml`](_config.yml), set `enable_navbar_social` to show those links in the homepage navigation or turn off `socials_in_search` to omit them from search. If you add a frequently used Font Awesome icon, update the icon list in [`bin/subset_icons.py`](bin/subset_icons.py) and run `uv run bin/subset_icons.py` to rebuild the smaller font files.
 
 ## Adding a newsletter
 
@@ -782,21 +752,11 @@ Depending on your specified footer behavior, the sign up form either will appear
 
 ## Configuring search features
 
-The theme includes a powerful search functionality that can be customized in [\_config.yml](_config.yml):
+Set `search_enabled: true` in [`_config.yml`](_config.yml) to show site search. Open it with the search button, Command+K or Ctrl+K. The [search template](_includes/search.liquid) renders the links into each page, and [JavaScript](assets/js/search-setup.js) filters them as you type.
 
-```yaml
-bib_search: true
-posts_in_search: true
-search_enabled: true
-socials_in_search: true
-```
+Navigation pages and project titles appear automatically. To include a page outside the menu, set `searchable: true` in its front matter. Use `search_terms` to add related words. For example, the CV includes `resume` so a reader can find it with either spelling.
 
-- `bib_search`: Enables search within your publications/bibliography. When enabled, a search box appears on the publications page, allowing visitors to filter publications by title, author, venue, or year.
-- `posts_in_search`: Includes blog posts in the search index. Users can search for posts by title, content, or tags.
-- `search_enabled`: Enables the site-wide search feature. When enabled, a search box appears in the navigation bar, allowing users to search across your site content.
-- `socials_in_search`: Includes your social media links and contact information in search results. This makes it easier for visitors to find ways to connect with you.
-
-All these search features work in real-time and do not require a page reload.
+Set `posts_in_search: true` to include blog posts. The independent `bib_search` option adds a filter to the publications page.
 
 ## Social media previews
 
@@ -923,17 +883,7 @@ These settings control:
 
 ## Managing publication display
 
-The theme offers several options for customizing how publications are displayed:
-
-```yaml
-enable_publication_thumbnails: true
-max_author_limit: 3
-more_authors_animation_delay: 10
-```
-
-- `enable_publication_thumbnails`: When `true`, displays preview images for publications (if specified in the BibTeX entry with the `preview` field). Set to `false` to disable thumbnails for all publications.
-- `max_author_limit`: Sets the maximum number of authors shown initially for each publication. If a publication has more authors, they are hidden behind a "more authors" link. Leave blank to always show all authors.
-- `more_authors_animation_delay`: Controls the animation speed (in milliseconds) when revealing additional authors. A smaller value means faster animation.
+The [publication layout](_layouts/bib.liquid) shows all authors and provides expandable sections for the abstract and BibTeX citation. Set `enable_publication_thumbnails: true` in [`_config.yml`](_config.yml) to display previews.
 
 To add a thumbnail to a publication, include a `preview` field in your BibTeX entry:
 
