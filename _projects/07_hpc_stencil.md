@@ -2,6 +2,7 @@
 layout: page
 title: Parallel Heat Stencil
 description: An OpenMP and MPI solver ran the same simulation in 179 seconds on one node and 11 seconds on 16 nodes.
+search_terms: OpenMP MPI Leonardo C heat diffusion scaling
 img: assets/img/hpc_mpi_strong_speedup.png
 thumbnail_padded: true
 importance: 2

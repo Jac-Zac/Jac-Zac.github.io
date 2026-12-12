@@ -2,6 +2,7 @@
 layout: page
 title: BayesianFlow
 description: Estimating which pixels vary most across generated digits, and where our sampler went wrong.
+search_terms: BayesDiff uncertainty flow matching
 img: assets/img/bayesianflow.png
 thumbnail_padded: true
 importance: 2

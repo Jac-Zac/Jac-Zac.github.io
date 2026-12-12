@@ -2,6 +2,7 @@
 layout: page
 title: Self-Attention Kernels
 description: My fastest CUDA kernel took 97 ms on an A100. PyTorch took 105 ms with basic operations and 21 ms with optimized attention.
+search_terms: CUDA C++ A100 attention OpenMP SDPA GPU
 img: assets/img/sak_benchmark_strong_scaling.png
 thumbnail_padded: true
 importance: 1

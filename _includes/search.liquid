@@ -1,0 +1,67 @@
+<dialog id="site-search" aria-label="Search the site">
+  <div class="search-panel">
+    <div class="search-controls">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" autofocus autocomplete="off" aria-label="Search the site" placeholder="Search the site">
+      <button type="button" class="search-close">Close</button>
+    </div>
+    <div class="search-results">
+      <section>
+        <h2>Pages</h2>
+        <a href="{{ '/' | relative_url }}" data-keywords="home {{ site.first_name }} {{ site.last_name }}">About</a>
+        {% assign sorted_pages = site.pages | sort: 'nav_order' %}
+        {% for item in sorted_pages %}
+          {% if item.nav or item.searchable %}
+            {% if item.dropdown %}
+              {% for child in item.children %}
+                {% unless child.title == 'divider' %}
+                  <a href="{{ child.permalink | relative_url }}">{{ child.title | escape }}</a>
+                {% endunless %}
+              {% endfor %}
+            {% elsif item.autogen == null and item.url != '/' %}
+              <a href="{{ item.url | relative_url }}" data-keywords="{{ item.search_terms | default: item.meta_description | escape }}">
+                {{- item.title | escape -}}
+              </a>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </section>
+      {% for collection in site.collections %}
+        {% if collection.label == 'posts' and site.posts_in_search != true %}{% continue %}{% endif %}
+        {% if collection.docs.size == 0 %}{% continue %}{% endif %}
+        <section>
+          <h2>{{ collection.label | capitalize }}</h2>
+          {% for item in collection.docs %}
+            {% assign url = item.url | relative_url %}
+            {% if item.inline and collection.label == 'news' %}
+              {% assign url = '/news/' | relative_url | append: '#' | append: item.slug %}
+            {% elsif item.redirect %}
+              {% assign url = item.redirect | relative_url %}
+            {% endif %}
+            <a
+              href="{{ url }}"
+              data-keywords="{{ item.category | escape }} {{ item.search_terms | escape }} {{ item.description | default: item.excerpt | strip_html | strip_newlines | strip | escape }}"
+            >
+              {{- item.title | escape -}}
+            </a>
+          {% endfor %}
+        </section>
+      {% endfor %}
+      {% if site.socials_in_search %}
+        <section>
+          <h2>Contact and profiles</h2>
+          {% include contact_links.liquid search=true %}
+        </section>
+      {% endif %}
+      {% if site.enable_darkmode %}
+        <section>
+          <h2>Theme</h2>
+          <button type="button" data-theme-choice="light">Light theme</button>
+          <button type="button" data-theme-choice="dark">Dark theme</button>
+          <button type="button" data-theme-choice="system">Use system theme</button>
+        </section>
+      {% endif %}
+    </div>
+    <p class="search-status" role="status"></p>
+  </div>
+</dialog>

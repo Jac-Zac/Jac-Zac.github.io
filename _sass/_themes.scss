@@ -13,8 +13,6 @@
   --global-theme-color-subtle: #{rgba(v.$ctp-latte-blue, 0.1)};
   --global-link-hover-color: color-mix(in srgb, #{v.$ctp-latte-blue} 88%, black);
   --global-research-accent-color: #{v.$ctp-latte-mauve};
-  --global-profile-hover-shadow: 0 10px 27px #{rgba(v.$ctp-latte-blue, 0.16)}, 0 0 0 2px #{rgba(v.$ctp-latte-blue, 0.09)};
-  --global-publication-hover-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
   --global-hover-color: #{v.$ctp-latte-blue};
   --global-hover-text-color: #ffffff;
   --global-footer-bg-color: #{v.$ctp-latte-surface0};
@@ -24,8 +22,6 @@
   --global-divider-color: rgba(0, 0, 0, 0.1);
   --global-card-bg-color: #{v.$ctp-latte-mantle};
   --global-highlight-color: #{v.$ctp-latte-red};
-  --global-back-to-top-bg-color: #{rgba(v.$ctp-latte-text, 0.4)};
-  --global-back-to-top-text-color: #{v.$ctp-latte-base};
   --global-newsletter-bg-color: #{v.$ctp-latte-mantle};
   --global-newsletter-text-color: #{v.$ctp-latte-text};
 
@@ -76,16 +72,6 @@
   .only-dark {
     display: none;
   }
-
-  #back-to-top {
-    color: var(--global-back-to-top-text-color);
-    background: var(--global-back-to-top-bg-color);
-    bottom: v.$back-to-top-bottom;
-    right: v.$back-to-top-right;
-    height: v.$back-to-top-height;
-    width: v.$back-to-top-width;
-    z-index: v.$back-to-top-z-index;
-  }
 }
 
 html[data-theme="dark"] {
@@ -98,8 +84,6 @@ html[data-theme="dark"] {
   --global-theme-color-subtle: #{rgba(v.$ctp-mocha-blue, 0.12)};
   --global-link-hover-color: color-mix(in srgb, #{v.$ctp-mocha-blue} 82%, white);
   --global-research-accent-color: #{v.$ctp-mocha-mauve};
-  --global-profile-hover-shadow: 0 10px 29px #{rgba(v.$ctp-mocha-blue, 0.16)}, 0 0 0 2px #{rgba(v.$ctp-mocha-blue, 0.11)};
-  --global-publication-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
   --global-hover-color: #{v.$ctp-mocha-blue};
   --global-hover-text-color: #{v.$ctp-mocha-base};
   --global-footer-bg-color: #{v.$ctp-mocha-surface0};
@@ -108,8 +92,6 @@ html[data-theme="dark"] {
   --global-distill-app-color: #{v.$ctp-mocha-subtext0};
   --global-divider-color: #{v.$ctp-mocha-surface1};
   --global-card-bg-color: #{v.$ctp-mocha-mantle};
-  --global-back-to-top-bg-color: #{rgba(v.$ctp-mocha-text, 0.5)};
-  --global-back-to-top-text-color: #{v.$ctp-mocha-base};
   --global-newsletter-bg-color: #{v.$ctp-mocha-surface0};
   --global-newsletter-text-color: #{v.$ctp-mocha-text};
 
@@ -161,11 +143,6 @@ html[data-theme-setting="dark"] {
 
   #light-toggle-light {
     display: none;
-  }
-
-  #back-to-top {
-    color: var(--global-back-to-top-text-color);
-    background: var(--global-back-to-top-bg-color);
   }
 }
 

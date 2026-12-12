@@ -1,4 +1,4 @@
-$(document).ready(function () {
+(() => {
   if (typeof mediumZoom !== "function") return;
 
   const zoom = mediumZoom("[data-zoomable]", {
@@ -26,4 +26,4 @@ $(document).ready(function () {
       zoom.toggle({ target: image });
     });
   });
-});
+})();

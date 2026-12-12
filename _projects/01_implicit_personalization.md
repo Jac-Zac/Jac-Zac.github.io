@@ -2,6 +2,7 @@
 layout: page
 title: Implicit Personalization
 description: Can we read a fictional user’s traits from a model’s activations? Does steering those activations change its answers?
+search_terms: SPAR personas probes Gemma Llama steering SynthPersona
 img: assets/img/implicit_personalization.png
 thumbnail_padded: true
 importance: 1

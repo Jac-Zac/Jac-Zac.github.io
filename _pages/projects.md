@@ -5,6 +5,7 @@ permalink: /projects/
 meta_description: Jacopo Zacchigna's research on language model interpretability, machine learning and high-performance computing.
 nav: true
 nav_order: 2
+search_terms: interpretability machine learning high-performance computing HPC
 display_categories: [Mechanistic Interpretability, Machine Learning, HPC]
 ---
 

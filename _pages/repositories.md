@@ -1,5 +1,6 @@
 ---
 layout: page
+searchable: true
 permalink: /repositories/
 title: Repositories
 meta_description: Code for Jacopo Zacchigna's projects, publications and website.

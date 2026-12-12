@@ -127,6 +127,8 @@ exclude:
   - assets/img/publication_preview/brownian-motion.gif
   - assets/img/publication_preview/wave-mechanics.gif
   - assets/json/table_data.json
+  - assets/js/search/ # unused command palette library
+  - assets/js/vanilla-back-to-top.min.js
   - assets/jupyter/blog.ipynb
   - assets/plotly/demo.html
   - assets/video/pexels-engin-akyurt-6069112-960x540-30fps.mp4
@@ -194,7 +196,7 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
-  exclude: ["robots.txt", "assets/js/search/*.js"]
+  exclude: ["robots.txt"]
 
 # -----------------------------------------------------------------------------
 # Terser

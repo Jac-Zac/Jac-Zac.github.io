@@ -26,10 +26,8 @@
       {% endif %}
       <!-- Navbar Toggle -->
       <button
-        class="navbar-toggler collapsed ml-auto"
+        class="navbar-toggler collapsed"
         type="button"
-        data-toggle="collapse"
-        data-target="#navbarNav"
         aria-controls="navbarNav"
         aria-expanded="false"
         aria-label="Toggle navigation"
@@ -40,7 +38,7 @@
         <span class="icon-bar bottom-bar"></span>
       </button>
 
-      <div class="collapse navbar-collapse text-right" id="navbarNav">
+      <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ml-auto flex-nowrap">
           {% for page in site.pages %}
             {% if page.permalink == '/' %} {% assign about_title = page.title %} {% endif %}
@@ -125,34 +123,34 @@
               {% endif %}
             {% endif %}
           {% endfor %}
-          {% if site.search_enabled %}
-            <!-- Search -->
-            <li class="nav-item">
-              <button id="search-toggle" title="Search" onclick="openSearchModal()">
-                <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>
-              </button>
-            </li>
-          {% endif %}
-          {% if site.enable_darkmode %}
-            <!-- Toogle theme mode -->
-            <li class="toggle-container">
-              <button id="light-toggle" title="Change theme">
-                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
-                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
-                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
-              </button>
-            </li>
-          {% endif %}
         </ul>
       </div>
-    </div>
-  </nav>
-  {% if site.enable_progressbar %}
-    <!-- Scrolling Progress Bar -->
-    <progress id="progress" value="0">
-      <div class="progress-container">
-        <span class="progress-bar"></span>
+      <div class="nav-tools">
+        {% if site.search_enabled %}
+          <button
+            id="search-toggle"
+            type="button"
+            aria-label="Search"
+            aria-haspopup="dialog"
+            aria-controls="site-search"
+            aria-keyshortcuts="Control+k Meta+k"
+            title="Search"
+          >
+            <span aria-hidden="true">Ctrl K</span>
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          </button>
+        {% endif %}
+        {% if site.enable_darkmode %}
+          <button id="light-toggle" type="button" aria-label="Change theme" title="Change theme">
+            <i class="fa-half-sun-moon" id="light-toggle-system" aria-hidden="true"></i>
+            <i class="fa-solid fa-moon" id="light-toggle-dark" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun" id="light-toggle-light" aria-hidden="true"></i>
+          </button>
+        {% endif %}
       </div>
-    </progress>
-  {% endif %}
+    </div>
+    {% if site.enable_progressbar %}
+      <progress id="progress" value="0" aria-hidden="true"></progress>
+    {% endif %}
+  </nav>
 </header>

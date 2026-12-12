@@ -181,61 +181,53 @@ code {
   }
 }
 
-// Progress bars
-
-progress {
-  /* Positioning */
-  position: fixed;
-  left: 0;
-  top: 56px;
-  z-index: 10;
-
-  /* Dimensions */
+#progress {
+  position: absolute;
   width: 100%;
-  height: 1px;
-
-  /* Reset the appearance */
-  -webkit-appearance: none;
-  -moz-appearance: none;
+  height: 2px;
+  left: 0;
+  bottom: -1px;
   appearance: none;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
 
-  /* Get rid of the default border in Firefox/Opera. */
-  border: none;
+  &::-webkit-progress-bar {
+    background: transparent;
+  }
 
-  /* Progress bar container for Firefox/IE10  */
-  background-color: transparent;
+  &::-webkit-progress-value {
+    background: var(--global-theme-color);
+  }
 
-  /* Progress bar value for IE10  */
-  color: var(--global-theme-color);
+  &::-moz-progress-bar {
+    background: var(--global-theme-color);
+  }
 }
 
-progress::-webkit-progress-bar {
-  background-color: transparent;
-}
-
-progress::-webkit-progress-value {
-  background-color: var(--global-theme-color);
-}
-
-progress::-moz-progress-bar {
-  background-color: var(--global-theme-color);
-}
-
-.progress-container {
-  width: 100%;
-  background-color: transparent;
+#back-to-top {
   position: fixed;
-  top: 56px;
-  left: 0;
-  height: 5px;
-  display: block;
-}
+  display: grid;
+  place-items: center;
+  bottom: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 50%;
+  color: var(--global-theme-color);
+  background: var(--global-bg-color);
+  z-index: 20;
 
-.progress-bar {
-  background-color: var(--global-theme-color);
-  width: 0%;
-  display: block;
-  height: inherit;
+  i {
+    transform: rotate(-90deg);
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: currentColor;
+    text-decoration: none;
+  }
 }
 
 // Code copy control
@@ -592,25 +584,6 @@ swiper-container {
   .ps-algorithm.with-caption > .ps-line:first-child {
     border-bottom: 2px solid var(--global-text-color);
   }
-}
-
-// Ninja Keys
-// for more options, check https://github.com/ssleptsov/ninja-keys?tab=readme-ov-file#css-variables
-ninja-keys {
-  --ninja-accent-color: var(--global-theme-color);
-  --ninja-icon-size: 0px;
-  --ninja-modal-background: var(--global-bg-color);
-  --ninja-selected-background: var(--global-theme-color-subtle);
-  --ninja-selected-text-color: var(--global-text-color);
-  --ninja-z-index: 1031;
-}
-
-ninja-keys::part(ninja-input) {
-  color: var(--ninja-selected-text-color);
-}
-
-ninja-keys::part(ninja-input-wrapper) {
-  background: var(--global-bg-color);
 }
 
 // Books shelf

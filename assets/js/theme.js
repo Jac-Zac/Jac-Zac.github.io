@@ -1,5 +1,3 @@
-// Has to be in the head tag, otherwise a flicker effect will occur.
-
 // Toggle through light, dark, and system theme settings.
 let toggleThemeSetting = () => {
   let themeSetting = determineThemeSetting();
@@ -14,7 +12,11 @@ let toggleThemeSetting = () => {
 
 // Change the theme setting and apply the theme.
 let setThemeSetting = (themeSetting) => {
-  localStorage.setItem("theme", themeSetting);
+  try {
+    localStorage.setItem("theme", themeSetting);
+  } catch {
+    // A private browsing policy can disable storage. Keep the in-page setting.
+  }
 
   document.documentElement.setAttribute("data-theme-setting", themeSetting);
 
@@ -26,7 +28,6 @@ let applyTheme = () => {
   let theme = determineComputedTheme();
 
   setGiscusTheme(theme);
-  setSearchTheme(theme);
   setCookieConsentTheme(theme);
   updateCalendarUrl();
 
@@ -57,14 +58,13 @@ let applyTheme = () => {
 
   document.documentElement.setAttribute("data-theme", theme);
 
-  // Add class to tables.
-  let tables = document.getElementsByTagName("table");
-  for (let i = 0; i < tables.length; i++) {
-    if (theme == "dark") {
-      tables[i].classList.add("table-dark");
-    } else {
-      tables[i].classList.remove("table-dark");
-    }
+  const control = document.getElementById("light-toggle");
+  if (control) {
+    const setting = determineThemeSetting();
+    const next = { system: "light", light: "dark", dark: "system" };
+    const label = `Theme: ${setting}. Switch to ${next[setting]}`;
+    control.title = label;
+    control.setAttribute("aria-label", label);
   }
 
   // Set jupyter notebooks themes.
@@ -223,17 +223,6 @@ let setVegaLiteTheme = (theme) => {
   });
 };
 
-let setSearchTheme = (theme) => {
-  const ninjaKeys = document.querySelector("ninja-keys");
-  if (!ninjaKeys) return;
-
-  if (theme === "dark") {
-    ninjaKeys.classList.add("dark");
-  } else {
-    ninjaKeys.classList.remove("dark");
-  }
-};
-
 let setCookieConsentTheme = (theme) => {
   // Sync cookie consent modal with site's theme
   // The cookie consent library supports dark mode via the cc--darkmode class
@@ -246,50 +235,11 @@ let setCookieConsentTheme = (theme) => {
   }
 };
 
-// Determine the expected state of the theme toggle, which can be "dark", "light", or
-// "system". Default is "system".
-let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
-  if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
-    themeSetting = "system";
-  }
-  return themeSetting;
-};
-
-// Determine the computed theme, which can be "dark" or "light". If the theme setting is
-// "system", the computed theme is determined based on the user's system preference.
-let determineComputedTheme = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
-    const userPref = window.matchMedia;
-    if (userPref && userPref("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    } else {
-      return "light";
-    }
-  } else {
-    return themeSetting;
-  }
-};
-
-let initTheme = () => {
-  let themeSetting = determineThemeSetting();
-
-  setThemeSetting(themeSetting);
-
-  // Add event listener to the theme toggle button.
-  document.addEventListener("DOMContentLoaded", function () {
-    const mode_toggle = document.getElementById("light-toggle");
-
-    mode_toggle.addEventListener("click", function () {
-      toggleThemeSetting();
-    });
-  });
-
-  // Add event listener to the system theme preference change.
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
-    applyTheme();
-  });
+const determineThemeSetting = () => document.documentElement.dataset.themeSetting || "system";
+const preferredDark = window.matchMedia("(prefers-color-scheme: dark)");
+const determineComputedTheme = () => {
+  const setting = determineThemeSetting();
+  return setting === "system" ? (preferredDark.matches ? "dark" : "light") : setting;
 };
 
 // Get the appropriate background color for Google Calendar based on current theme
@@ -321,3 +271,9 @@ let updateCalendarUrl = () => {
     iframe.src = getCalendarUrl(iframe.dataset.calendarId, iframe.dataset.timezone || "UTC");
   }
 };
+
+document.getElementById("light-toggle")?.addEventListener("click", toggleThemeSetting);
+preferredDark.addEventListener("change", () => {
+  if (determineThemeSetting() === "system") applyTheme();
+});
+applyTheme();

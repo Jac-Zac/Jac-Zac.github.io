@@ -2,6 +2,7 @@
 layout: page
 title: Expert Pursuit
 description: Do the tokens that describe an expert predict what happens when you switch it off?
+search_terms: MoE OLMoE GPT-OSS mixture of experts tokens ablation
 img: assets/img/moe_evr_heatmap.png
 thumbnail_padded: true
 importance: 2

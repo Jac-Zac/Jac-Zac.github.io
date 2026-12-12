@@ -2,6 +2,7 @@
 layout: page
 title: LoRA & DoRA in tinygrad
 description: Fine-tuning helped a classifier recognize shirts but lowered its overall accuracy on Fashion-MNIST.
+search_terms: parameters low rank fine tuning adapters
 img: assets/img/lora_linear_transformation.png
 importance: 3
 category: Machine Learning

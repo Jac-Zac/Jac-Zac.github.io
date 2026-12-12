@@ -5,6 +5,7 @@ title: Publications
 meta_description: Peer-reviewed publications by Jacopo Zacchigna.
 nav: true
 nav_order: 3
+search_terms: herbarium specimen labels metadata computer vision Donut Plants DOI BibTeX
 ---
 
 {% include bib_search.liquid %}

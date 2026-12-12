@@ -2,6 +2,7 @@
 layout: page
 title: Pruning with Genetic Search
 description: Accuracy fell from 88.9% to 80.3% when I removed 85% of the hidden neurons without retraining.
+search_terms: genetic algorithms sparsity pruning Fashion-MNIST
 img: assets/img/ga_pruning.png
 thumbnail_padded: true
 importance: 1

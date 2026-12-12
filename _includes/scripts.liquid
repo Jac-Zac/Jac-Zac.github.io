@@ -1,12 +1,25 @@
-<!-- jQuery -->
-<script
-  src="{{ site.third_party_libraries.jquery.url.js }}"
-  integrity="{{ site.third_party_libraries.jquery.integrity.js }}"
-  crossorigin="anonymous"
-></script>
+{% comment %}The main navigation is native. Optional al-folio widgets still require Bootstrap JS and jQuery.{% endcomment %}
+{% assign dropdowns = site.pages | where: 'dropdown', true %}
+{% if page.pretty_table
+  or page.toc.sidebar
+  or site.enable_tooltips
+  or site.enable_masonry
+  or page.chart.chartjs
+  or page.images.lightbox2
+  or dropdowns.size > 0
+  or content contains 'data-toggle='
+  or content contains 'jupyter-notebook-iframe-container'
+%}
+  <!-- jQuery -->
+  <script
+    src="{{ site.third_party_libraries.jquery.url.js }}"
+    integrity="{{ site.third_party_libraries.jquery.integrity.js }}"
+    crossorigin="anonymous"
+  ></script>
 
-<!-- Bootstrap -->
-<script src="{{ '/assets/js/bootstrap.bundle.min.js' | relative_url }}"></script>
+  <!-- Bootstrap -->
+  <script src="{{ '/assets/js/bootstrap.bundle.min.js' | relative_url }}"></script>
+{% endif %}
 
 {% if site.enable_masonry %}
   <!-- Masonry & imagesLoaded -->
@@ -178,7 +191,10 @@
 {% if page.pretty_table %}
   <script src="{{ '/assets/js/no_defer.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
-<script defer src="{{ '/assets/js/common.js' | relative_url | bust_file_cache }}"></script>
+{% if page.toc.sidebar or content contains 'data-toggle="popover"' or content contains 'jupyter-notebook-iframe-container' %}
+  <script defer src="{{ '/assets/js/common.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
+<script defer src="{{ '/assets/js/navigation.js' | relative_url | bust_file_cache }}"></script>
 {% if content contains '<pre' %}
   <script defer src="{{ '/assets/js/copy_code.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
@@ -299,11 +315,6 @@
   ></script>
 {% endif %}
 
-{% if site.enable_progressbar %}
-  <!-- Scrolling Progress Bar -->
-  <script defer src="{{ '/assets/js/progress-bar.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
-{% endif %}
-
 {% if page.images %}
   <!-- Image Layouts -->
   {% if page.images.compare %}
@@ -357,25 +368,14 @@
 {% endif %}
 
 {% if site.back_to_top %}
-  <!-- Back to Top -->
-  <script src="{{ '/assets/js/vanilla-back-to-top.min.js' | relative_url | bust_file_cache }}"></script>
-  <script>
-    addBackToTop();
-  </script>
+  <a id="back-to-top" href="#main" aria-label="Back to top" title="Back to top" hidden>
+    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </a>
 {% endif %}
 
 {% if site.search_enabled %}
-  <!-- Search -->
-  <ninja-keys
-    hideBreadcrumbs
-    noAutoLoadMdIcons
-    openHotkey=""
-    placeholder="Type to start searching"
-    data-module-url="{{ '/assets/js/search/ninja-keys.min.js' | relative_url | bust_file_cache }}"
-    data-search-url="{{ '/assets/js/search-data.js' | relative_url }}"
-  ></ninja-keys>
+  {% include search.liquid %}
   <script defer src="{{ '/assets/js/search-setup.js' | relative_url | bust_file_cache }}"></script>
-  <script defer src="{{ '/assets/js/shortcut-key.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
 {% if site.newsletter.enabled %}
