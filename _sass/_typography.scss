@@ -129,7 +129,7 @@ table.table a {
   }
 }
 
-.post :is(p, .caption, li, .post-content) a:not(.btn, .resource-link, .figure-zoom, .card),
+.post :is(p, .caption, li, .post-content) a:not(.btn, .resource-link, .figure-zoom, .card, .paper-title),
 footer.sticky-bottom .container a {
   text-decoration: underline;
   text-decoration-thickness: 1px;

@@ -1,56 +1,33 @@
-// create element for copy button in code blocks
-var codeBlocks = document.querySelectorAll("pre");
-codeBlocks.forEach(function (codeBlock) {
-  if (
-    (codeBlock.querySelector("pre:not(.lineno)") || codeBlock.querySelector("code")) &&
-    codeBlock.querySelector("code:not(.language-chartjs)") &&
-    codeBlock.querySelector("code:not(.language-diff2html)") &&
-    codeBlock.querySelector("code:not(.language-echarts)") &&
-    codeBlock.querySelector("code:not(.language-geojson)") &&
-    codeBlock.querySelector("code:not(.language-mermaid)") &&
-    codeBlock.querySelector("code:not(.language-plotly)") &&
-    codeBlock.querySelector("code:not(.language-vega_lite)")
-  ) {
-    // create copy button
-    var copyButton = document.createElement("button");
-    copyButton.className = "copy";
-    copyButton.type = "button";
-    copyButton.ariaLabel = "Copy code to clipboard";
-    copyButton.innerText = "Copy";
-    copyButton.innerHTML = '<i class="fa-solid fa-clipboard"></i>';
+for (const block of document.querySelectorAll("pre")) {
+  const code = block.querySelector("pre:not(.lineno)") || block.querySelector("code");
+  if (!code || block.closest("pre pre") || /language-(chartjs|diff2html|echarts|geojson|mermaid|plotly|vega_lite)/.test(code.className)) continue;
 
-    // get code from code block and copy to clipboard
-    copyButton.addEventListener("click", function () {
-      // check if code block has line numbers
-      // i.e. `kramdown.syntax_highlighter_opts.block.line_numbers` set to true in _config.yml
-      // or using `jekyll highlight` liquid tag with `linenos` option
-      if (codeBlock.querySelector("pre:not(.lineno)")) {
-        // get code from code block ignoring line numbers
-        var code = codeBlock.querySelector("pre:not(.lineno)").innerText.trim();
-      } else {
-        // if (codeBlock.querySelector('code')) {
-        // get code from code block when line numbers are not displayed
-        var code = codeBlock.querySelector("code").innerText.trim();
-      }
-      window.navigator.clipboard.writeText(code);
-      copyButton.innerText = "Copied";
-      copyButton.innerHTML = '<i class="fa-solid fa-clipboard-check"></i>';
-      var waitFor = 3000;
+  const wrapper = document.createElement("div");
+  wrapper.className = "code-display-wrapper";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "copy";
+  const label = block.classList.contains("bibtex") ? "Copy BibTeX" : "Copy code";
+  button.textContent = label;
+  button.setAttribute("aria-live", "polite");
 
-      setTimeout(function () {
-        copyButton.innerText = "Copy";
-        copyButton.innerHTML = '<i class="fa-solid fa-clipboard"></i>';
-      }, waitFor);
-    });
+  let reset;
+  button.addEventListener("click", async () => {
+    clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText(code.textContent.trim());
+      button.textContent = "Copied";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = "Selected for copying";
+    }
+    reset = setTimeout(() => (button.textContent = label), 2500);
+  });
 
-    // create wrapper div
-    var wrapper = document.createElement("div");
-    wrapper.className = "code-display-wrapper";
-
-    // add copy button and code block to wrapper div
-    const parent = codeBlock.parentElement;
-    parent.insertBefore(wrapper, codeBlock);
-    wrapper.append(codeBlock);
-    wrapper.append(copyButton);
-  }
-});
+  block.before(wrapper);
+  wrapper.append(block, button);
+}

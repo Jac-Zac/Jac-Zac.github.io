@@ -238,29 +238,31 @@ progress::-moz-progress-bar {
   height: inherit;
 }
 
-// Copy button
+// Code copy control
 
 .code-display-wrapper {
   position: relative;
 
   .copy {
-    background: var(--global-card-bg-color);
-    border-color: var(--global-bg-color);
-    border-radius: 0.3rem;
-    border-style: none;
-    color: var(--global-text-color);
-    font-size: medium;
-    opacity: 0;
     position: absolute;
-    right: 0.2rem;
-    top: 0.2rem;
+    top: 0.4rem;
+    right: 0.4rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.3rem;
+    background: var(--global-bg-color);
+    color: var(--global-text-color);
+    min-height: 2.25rem;
+    padding-inline: 0.65rem;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--global-theme-color);
+      border-color: currentColor;
+    }
   }
 
-  &:active .copy,
-  &:focus .copy,
-  &:hover .copy {
-    color: var(--global-hover-color);
-    opacity: 1;
+  pre {
+    padding-top: 3.25rem;
   }
 }
 
