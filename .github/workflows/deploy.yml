@@ -7,6 +7,8 @@ on:
       - main
     paths:
       - "assets/**"
+      - "bin/check_site.rb"
+      - "_data/**"
       - "_plugins/**"
       - "_sass/**"
       - "_scripts/**"
@@ -36,6 +38,8 @@ on:
       - main
     paths:
       - "assets/**"
+      - "bin/check_site.rb"
+      - "_data/**"
       - "_plugins/**"
       - "_sass/**"
       - "_scripts/**"
@@ -104,6 +108,8 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Check local links, images and structured data
+        run: bundle exec ruby bin/check_site.rb
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
