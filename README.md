@@ -2,7 +2,7 @@
 
 [Research](https://jac-zac.github.io/) · [Projects](https://jac-zac.github.io/projects/) · [Publications](https://jac-zac.github.io/publications/) · [CV](https://jac-zac.github.io/cv/)
 
-My master’s thesis asks how language model agents update their beliefs as they explore a simulated computer network. This repository contains my website and write-ups of my earlier projects.
+My master’s thesis asks how language model agents update and report their beliefs. This repository contains my website and write-ups of my earlier projects.
 
 **Where to start**
 

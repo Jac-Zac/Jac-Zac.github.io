@@ -8,11 +8,13 @@
     <div class="search-results">
       <section>
         <h2>Pages</h2>
+        {% assign about = site.pages | where: 'permalink', '/' | first %}
         <a
           href="{{ '/' | relative_url }}"
-          data-keywords="home {{ site.first_name }} {{ site.last_name }} thesis UCL Trieste Parallax mechanistic interpretability AI safety LLM research beliefs agents"
-          >About</a
+          data-keywords="home {{ site.first_name }} {{ site.last_name }} {{ about.search_terms | escape }}"
         >
+          {{- about.title | default: 'About' | escape -}}
+        </a>
         {% assign sorted_pages = site.pages | sort: 'nav_order' %}
         {% for item in sorted_pages %}
           {% if item.nav or item.searchable %}
