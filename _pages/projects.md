@@ -19,12 +19,12 @@ display_categories: [Mechanistic Interpretability, Machine Learning, HPC]
           {% comment %}Keep existing links to the original, unescaped category names working.{% endcomment %}
           <a name="{{ category }}" aria-hidden="true"></a>
           <h2 id="{{ category | slugify }}">{% if category == 'HPC' %}High-Performance Computing{% else %}{{ category }}{% endif %}</h2>
-          {% include projects.liquid projects=group %}
+          {% include projects.liquid projects=group first_group=forloop.first %}
         </section>
       {% endif %}
     {% endfor %}
   {% else %}
-    {% include projects.liquid projects=sorted_projects %}
+    {% include projects.liquid projects=sorted_projects first_group=true %}
   {% endif %}
   <a class="all-repos" href="{{ '/repositories/' | relative_url }}">All code repositories <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </div>

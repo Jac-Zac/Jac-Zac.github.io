@@ -31,9 +31,13 @@
             <img class="preview rounded" src="{{ entry.preview }}" alt="{{ entry.preview_alt | escape }}" loading="lazy">
           {% else %}
             {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
+            {% assign priority = null %}
+            {% if page.url == '/publications/' and index == 1 %}
+              {% assign priority = 'high' %}
+            {% endif %}
             {%
               include figure.liquid
-              loading="lazy"
+              fetchpriority=priority
               path=entry_path
               sizes="(min-width: 768px) 220px, min(100vw - 30px, 400px)"
               class="img-fluid preview rounded"

@@ -10,7 +10,15 @@
       href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}"
     >
       {% if project.img %}
-        {% include figure.liquid path=project.img sizes=sizes alt=project.img_alt width=project.img_width height=project.img_height class="card-img-top" %}
+        {% assign card_sizes = project.thumbnail_sizes | default: sizes %}
+        {% assign priority = null %}
+        {% if include.first_group and forloop.first %}
+          {% assign priority = 'high' %}
+        {% endif %}
+        {%
+          include figure.liquid path=project.img sizes=card_sizes alt=project.img_alt width=project.img_width height=project.img_height
+          class="card-img-top" fetchpriority=priority
+        %}
       {% endif %}
       <div class="card-body">
         {% if site.enable_project_categories and page.display_categories %}

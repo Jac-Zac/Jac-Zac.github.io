@@ -5,6 +5,7 @@ description: Do the tokens that describe an expert predict what happens when you
 search_terms: MoE OLMoE GPT-OSS mixture of experts tokens ablation
 img: assets/img/moe_evr_heatmap.png
 thumbnail_padded: true
+thumbnail_sizes: "(min-width: 1000px) 300px, (min-width: 768px) 30vw, 60vw"
 importance: 2
 category: Mechanistic Interpretability
 slides: https://canva.link/6w5ug5hf2pqogjh

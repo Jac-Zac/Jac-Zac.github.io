@@ -63,7 +63,9 @@
       {% if include.title %}
         title="{{ include.title | escape }}"
       {% endif %}
-      {% if include.loading %}
+      {% if include.fetchpriority == 'high' %}
+        loading="eager"
+      {% elsif include.loading %}
         loading="{{ include.loading }}"
       {% elsif site.lazy_loading_images %}
         loading="lazy"

@@ -2,8 +2,11 @@
   const viewer = document.getElementById("figure-viewer");
   if (!viewer?.showModal) return;
   const frame = viewer.querySelector(".viewer-frame");
-  const original = viewer.querySelector("a");
   const size = viewer.querySelector(".viewer-size");
+  const original = document.createElement("a");
+  original.textContent = "Open image";
+  original.target = "_blank";
+  original.rel = "noopener";
 
   function setSize(actual) {
     const image = frame.querySelector("img");
@@ -27,6 +30,7 @@
       image.src = thumbnail.currentSrc || thumbnail.src;
       frame.replaceChildren(image);
       original.href = link.href;
+      size.after(original);
       viewer.showModal();
       setSize(false);
 
