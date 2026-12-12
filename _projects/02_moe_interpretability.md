@@ -14,7 +14,7 @@ code: https://github.com/Jac-Zac/MoE_Interp
 
 I developed **Expert Pursuit** to describe individual experts in a mixture-of-experts (MoE) model. For one expert in OLMoE, the method returned a list of tokens including `35`, `2004` and `twenty`.
 
-How much did the model rely on those experts? Disabling the ten selected for numbers lowered the number-token score by **0.05** from 3.70. Disabling a random set lowered it by 0.03.
+Did the token lists predict which experts mattered? Disabling the ten experts that Expert Pursuit selected for country names lowered the model’s score for those tokens by **0.40**, compared with **0.17** for a random set. For numbers and offensive words, the effects were close to random.
 
 ## How much do the tokens explain?
 
@@ -75,7 +75,11 @@ The baseline used at most 1,500 activations per expert. SOMP used all available 
 
 ## What changed when I disabled experts?
 
-I used gate attribution patching to estimate how disabling each expert would change a score for a group of tokens. I ranked experts by that estimate, then zeroed the top experts' routing weights during generation. For comparison, I selected experts whose token lists overlapped most with the target group and tested a random set as well.
+For each group of target tokens I [selected three sets of ten experts](https://github.com/Jac-Zac/MoE_Interp/blob/cb839567ffc34905c5f4479694a018fdf0ccb01e/src/moe_interp/circuit/expert_sets.py#L46-L116).
+
+- **Gate attribution** estimates how far the score would fall if I disabled each expert. I took the ten largest estimated drops.
+- **Expert Pursuit** searches only among the target tokens. I took the ten experts whose first ten directions explained the most variance (EVR@10).
+- **Random** uses one draw of ten experts from the same layers as the gate-attribution set.
 
 <div class="row">
   <div class="col-md-4">
@@ -91,7 +95,7 @@ I used gate attribution patching to estimate how disabling each expert would cha
 
 Red marks experts whose removal is estimated to lower the score. Blue marks those whose removal is estimated to raise it. Each panel uses its own colour scale and clips the most extreme values.
 
-I disabled ten experts at a time in OLMoE. Each score is the mean logit of the target tokens minus the vocabulary mean, averaged over the generated continuation. The last three columns show the **drop from the unmodified model**, in logit units.
+I disabled each set in OLMoE by setting its routing weights to zero during generation. Each score is the mean logit of the target tokens minus the vocabulary mean, averaged over the generated continuation. The last three columns show the **drop from the unmodified model**, in logit units.
 
 <div class="table-responsive" role="region" aria-label="Score changes after disabling ten experts" tabindex="0" markdown="1">
 
@@ -103,6 +107,8 @@ I disabled ten experts at a time in OLMoE. Each score is the mean logit of the t
 
 </div>
 
-On 18 held-out country prompts, the drop of **0.49** for gate attribution had a 95% paired bootstrap interval of **0.29–0.70**. That interval compares the intervention with the unmodified model. I used one random set per concept, matched by layer to the gate-attribution set. Differences between selection methods are descriptive.
+The Expert Pursuit drop was larger than the random drop for countries, slightly larger for numbers and smaller for offensive words. One random draw per concept leaves the size of those gaps uncertain.
+
+On 18 held-out country prompts, the **0.49** drop for gate attribution had a 95% paired bootstrap interval of **0.29–0.70**. That interval compares the intervention with the unmodified model. It doesn’t measure the difference between selection methods.
 
 The country and number evaluations each included 18 additional neutral prompts. The full prompt lists are absent from the public repository. The offensive-word score uses a separate dataset and a word list, so it only measures the model's tendency to use those words.

@@ -469,17 +469,22 @@ html[data-theme="dark"] .project-grid .card {
     }
   }
 
-  .table-responsive table {
-    min-width: 26rem;
-  }
-
   @media (max-width: 575.98px) {
     article {
       font-size: 1rem;
     }
-    th,
-    td {
+    table th,
+    table td {
       padding-inline: 0.4rem;
+    }
+
+    .table-responsive {
+      th,
+      td {
+        font-size: clamp(0.8125rem, 3.7vw, 0.95rem);
+        padding-inline: 0.25rem;
+        hyphens: auto;
+      }
     }
   }
 }

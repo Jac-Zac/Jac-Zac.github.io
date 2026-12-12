@@ -16,8 +16,8 @@
       <label><input type="radio" name="metric" value="speedup" checked> Speedup</label>
       <label><input type="radio" name="metric" value="seconds"> Elapsed time</label>
     </div>
-    <p class="speedup">Each bar shows the speedup over one thread. Longer is faster.</p>
-    <p class="seconds">Each bar shows the time for the same grid in seconds. Shorter is faster.</p>
+    <p class="speedup">A full bar is the best measured speedup, 27.5×. Ideal scaling at 112 threads would be 112×.</p>
+    <p class="seconds">A full bar is the one-thread time of 154.37 s. Shorter bars indicate faster runs.</p>
     <table aria-label="OpenMP performance by thread count and placement">
       <thead>
         <tr>
@@ -33,7 +33,9 @@
             {% for policy in policies %}
               {% assign seconds = run[policy] | times: 1.0 %}
               <td>
-                <span class="speedup">{{ baseline | divided_by: seconds | round: 2 }}×</span>
+                <span class="speedup">
+                  {%- if run.threads == '1' %}1.00{% else %}{{ baseline | divided_by: seconds | round: 2 }}{% endif %}×</span
+                >
                 <span class="seconds">{{ seconds | round: 2 }} s</span>
                 <span
                   class="timing-bar"
@@ -48,7 +50,7 @@
     </table>
   </fieldset>
   <figcaption class="caption">
-    One Leonardo node, 25,000 × 25,000 cells. The two columns share a linear scale starting at zero.
+    One Leonardo node, 25,000 × 25,000 cells, 200 iterations. The two columns share a linear scale starting at zero.
     <a href="{{ '/assets/img/hpc_openmp_speedup.png' | relative_url }}">Original log–log plot</a>
   </figcaption>
 </figure>

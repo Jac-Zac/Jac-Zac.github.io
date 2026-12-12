@@ -1,17 +1,18 @@
 ---
 layout: page
 title: Parallel Heat Stencil
-description: An OpenMP and MPI solver ran the same simulation in 179 seconds on one node and 11 seconds on 16 nodes.
+description: Heat diffusion took 179 seconds with 24 threads on one node and 11 seconds with 384 threads across 16 nodes.
 search_terms: OpenMP MPI Leonardo C heat diffusion scaling
-img: assets/img/hpc_mpi_strong_speedup.png
-thumbnail_padded: true
+img: assets/img/hpc_stencil_simulation_poster.webp
+img_width: 640
+img_height: 640
 importance: 2
 category: HPC
 code: https://github.com/Jac-Zac/HPC_Final_Project
 slides: https://canva.link/eyg24os7b2z8kkh
 ---
 
-Starting from a [C template](https://github.com/Jac-Zac/HPC_Final_Project/blob/4b55ea2d56ed338356a9dc07177e990ef836c3fa/src/stencil_template_parallel.c), I parallelized the grid update with OpenMP and implemented the MPI exchange of boundary values between blocks. A fixed simulation that took **178.75 s on one node** ran in **10.67 s on 16 nodes**.
+Starting from a [C template](https://github.com/Jac-Zac/HPC_Final_Project/blob/4b55ea2d56ed338356a9dc07177e990ef836c3fa/src/stencil_template_parallel.c), I parallelized the grid update with OpenMP and implemented the MPI exchange of boundary values between blocks. A fixed simulation took **178.75 s with 24 threads on one node** and **10.67 s with 384 threads across 16 nodes**.
 
 At each step, the solver adds heat at fixed points. Each cell then takes half its current value plus one eighth of each of its four neighbours' values. My [correctness tests](https://github.com/Jac-Zac/HPC_Final_Project/blob/main/python_src/testing/test_stencil.py) compare the C and Python results cell by cell on small grids with periodic and non-periodic boundaries.
 
@@ -62,7 +63,9 @@ Each MPI rank owns one block. It starts sending and receiving edge cells, update
 
 {% include figure.liquid path="assets/img/hpc_mpi_time_breakdown.png" class="img-fluid rounded z-depth-1 my-3" alt="The maximum computation time exceeds the maximum communication time at every tested rank count." zoomable=true zoom_original=true caption="The stacked bars show two maxima, which can come from different ranks. The speedup plots use elapsed wall time." %}
 
-For strong scaling, I kept a 50,000 × 50,000 grid and 1,000 iterations fixed. Wall time fell from **178.75 s on one node to 10.67 s on 16 nodes**, a **16.76×** speedup. Both runs used three MPI ranks per node and eight threads per rank. In the weak-scaling runs, I grew the grid with the node count and wall time stayed around **44 s** through 48 ranks.
+For strong scaling, I kept a 50,000 × 50,000 grid and 1,000 iterations fixed. Wall time fell from **178.75 s on one node to 10.67 s on 16 nodes**, a **16.76×** speedup. Both runs used three MPI ranks per node and eight threads per rank. The speedup slightly exceeds the ideal linear factor of 16. I didn’t isolate the cause.
+
+In the weak-scaling runs, I grew the grid with the node count and wall time stayed around **44 s** through 48 ranks.
 
 <div class="row">
 <div class="col-sm-6 mt-3 mt-md-0">

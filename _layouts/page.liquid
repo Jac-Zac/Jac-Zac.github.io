@@ -11,7 +11,9 @@ layout: default
 <div class="post{% if page.collection == 'projects' %} project-page{% endif %}">
   <header class="post-header">
     {% if page.collection == 'projects' %}
-      <a class="project-category" href="{{ '/projects/' | relative_url }}#{{ page.category | slugify }}">{{ page.category }}</a>
+      <a class="project-category" href="{{ '/projects/' | relative_url }}#{{ page.category | slugify }}">
+        {%- if page.category == 'HPC' %}High-Performance Computing{% else %}{{ page.category }}{% endif -%}
+      </a>
     {% endif %}
     <h1 class="post-title">{{ page.title | escape }}</h1>
     {% if page.collection == 'projects' %}

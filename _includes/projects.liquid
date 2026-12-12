@@ -10,7 +10,7 @@
       href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}"
     >
       {% if project.img %}
-        {% include figure.liquid path=project.img sizes=sizes alt="" class="card-img-top" %}
+        {% include figure.liquid path=project.img sizes=sizes alt=project.img_alt width=project.img_width height=project.img_height class="card-img-top" %}
       {% endif %}
       <div class="card-body">
         {% if site.enable_project_categories and page.display_categories %}

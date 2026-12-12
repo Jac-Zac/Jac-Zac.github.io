@@ -30,7 +30,7 @@ What does a language model believe about the parts of its environment it can't s
 
 I built a viewer to replay the agent's decisions. I compare its predictions with Bayesian estimates and train probes to see which network properties I can read from its activations. I work with [Mario Giulianelli](https://glnmario.github.io/) and [Gabriele Sarti](https://gsarti.com/) as a [Parallax](https://parallx.ai/) Research Fellow.
 
-At [SPAR](https://sparai.org/), I studied [how models represent the people they talk to]({% link _projects/01_implicit_personalization.md %}). I've also worked on [interpreting mixture-of-experts models]({% link _projects/02_moe_interpretability.md %}) and [speeding up self-attention]({% link _projects/04_self_attention_kernels.md %}).
+At [SPAR](https://sparai.org/), I studied [how models represent fictional users]({% link _projects/01_implicit_personalization.md %}). I've also worked on [interpreting mixture-of-experts models]({% link _projects/02_moe_interpretability.md %}) and [writing self-attention kernels in C++ and CUDA]({% link _projects/04_self_attention_kernels.md %}).
 
 If you'd like to work together, <a href="mailto:{{ site.data.socials.email | encode_email }}">get in touch</a>.
 
