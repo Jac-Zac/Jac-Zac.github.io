@@ -1,0 +1,27 @@
+{
+  "brands": ["github", "linkedin", "google-scholar"],
+  "solid": [
+    "magnifying-glass",
+    "sun",
+    "moon",
+    "circle",
+    "arrow-right",
+    "arrow-up-right-from-square",
+    "location-dot",
+    "comments",
+    "brain",
+    "graduation-cap",
+    "flask",
+    "briefcase",
+    "file-pdf",
+    "chart-line",
+    "display",
+    "file-image",
+    "envelope",
+    "calendar",
+    "clipboard",
+    "clipboard-check",
+    "play",
+    "lock"
+  ]
+}

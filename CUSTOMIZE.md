@@ -742,7 +742,9 @@ navbar_fixed: true
 
 Edit [`_data/socials.yml`](_data/socials.yml) to change contact information and profile URLs. The [contact links](_includes/contact_links.liquid) template controls the visible links, icons and order under the portrait and in search. Edit that template when adding a new profile.
 
-In [`_config.yml`](_config.yml), set `enable_navbar_social` to show those links in the homepage navigation or turn off `socials_in_search` to omit them from search. If you add a frequently used Font Awesome icon, update the icon list in [`bin/subset_icons.py`](bin/subset_icons.py) and run `uv run bin/subset_icons.py` to rebuild the smaller font files.
+In [`_config.yml`](_config.yml), set `enable_navbar_social` to show those links in the homepage navigation or turn off `socials_in_search` to omit them from search.
+
+New Font Awesome icons use the full fonts by default. To include an icon in the smaller fonts, add its name to [`_data/portfolio_icons.json`](_data/portfolio_icons.json) and run `uv run bin/subset_icons.py`. Commit the updated list and fonts together.
 
 ## Adding a newsletter
 

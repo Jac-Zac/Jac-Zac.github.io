@@ -164,7 +164,6 @@ html[data-theme-setting="light"] {
   position: relative;
   display: inline-block;
 
-  --fa-font: var(--fa-font-solid);
   speak: none;
   font-style: normal;
   font-variant: normal;
@@ -186,7 +185,7 @@ html[data-theme-setting="light"] {
   text-align: center;
   line-height: 1em;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  font: var(--fa-font);
+  font: normal 900 1em/1 "Portfolio Solid";
 }
 
 /* Left half: MOON */
