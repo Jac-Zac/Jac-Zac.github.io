@@ -5,7 +5,7 @@ layout: default
   <header class="post-header">
     <h1 class="post-title">
       {% if site.title == 'blank' %}
-        <strong>{{ site.first_name }}</strong> {{ site.middle_name }}
+        <strong class="font-weight-bold">{{ site.first_name }}</strong> {{ site.middle_name }}
         {{ site.last_name }}
       {% else %}
         {{ site.title }}
@@ -23,7 +23,7 @@ layout: default
           {% assign profile_image_class = 'img-fluid rounded-circle' %}
         {% endif %}
         {%
-          include figure.liquid path=profile_image_path class=profile_image_class sizes="(min-width: 768px) min(28vw, 17rem), min(42vw, 10rem)" alt=page.profile.image_alt
+          include figure.liquid path=profile_image_path class=profile_image_class sizes="(min-width: 768px) min(30vw - 9px, 291px), min(55vw, 11rem)" alt=page.profile.image_alt
           width=1248 height=1248 fetchpriority="high" cache_bust=true
         %}
       {% endif %}

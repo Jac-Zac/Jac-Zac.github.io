@@ -27,7 +27,7 @@
 }
 
 body {
-  font-weight: 400;
+  font-weight: 300;
   font-family:
     "Roboto",
     -apple-system,
@@ -92,20 +92,20 @@ table.table a {
 }
 
 .post {
-  line-height: 1.6;
+  .post-title,
+  h2,
+  h3 {
+    font-weight: 300;
+  }
 
   .post-title {
-    font-size: clamp(2rem, 4.5vw, 2.75rem);
-    letter-spacing: -0.035em;
-    font-weight: 500;
+    font-size: clamp(2rem, 10.3vw, 2.5rem);
     text-wrap: balance;
-    margin-bottom: 0.55rem;
+    margin-bottom: 0.6rem;
   }
 
   h2 {
-    font-size: clamp(1.4rem, 3vw, 1.625rem);
-    font-weight: 550;
-    letter-spacing: -0.02em;
+    font-size: clamp(1.6rem, 7.5vw, 2rem);
     margin: 2.25rem 0 1rem;
 
     a {
@@ -114,8 +114,7 @@ table.table a {
   }
 
   h3 {
-    font-size: 1.2rem;
-    font-weight: 550;
+    font-size: clamp(1.35rem, 6.25vw, 1.75rem);
     margin: 1.75rem 0 0.75rem;
   }
 
@@ -133,7 +132,7 @@ table.table a {
 footer.sticky-bottom .container a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   text-underline-offset: 0.18em;
 
   &:hover,

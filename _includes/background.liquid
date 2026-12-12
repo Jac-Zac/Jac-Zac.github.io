@@ -1,19 +1,25 @@
 <div class="background{% if include.detailed %} detailed{% endif %}">
   {% for group in site.data.background %}
+    {% if include.detailed and group[0] == 'interests' %}{% continue %}{% endif %}
     <section>
       <h2>{{ group[0] | capitalize }}</h2>
       <ul>
         {% for item in group[1] %}
           <li>
+            {% unless include.detailed %}
+              <i class="fa-solid fa-{{ item.icon }}" aria-hidden="true"></i>
+            {% endunless %}
             <strong>{{ item.title | escape }}</strong>
-            <span>
-              {% if item.url %}
-                <a href="{{ item.url }}">{{ item.organization }}</a>
-              {% else %}
-                {{ item.organization }}
-              {% endif %}
-              · {% if include.detailed and item.dates %}{{ item.dates }}{% else %}{{ item.years }}{% endif %}
-            </span>
+            {% if item.organization %}
+              <span>
+                {% if item.url %}
+                  <a href="{{ item.url }}">{{ item.organization }}</a>
+                {% else %}
+                  {{ item.organization }}
+                {% endif %}
+                · {% if include.detailed and item.dates %}{{ item.dates }}{% else %}{{ item.years }}{% endif %}
+              </span>
+            {% endif %}
             {% if include.detailed and item.description %}
               <p>{{ item.description }}</p>
             {% endif %}

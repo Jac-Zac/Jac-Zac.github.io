@@ -27,13 +27,13 @@ latest_posts:
 
 <div class="intro" markdown="1">
 
-What does a language model believe about the parts of its environment it can't see?
+I study what language model agents believe about parts of their environment they can't see.
 
 For my master's thesis, I work with [Mario Giulianelli](https://glnmario.github.io/) and [Gabriele Sarti](https://gsarti.com/) as a [Parallax](https://parallx.ai/) Research Fellow. I built a viewer that replays an agent's decisions in a simulated network. At each step, it shows what the agent saw alongside the network's hidden state.
 
 In a separate experiment, agents choose among options with unknown success rates. I compare their forecasts with Bayesian estimates and train probes to recover those forecasts from model activations.
 
-At [SPAR](https://sparai.org/), I studied [how models represent fictional users]({% link _projects/01_implicit_personalization.md %}). I've also worked on [interpreting mixture-of-experts models]({% link _projects/02_moe_interpretability.md %}) and [writing self-attention kernels in C++ and CUDA]({% link _projects/04_self_attention_kernels.md %}).
+At [SPAR](https://sparai.org/), I studied how models represent [fictional users]({% link _projects/01_implicit_personalization.md %}){: .research-link}. I've also analyzed [mixture-of-experts models]({% link _projects/02_moe_interpretability.md %}){: .research-link} and written [self-attention kernels]({% link _projects/04_self_attention_kernels.md %}){: .research-link} in C++ and CUDA.
 
 If you'd like to work together, <a href="mailto:{{ site.data.socials.email | encode_email }}">get in touch</a>.
 
