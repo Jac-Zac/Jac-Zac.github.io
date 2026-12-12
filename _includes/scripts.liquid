@@ -5,13 +5,8 @@
   crossorigin="anonymous"
 ></script>
 
-<!-- Bootsrap & MDB scripts -->
+<!-- Bootstrap -->
 <script src="{{ '/assets/js/bootstrap.bundle.min.js' | relative_url }}"></script>
-<script
-  src="{{ site.third_party_libraries.mdb.url.js }}"
-  integrity="{{ site.third_party_libraries.mdb.integrity.js }}"
-  crossorigin="anonymous"
-></script>
 
 {% if site.enable_masonry %}
   <!-- Masonry & imagesLoaded -->
@@ -152,7 +147,7 @@
   <script src="{{ '/assets/js/tooltips-setup.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
-{% if site.enable_medium_zoom %}
+{% if site.enable_medium_zoom and content contains 'data-zoomable' %}
   <!-- Medium Zoom JS -->
   <script
     defer
@@ -180,12 +175,17 @@
 {% endif %}
 
 <!-- Load Common JS -->
-<script src="{{ '/assets/js/no_defer.js' | relative_url | bust_file_cache }}"></script>
+{% if page.pretty_table %}
+  <script src="{{ '/assets/js/no_defer.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
 <script defer src="{{ '/assets/js/common.js' | relative_url | bust_file_cache }}"></script>
-<script defer src="{{ '/assets/js/copy_code.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
+{% if content contains '<pre' %}
+  <script defer src="{{ '/assets/js/copy_code.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
 
-<!-- Jupyter Open External Links New Tab -->
-<script defer src="{{ '/assets/js/jupyter_new_tab.js' | relative_url | bust_file_cache }}"></script>
+{% if content contains 'jupyter-notebook-iframe-container' %}
+  <script defer src="{{ '/assets/js/jupyter_new_tab.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
 
 <!-- Badges -->
 {% if site.enable_publication_badges.altmetric %}

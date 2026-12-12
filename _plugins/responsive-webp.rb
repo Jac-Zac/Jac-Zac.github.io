@@ -10,17 +10,25 @@ module ResponsiveWebp
     return [] unless settings['enabled'] && settings.fetch('input_formats', []).include?(extension.downcase)
 
     stem = path.delete_prefix('/').delete_suffix(extension)
-    settings.fetch('widths', []).filter_map do |edge|
+    candidates = settings.fetch('widths', []).filter_map do |edge|
       suffix = edge.zero? ? '' : "-#{edge}"
       candidate = "/#{stem}#{suffix}.webp"
-      generated_file = site.in_dest_dir(candidate)
-      next unless File.file?(generated_file)
+      candidate if File.file?(site.in_dest_dir(candidate))
+    end
+    return [] if candidates.empty?
 
-      # The generator limits the longest edge and never upscales.
-      width, status = Open3.capture2('identify', '-ping', '-format', '%w', "#{generated_file}[0]")
-      next unless status.success? && width.to_i.positive?
+    # The generator limits the longest edge and never upscales. Read the actual
+    # sizes in one call, including the height needed to reserve space before load.
+    files = candidates.map { |path| "#{site.in_dest_dir(path)}[0]" }
+    output, status = Open3.capture2('identify', '-ping', '-format', "%w %h\n", *files)
+    dimensions = output.lines
+    return [] unless status.success? && dimensions.size == candidates.size
 
-      { 'path' => candidate, 'width' => width.to_i }
+    candidates.zip(dimensions).filter_map do |candidate, size|
+      width, height = size.split.map(&:to_i)
+      next unless width&.positive? && height&.positive?
+
+      { 'path' => candidate, 'width' => width, 'height' => height }
     end.uniq { |source| source['width'] }.sort_by { |source| source['width'] }
   end
 end

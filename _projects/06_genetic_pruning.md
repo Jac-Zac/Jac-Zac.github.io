@@ -25,12 +25,12 @@ I selected each run's best mask by validation accuracy and evaluated it on the o
 
 ## Results
 
-{% include figure.liquid path="assets/img/ga_pruning_accuracy.svg" class="img-fluid rounded z-depth-1 my-3" alt="Uniform and two-point genetic search retain more test accuracy than the other plotted pruning methods at high neuron sparsity" caption="Lines show mean test accuracy over five search seeds, or a single result for per-layer magnitude pruning. The dashed horizontal line marks the dense model's accuracy." zoomable=true %}
+{% include figure.liquid path="assets/img/ga_pruning_accuracy.svg" width=1200 height=700 class="img-fluid rounded z-depth-1 my-3" alt="Uniform and two-point genetic search retain more test accuracy than the other plotted pruning methods at high neuron sparsity" caption="Lines show mean test accuracy over five search seeds, or a single result for per-layer magnitude pruning. The dashed horizontal line marks the dense model's accuracy." zoomable=true %}
 
 At **85% neuron sparsity**, uniform crossover averaged **80.26% test accuracy** with a standard deviation of 2.81 percentage points. The dense model scored 88.92%. Hill climbing averaged 68.94%, random search 49.79%, and per-layer magnitude pruning scored 27.23%.
 
 At **90% sparsity**, uniform crossover averaged 61.85%, ranging from 53.46% to 72.91%. Two-point crossover averaged 59.87% with less variation (standard deviation of 3.24 percentage points versus 8.69). Hill climbing averaged 53.30% with a standard deviation of 1.08 points.
 
-{% include figure.liquid path="assets/img/ga_pruning_convergence.svg" class="img-fluid rounded z-depth-1 my-3" alt="At 85 percent neuron sparsity, both genetic searches reach higher validation accuracy within 25,000 evaluations than hill climbing and random search" caption="Best validation accuracy found by each search so far, averaged over five seeds at 85% neuron sparsity." zoomable=true %}
+{% include figure.liquid path="assets/img/ga_pruning_convergence.svg" width=1200 height=700 class="img-fluid rounded z-depth-1 my-3" alt="At 85 percent neuron sparsity, both genetic searches reach higher validation accuracy within 25,000 evaluations than hill climbing and random search" caption="Best validation accuracy found by each search so far, averaged over five seeds at 85% neuron sparsity." zoomable=true %}
 
 At 85% neuron sparsity, both genetic searches reached higher mean validation accuracy by 5,000 evaluations than hill climbing or random search reached by 25,000.

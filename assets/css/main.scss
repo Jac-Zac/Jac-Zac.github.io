@@ -36,3 +36,27 @@
 @use "font-awesome/brands";
 @use "font-awesome/solid";
 @use "font-awesome/regular";
+
+// Local subsets take priority. New icons still fall back to the full fonts.
+@font-face {
+  font-family: "Portfolio Solid";
+  font-weight: 900;
+  font-display: swap;
+  src: url("../webfonts/portfolio-solid.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Portfolio Brands";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../webfonts/portfolio-brands.woff2") format("woff2");
+}
+
+:root {
+  --fa-family-classic: "Portfolio Solid", "Font Awesome 7 Free";
+  --fa-family-brands: "Portfolio Brands", "Font Awesome 7 Brands";
+}
+
+.fa-solid {
+  --fa-family: var(--fa-family-classic);
+}

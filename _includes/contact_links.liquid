@@ -1,0 +1,21 @@
+{% assign socials = site.data.socials %}
+<div class="contact-icons">
+  <a href="{{ socials.cv_pdf | relative_url }}" title="CV (PDF)" aria-label="CV (PDF)">
+    <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+  </a>
+  <a href="mailto:{{ socials.email | encode_email }}" title="Email" aria-label="Email">
+    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+  </a>
+  <a href="https://github.com/{{ socials.github_username }}" title="GitHub" aria-label="GitHub">
+    <i class="fa-brands fa-github" aria-hidden="true"></i>
+  </a>
+  <a href="https://www.linkedin.com/in/{{ socials.linkedin_username }}" title="LinkedIn" aria-label="LinkedIn">
+    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+  </a>
+  <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}" title="Google Scholar" aria-label="Google Scholar">
+    <i class="fa-brands fa-google-scholar" aria-hidden="true"></i>
+  </a>
+  <a href="{{ socials.hugging_face.url }}" title="Hugging Face" aria-label="Hugging Face" rel="me noopener">
+    <span class="huggingface-icon" aria-hidden="true"></span>
+  </a>
+</div>

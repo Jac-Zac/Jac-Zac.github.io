@@ -2,6 +2,8 @@
 {% unless include.avoid_scaling %}
   {% assign webp_sources = include.path | responsive_webp_sources %}
 {% endunless %}
+{% assign image_width = include.width | default: webp_sources.last.width %}
+{% assign image_height = include.height | default: webp_sources.last.height %}
 {% if include.zoomable %}
   {% assign zoom_source = include.path %}
   {% if include.zoom_original != true and webp_sources.size > 0 %}
@@ -35,15 +37,11 @@
       {% if include.class %}
         class="{{ include.class }}"
       {% endif %}
-      {% if include.width %}
-        width="{{ include.width }}"
-      {% else %}
-        width="100%"
+      {% if image_width %}
+        width="{{ image_width }}"
       {% endif %}
-      {% if include.height %}
-        height="{{ include.height }}"
-      {% else %}
-        height="auto"
+      {% if image_height %}
+        height="{{ image_height }}"
       {% endif %}
       {% if include['min-width'] or include['min-height'] or include['max-width'] or include['max-height'] %}
         style="
@@ -61,11 +59,9 @@
           {% endif %}
         "
       {% endif %}
-      {% if include.alt %}
-        alt="{{ include.alt }}"
-      {% endif %}
+      alt="{{ include.alt | escape }}"
       {% if include.title %}
-        title="{{ include.title }}"
+        title="{{ include.title | escape }}"
       {% endif %}
       {% if include.zoomable %}
         data-zoomable

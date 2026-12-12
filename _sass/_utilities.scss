@@ -55,9 +55,7 @@ code {
   word-wrap: break-word;
 }
 
-// Rouge syntax highlighting. These selectors deliberately have greater
-// specificity than the legacy Pygments theme files loaded by al-folio, so all
-// code blocks follow the active Catppuccin Latte/Mocha site theme.
+// Rouge syntax highlighting follows the active Catppuccin theme.
 :root .highlight {
   color: var(--global-text-color);
 
@@ -238,16 +236,6 @@ progress::-moz-progress-bar {
   width: 0%;
   display: block;
   height: inherit;
-}
-
-// Themes transition
-
-html.transition,
-html.transition *,
-html.transition *:before,
-html.transition *:after {
-  transition: all 750ms !important;
-  transition-delay: 0 !important;
 }
 
 // Copy button
