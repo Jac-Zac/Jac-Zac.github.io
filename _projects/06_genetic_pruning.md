@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Pruning with Genetic Search
-description: How much accuracy can a classifier retain after pruning 85% of its hidden neurons without retraining?
+description: Accuracy fell from 88.9% to 80.3% when I removed 85% of the hidden neurons without retraining.
 img: assets/img/ga_pruning.png
 thumbnail_padded: true
 importance: 1
@@ -12,8 +12,6 @@ report_label: Interactive report
 ---
 
 My Fashion-MNIST classifier scored **88.92%** on the test set. After I removed 85% of its hidden neurons using genetic search, it still averaged **80.26%** without retraining. When I pruned individual weights instead, simple magnitude pruning beat genetic search at all five sparsity levels.
-
-{% include project_actions.liquid %}
 
 ## Method
 

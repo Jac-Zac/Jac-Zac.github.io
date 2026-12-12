@@ -2,46 +2,32 @@
 layout: page
 permalink: /repositories/
 title: Repositories
-description: Code for my projects and this site.
+meta_description: Code for Jacopo Zacchigna's projects, publications and website.
 nav: false
-nav_order: 4
 ---
 
-{% if site.data.repositories.github_users %}
+My [GitHub profile](https://github.com/{{ site.data.socials.github_username }}) lists my public repositories and recent contributions.
 
-## GitHub users
+## Projects
 
-<div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
-  {% for user in site.data.repositories.github_users %}
-    {% include repository/repo_user.liquid username=user %}
+<ul class="repo-list">
+  {% for project in site.projects %}
+    {% if project.code %}
+      <li>
+        <a href="{{ project.code }}">{{ project.title | escape }}</a>
+        <span>{{ project.code | remove: 'https://github.com/' }}</span>
+      </li>
+    {% endif %}
   {% endfor %}
-</div>
+</ul>
 
----
+## Other code
 
-{% if site.repo_trophies.enabled %}
-{% for user in site.data.repositories.github_users %}
-{% if site.data.repositories.github_users.size > 1 %}
-
-  <h4>{{ user }}</h4>
-  {% endif %}
-  <div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
-  {% include repository/repo_trophies.liquid username=user %}
-  </div>
-
----
-
-{% endfor %}
-{% endif %}
-{% endif %}
-
-{% if site.data.repositories.github_repos %}
-
-## GitHub Repositories
-
-<div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
-  {% for repo in site.data.repositories.github_repos %}
-    {% include repository/repo.liquid repository=repo %}
+<ul class="repo-list">
+  {% for repo in site.data.repositories %}
+    <li>
+      <a href="https://github.com/{{ repo.path }}">{{ repo.title }}</a>
+      <span>{{ repo.path }}</span>
+    </li>
   {% endfor %}
-</div>
-{% endif %}
+</ul>

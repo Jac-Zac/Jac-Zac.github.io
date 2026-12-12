@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Implicit Personalization
-description: Reading user traits from model activations and testing whether steering changes answers
+description: Can we read a fictional user’s traits from a model’s activations? Does steering those activations change its answers?
 img: assets/img/implicit_personalization.png
 thumbnail_padded: true
 importance: 1
@@ -15,8 +15,6 @@ slides_label: Lightning talk slides
 ---
 
 At [SPAR](https://sparai.org/), Vinit Patel, Hengxu Li and I studied how language models represent fictional users. Gabriele Sarti mentored us. I wrote the code to extract persona vectors, trained probes and built a [web app](https://huggingface.co/spaces/implicit-personalization/persona-ui) to inspect the vectors and try steering the model.
-
-{% include project_actions.liquid %}
 
 ## Reading traits from activations
 

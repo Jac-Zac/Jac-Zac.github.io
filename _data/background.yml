@@ -1,0 +1,28 @@
+education:
+  - title: MSc in Data Science & AI
+    organization: University of Trieste
+    url: https://portale.units.it/en
+    years: 2024–2027 (expected)
+    description: My thesis asks how language model agents update and report their beliefs.
+  - title: BSc in AI & Data Analytics
+    organization: University of Trieste
+    years: 2021–2024
+
+experience:
+  - title: Research Visitor
+    organization: UCL Linguistics
+    years: 2026–present
+    dates: Oct 2026–present
+    description: As a Parallax Research Fellow, I study what language model agents infer about a partially observed network. I integrated the NASim simulator with Inspect AI and built a viewer to replay agent decisions.
+  - title: Research Fellow
+    organization: SPAR
+    url: https://sparai.org/
+    years: "2026"
+    dates: Feb–May 2026
+    description: I trained probes on Gemma activations to study how the model represents fictional users. I built the persona vector extraction pipeline and an app for exploring the vectors.
+  - title: AI Consultant
+    organization: Obloo
+    url: https://obloo.com/
+    years: 2024–2025
+    dates: May 2024–Jan 2025
+    description: I built a retrieval system for a data lake, led work on machine learning prototypes for two internal tools and advised five interns.

@@ -27,6 +27,7 @@
 }
 
 body {
+  font-weight: 400;
   font-family:
     "Roboto",
     -apple-system,
@@ -83,27 +84,62 @@ table.table a {
     color: var(--global-link-hover-color);
     text-decoration: underline;
   }
+}
 
-  &:hover:after :not(.nav-item.dropdown) {
-    width: 100%;
+:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 3px;
+}
+
+.post {
+  line-height: 1.6;
+
+  .post-title {
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    text-wrap: balance;
+    margin-bottom: 0.55rem;
+  }
+
+  h2 {
+    font-size: clamp(1.4rem, 3vw, 1.625rem);
+    font-weight: 550;
+    letter-spacing: -0.02em;
+    margin: 2.25rem 0 1rem;
+
+    a {
+      color: inherit;
+    }
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 550;
+    margin: 1.75rem 0 0.75rem;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  .desc,
+  .post-description {
+    color: var(--global-text-color-light);
   }
 }
 
-.post-header .desc a,
-.post article .clearfix a:not(.btn) {
-  text-decoration: none;
-  text-underline-offset: 0.15em;
+.post :is(p, .caption, li, .post-content) a:not(.btn, .resource-link, .figure-zoom, .card),
+footer.sticky-bottom .container a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-underline-offset: 0.18em;
 
   &:hover,
   &:focus-visible {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-color: currentColor;
   }
-}
-
-footer.sticky-bottom .container a {
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
 }
 
 a.research-link {

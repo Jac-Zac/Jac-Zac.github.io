@@ -1,7 +1,9 @@
 ---
 layout: post
+title: BlueDot Impact Rapid Grant
 date: 2026-10-21
 inline: true
+award: true
 sitemap: false
 ---
 

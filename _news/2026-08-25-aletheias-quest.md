@@ -1,7 +1,9 @@
 ---
 layout: post
+title: Third place in the black-box track of Aletheia’s Quest
 date: 2026-08-25
 inline: true
+award: true
 sitemap: false
 ---
 

@@ -2,64 +2,28 @@
 layout: page
 title: Projects
 permalink: /projects/
-description: My work on language model interpretability, machine learning, and high-performance computing.
+meta_description: Jacopo Zacchigna's research on language model interpretability, machine learning and high-performance computing.
 nav: true
 nav_order: 2
 display_categories: [Mechanistic Interpretability, Machine Learning, HPC]
-horizontal: false
 ---
 
-<!-- pages/projects.md -->
 <div class="projects">
-{% if site.enable_project_categories and page.display_categories %}
-  <!-- Display categorized projects -->
-  {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
-    <h2 class="category">{{ category }}</h2>
-  </a>
-  {% assign categorized_projects = site.projects | where: "category", category %}
-  {% assign sorted_projects = categorized_projects | sort: "importance" %}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal %}
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
+  {% assign sorted_projects = site.projects | sort: 'importance' %}
+  {% if site.enable_project_categories and page.display_categories %}
+    {% for category in page.display_categories %}
+      {% assign group = sorted_projects | where: 'category', category %}
+      {% if group.size > 0 %}
+        <section>
+          {% comment %}Keep existing links to the original, unescaped category names working.{% endcomment %}
+          <a name="{{ category }}" aria-hidden="true"></a>
+          <h2 id="{{ category | slugify }}">{% if category == 'HPC' %}High-Performance Computing{% else %}{{ category }}{% endif %}</h2>
+          {% include projects.liquid projects=group %}
+        </section>
+      {% endif %}
     {% endfor %}
-    </div>
-  </div>
   {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
+    {% include projects.liquid projects=sorted_projects %}
   {% endif %}
-  {% endfor %}
-
-{% else %}
-
-<!-- Display projects without categories -->
-
-{% assign sorted_projects = site.projects | sort: "importance" %}
-
-  <!-- Generate cards for each project -->
-
-{% if page.horizontal %}
-
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-{% endif %}
+  <a class="all-repos" href="{{ '/repositories/' | relative_url }}">All code repositories <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </div>

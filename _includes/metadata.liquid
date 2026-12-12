@@ -28,20 +28,24 @@
     {% capture title %}{{ site.title }}{% endcapture %}
   {% endif %}
   {% if page.url == '/blog/index.html' %}
-    {{ page.title }} | {{ title }}
+    {{ page.title | escape }} | {{ title }}
   {% elsif page.title != 'blank' and page.url != '/' %}
     {% if page.title == null or page.title == '' %}
       {{ page.date | date: '%Y' }} | {{ title }}
     {% else %}
-      {{ page.title }} | {{ title }}
+      {{ page.title | escape }} | {{ title }}
     {% endif %}
   {% else %}
     {{ title }}
   {% endif %}
 </title>
 <meta name="author" content="{{ author_name }}">
-<meta name="description" content="{{ seo_description }}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="description" content="{{ seo_description | escape }}">
+{% if page.sitemap == false %}
+  <meta name="robots" content="noindex, follow">
+{% else %}
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+{% endif %}
 {% if page.keywords or site.keywords %}
   <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% else %}{{ site.keywords }}{% endif %}">
 {% endif %}
@@ -59,10 +63,10 @@
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
   <meta
     property="og:title"
-    content="{% if page.url == '/' %}{{ title }}{% elsif page.title %}{{ page.title }} | {{ title }}{% else %}{{ title }}{% endif %}"
+    content="{% if page.url == '/' %}{{ title }}{% elsif page.title %}{{ page.title | escape }} | {{ title }}{% else %}{{ title }}{% endif %}"
   >
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
-  <meta property="og:description" content="{{ seo_description }}">
+  <meta property="og:description" content="{{ seo_description | escape }}">
   {% if page.og_image or site.og_image %}
     {% assign social_image = page.og_image | default: site.og_image %}
     <meta property="og:image" content="{{ social_image | absolute_url }}">
@@ -73,9 +77,9 @@
   <meta name="twitter:card" content="summary">
   <meta
     name="twitter:title"
-    content="{% if page.url == '/' %}{{ title }}{% elsif page.title %}{{ page.title }} | {{ title }}{% else %}{{ title }}{% endif %}"
+    content="{% if page.url == '/' %}{{ title }}{% elsif page.title %}{{ page.title | escape }} | {{ title }}{% else %}{{ title }}{% endif %}"
   >
-  <meta name="twitter:description" content="{{ seo_description }}">
+  <meta name="twitter:description" content="{{ seo_description | escape }}">
   {% if page.og_image or site.og_image %}
     <meta name="twitter:image" content="{{ social_image | absolute_url }}">
   {% endif %}

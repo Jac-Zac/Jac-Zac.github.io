@@ -1,42 +1,37 @@
 {% if page.report or page.demo or page.code or page.poster or page.slides or page.code_status %}
   <nav class="project-actions" aria-label="Project resources">
     {% if page.report %}
-      <a class="btn btn-primary project-action" href="{{ page.report }}" target="_blank" rel="noopener noreferrer">
+      <a class="resource-link primary" href="{{ page.report }}">
         <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
-        <span>{{ page.report_label | default: 'Interactive report' }}</span>
-        <i class="fa-solid fa-arrow-up-right-from-square project-action-external" aria-hidden="true"></i>
+        {{ page.report_label | default: 'Interactive report' }}
       </a>
     {% endif %}
 
     {% if page.demo %}
-      <a class="btn btn-primary project-action" href="{{ page.demo }}" target="_blank" rel="noopener noreferrer">
+      <a class="resource-link primary" href="{{ page.demo }}">
         <i class="fa-solid fa-play" aria-hidden="true"></i>
-        <span>{{ page.demo_label | default: 'Live demo' }}</span>
-        <i class="fa-solid fa-arrow-up-right-from-square project-action-external" aria-hidden="true"></i>
+        {{ page.demo_label | default: 'Live demo' }}
       </a>
     {% endif %}
 
     {% if page.code %}
-      <a class="btn btn-outline-primary project-action" href="{{ page.code }}" target="_blank" rel="noopener noreferrer">
+      <a class="resource-link" href="{{ page.code }}">
         <i class="fa-brands fa-github" aria-hidden="true"></i>
-        <span>{{ page.code_label | default: 'Code' }}</span>
-        <i class="fa-solid fa-arrow-up-right-from-square project-action-external" aria-hidden="true"></i>
+        {{ page.code_label | default: 'Code' }}
       </a>
     {% endif %}
 
     {% if page.poster %}
-      <a class="btn btn-outline-primary project-action" href="{{ page.poster }}" target="_blank" rel="noopener noreferrer">
+      <a class="resource-link" href="{{ page.poster }}">
         <i class="fa-solid fa-file-image" aria-hidden="true"></i>
-        <span>Poster</span>
-        <i class="fa-solid fa-arrow-up-right-from-square project-action-external" aria-hidden="true"></i>
+        Poster
       </a>
     {% endif %}
 
     {% if page.slides %}
-      <a class="btn btn-outline-primary project-action" href="{{ page.slides }}" target="_blank" rel="noopener noreferrer">
+      <a class="resource-link" href="{{ page.slides }}">
         <i class="fa-solid fa-display" aria-hidden="true"></i>
-        <span>{{ page.slides_label | default: 'Slides' }}</span>
-        <i class="fa-solid fa-arrow-up-right-from-square project-action-external" aria-hidden="true"></i>
+        {{ page.slides_label | default: 'Slides' }}
       </a>
     {% endif %}
 

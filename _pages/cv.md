@@ -4,18 +4,33 @@ permalink: /cv/
 title: CV
 nav: true
 nav_order: 4
-description: Research, education, and professional experience.
-meta_description: Jacopo Zacchigna's CV, with research experience, education, publications, and selected projects.
+meta_description: Jacopo Zacchigna's CV, with research experience, education, publications and selected projects.
 ---
 
 {% assign cv_pdf = site.data.socials.cv_pdf | relative_url %}
 
-<p class="mt-3">
-  <a class="btn btn-primary" href="{{ cv_pdf }}" target="_blank" rel="noopener noreferrer">
-    <i class="fa-solid fa-file-pdf"></i>&nbsp; Download PDF
+<div class="project-actions">
+  <a class="resource-link primary" href="{{ cv_pdf }}" download>
+    <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download CV (PDF)
   </a>
-</p>
+  <a class="resource-link" href="{{ cv_pdf }}">Open PDF</a>
+</div>
 
-<object data="{{ cv_pdf }}" type="application/pdf" width="100%" height="900px" style="border: 1px solid var(--global-divider-color); border-radius: 4px;">
-  <p>Your browser can't display the embedded PDF. <a href="{{ cv_pdf }}">Download it instead</a>.</p>
-</object>
+{% include background.liquid detailed=true %}
+
+## Selected work
+
+- [Implicit Personalization]({% link _projects/01_implicit_personalization.md %}) explores which user traits a model represents and how steering affects its answers.
+- [Expert Pursuit]({% link _projects/02_moe_interpretability.md %}) tests whether the tokens that describe individual experts predict what changes when those experts are disabled.
+- [Self-Attention Kernels]({% link _projects/04_self_attention_kernels.md %}) compares my C++ and CUDA implementations with PyTorch.
+- I shared first authorship with Weiwei Liu on a [paper about extracting metadata from herbarium labels]({{ '/publications/' | relative_url }}#zacchigna2026herbarium) in _Plants_ (2026).
+
+## Grants and awards
+
+{% include news.liquid awards=true %}
+
+## Skills
+
+I work with Python, PyTorch, nnsight, Hugging Face, Inspect, C, C++, CUDA, OpenMP, MPI, Slurm, Docker and Linux.
+
+I speak Italian (native) and English (C1).

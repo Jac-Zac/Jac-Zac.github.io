@@ -1,39 +1,26 @@
-<div class="col">
-  <a href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
-    <div class="card h-100 hoverable{% if project.thumbnail_padded %} project-thumbnail-padded{% endif %}">
+{% if include.projects.size == 2 %}
+  {% assign sizes = '(min-width: 1000px) 473px, (min-width: 768px) 47vw, 95vw' %}
+{% else %}
+  {% assign sizes = '(min-width: 1000px) 307px, (min-width: 768px) 31vw, 95vw' %}
+{% endif %}
+<div class="project-grid">
+  {% for project in include.projects %}
+    <a
+      class="card{% if project.thumbnail_padded %} project-thumbnail-padded{% endif %}"
+      href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}"
+    >
       {% if project.img %}
-        {%
-          include figure.liquid
-          loading="eager"
-          path=project.img
-          sizes = "(min-width: 1000px) 310px, (min-width: 768px) 31vw, 95vw"
-          alt="project thumbnail"
-          class="card-img-top"
-        %}
+        {% include figure.liquid path=project.img sizes=sizes alt="" class="card-img-top" %}
       {% endif %}
       <div class="card-body">
-        <h2 class="card-title">{{ project.title }}</h2>
-        <p class="card-text">{{ project.description }}</p>
-        <span class="project-card-link" aria-hidden="true">
-          View project
-          <i class="fa-solid fa-arrow-right"></i>
-        </span>
-        <div class="row ml-1 mr-1 p-0">
-          {% if project.github %}
-            <div class="github-icon">
-              <div class="icon" data-toggle="tooltip" title="Code Repository">
-                <a href="{{ project.github }}"><i class="fa-brands fa-github gh-icon"></i></a>
-              </div>
-              {% if project.github_stars %}
-                <span class="stars" data-toggle="tooltip" title="GitHub Stars">
-                  <i class="fa-solid fa-star"></i>
-                  <span id="{{ project.github_stars }}-stars"></span>
-                </span>
-              {% endif %}
-            </div>
-          {% endif %}
-        </div>
+        {% if site.enable_project_categories and page.display_categories %}
+          <h3 class="card-title">{{ project.title | escape }}</h3>
+        {% else %}
+          <h2 class="card-title">{{ project.title | escape }}</h2>
+        {% endif %}
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <p class="card-text">{{ project.description | escape }}</p>
       </div>
-    </div>
-  </a>
+    </a>
+  {% endfor %}
 </div>

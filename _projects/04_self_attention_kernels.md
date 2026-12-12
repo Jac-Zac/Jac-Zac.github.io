@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Self-Attention Kernels
-description: C++ and CUDA kernels for causal self-attention, benchmarked against two PyTorch implementations
+description: My fastest CUDA kernel took 97 ms on an A100. PyTorch took 105 ms with basic operations and 21 ms with optimized attention.
 img: assets/img/sak_benchmark_strong_scaling.png
 thumbnail_padded: true
 importance: 1
@@ -12,8 +12,6 @@ code: https://github.com/Jac-Zac/Self_Attention_Kernels
 My fastest CUDA kernel took **97 ms** on an A100. The same workload took **105 ms** in naive PyTorch and **21 ms** with PyTorch's optimized `scaled_dot_product_attention` (SDPA).
 
 I wrote these kernels to see how vectorization, cache reuse and synchronization affect runtime. I built the naive baseline from basic PyTorch operations and checked the kernel outputs against SDPA using query, key and value tensors from GPT-2.
-
-{% include project_actions.liquid %}
 
 | Benchmark                  | Result                                                                              |
 | -------------------------- | ----------------------------------------------------------------------------------- |

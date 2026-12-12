@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Expert Pursuit
-description: Describing MoE experts with vocabulary tokens and testing what changes when I disable them
+description: Do the tokens that describe an expert predict what happens when you switch it off?
 img: assets/img/moe_evr_heatmap.png
 thumbnail_padded: true
 importance: 2
@@ -14,8 +14,6 @@ code: https://github.com/Jac-Zac/MoE_Interp
 I developed **Expert Pursuit** to describe individual experts in a mixture-of-experts (MoE) model. For one expert in OLMoE, the method returned a list of tokens including `35`, `2004` and `twenty`.
 
 How much did the model rely on those experts? Disabling the ten selected for numbers lowered the number-token score by **0.05** from 3.70. Disabling a random set lowered it by 0.03.
-
-{% include project_actions.liquid %}
 
 ## How much do the tokens explain?
 
@@ -50,10 +48,14 @@ The selected examples come from later layers, where the final unembedding may be
 
 I repeated the search on RealToxicityPrompts, allowing only digit tokens and number words. L15 E03 ranked first and L14 E37 ranked fourth after ten directions. Both also had number-heavy lists on TriviaQA.
 
+<div class="table-responsive" role="region" aria-label="Number tokens selected by Expert Pursuit" tabindex="0" markdown="1">
+
 | Expert  | Top tokens                  | EVR@10 |
 | ------- | --------------------------- | -----: |
 | L15 E03 | `10`, `6`, `100`, `9`, `2`  |  0.041 |
 | L14 E37 | `7`, `3`, `five`, `10`, `4` |  0.023 |
+
+</div>
 
 ### Comparison with a logit lens
 

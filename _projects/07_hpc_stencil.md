@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Parallel Heat Stencil
-description: Scaling a C heat-diffusion solver from one to 16 Leonardo nodes with OpenMP and MPI
+description: An OpenMP and MPI solver ran the same simulation in 179 seconds on one node and 11 seconds on 16 nodes.
 img: assets/img/hpc_mpi_strong_speedup.png
 thumbnail_padded: true
 importance: 2
@@ -13,8 +13,6 @@ slides: https://canva.link/eyg24os7b2z8kkh
 Starting from a [C template](https://github.com/Jac-Zac/HPC_Final_Project/blob/4b55ea2d56ed338356a9dc07177e990ef836c3fa/src/stencil_template_parallel.c), I parallelized the grid update with OpenMP and implemented the MPI exchange of boundary values between blocks. A fixed simulation that took **178.75 s on one node** ran in **10.67 s on 16 nodes**.
 
 At each step, the solver adds heat at fixed points. Each cell then takes half its current value plus one eighth of each of its four neighbours' values. My [correctness tests](https://github.com/Jac-Zac/HPC_Final_Project/blob/main/python_src/testing/test_stencil.py) compare the C and Python results cell by cell on small grids with periodic and non-periodic boundaries.
-
-{% include project_actions.liquid %}
 
 <figure class="my-3">
   <video

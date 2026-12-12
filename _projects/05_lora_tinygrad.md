@@ -1,7 +1,7 @@
 ---
 layout: page
 title: LoRA & DoRA in tinygrad
-description: Fine-tuning a Fashion-MNIST classifier to recognize shirts with fewer trainable parameters
+description: Fine-tuning helped a classifier recognize shirts but lowered its overall accuracy on Fashion-MNIST.
 img: assets/img/lora_linear_transformation.png
 importance: 3
 category: Machine Learning
@@ -10,9 +10,7 @@ code_label: Archived code
 slides: https://www.canva.com/design/DAGJKcSf-b8/6JX6DyIRuLxLFd6UubpZ1A/view
 ---
 
-My Fashion-MNIST classifier made more mistakes on shirts than on any other class. I fine-tuned it with extra examples of shirts. Both full fine-tuning and [LoRA](https://arxiv.org/abs/2106.09685) reduced those errors, but overall accuracy fell.
-
-{% include project_actions.liquid %}
+Shirts were the hardest class for my Fashion-MNIST classifier. Fine-tuning on extra shirt examples cut shirt errors from **334 to 306** with [LoRA](https://arxiv.org/abs/2106.09685) and to **137** with full fine-tuning. Overall accuracy fell in both runs.
 
 ## Fashion-MNIST results
 

@@ -1,10 +1,6 @@
-github_users:
-  - Jac-Zac
-
-repo_description_lines_max: 2
-
-github_repos:
-  - Jac-Zac/BayesianFlow
-  - Jac-Zac/Self_Attention_Kernels
-  - Jac-Zac/ML_Project_LoRA
-  - Jac-Zac/Jac-Zac.github.io
+- title: Aletheia’s Quest
+  path: Jac-Zac/Aletheias-Quest-Competition
+- title: Herbarium label extraction
+  path: elderprince/HeR-T-Fine-tuning
+- title: This website
+  path: Jac-Zac/Jac-Zac.github.io
