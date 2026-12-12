@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Parallel Heat Stencil
-description: A C heat-diffusion solver using OpenMP within each node and MPI across 16 Leonardo nodes
+description: Scaling a C heat-diffusion solver from one to 16 Leonardo nodes with OpenMP and MPI
 img: assets/img/hpc_mpi_strong_speedup.png
 thumbnail_padded: true
 importance: 2
@@ -10,9 +10,9 @@ code: https://github.com/Jac-Zac/HPC_Final_Project
 slides: https://canva.link/eyg24os7b2z8kkh
 ---
 
-I wrote a C heat-diffusion solver to test how runtime scales across threads and nodes. At each step, the solver adds heat at fixed points and updates each cell using half its current value and one eighth of each of its four neighbours' values. I used OpenMP to update cells within a block and MPI to exchange boundary values between blocks.
+Starting from a [C template](https://github.com/Jac-Zac/HPC_Final_Project/blob/4b55ea2d56ed338356a9dc07177e990ef836c3fa/src/stencil_template_parallel.c), I parallelized the grid update with OpenMP and implemented the MPI exchange of boundary values between blocks. A fixed simulation that took **178.75 s on one node** ran in **10.67 s on 16 nodes**.
 
-I benchmarked the solver on Orfeo and Cineca Leonardo. The [correctness tests](https://github.com/Jac-Zac/HPC_Final_Project/blob/main/python_src/testing/test_stencil.py) compare the C and Python results cell by cell on small grids with periodic and non-periodic boundaries.
+At each step, the solver adds heat at fixed points. Each cell then takes half its current value plus one eighth of each of its four neighbours' values. My [correctness tests](https://github.com/Jac-Zac/HPC_Final_Project/blob/main/python_src/testing/test_stencil.py) compare the C and Python results cell by cell on small grids with periodic and non-periodic boundaries.
 
 {% include project_actions.liquid %}
 
@@ -35,7 +35,6 @@ I benchmarked the solver on Orfeo and Cineca Leonardo. The [correctness tests](h
 
 | Experiment         | Result                                                |
 | ------------------ | ----------------------------------------------------- |
-| Single thread      | 35.49 s to 20.09 s across two versions on Orfeo       |
 | OpenMP             | 27.5× speedup from 1 to 112 threads on one node       |
 | MPI strong scaling | 16.76× speedup from 1 to 16 nodes (3 to 48 MPI ranks) |
 | MPI weak scaling   | 98.8–101.1% efficiency through 48 ranks               |
@@ -50,7 +49,7 @@ The slides report a separate ~33% improvement from non-temporal stores, which ke
 
 The solver divides the grid into rows for the OpenMP update. I initialized the grid with the same row schedule so each thread would first touch the memory it later uses, placing those pages near its own core.
 
-On one Leonardo node, I ran 200 iterations on a 25,000 × 25,000 grid. Spreading threads across the eight memory regions (`spread`) gave **7.83×** at eight threads and ran **2.2×** as fast as `close` at 32 threads. Both placements reached about **27.5×** at 112 threads. That pattern is consistent with threads competing for memory bandwidth as each region fills up.
+On one Leonardo node, I ran 200 iterations on a 25,000 × 25,000 grid. Spreading threads across the eight memory regions (`spread`) gave **7.83×** at eight threads. At 32 threads, `spread` took **8.83 s** and `close` took **19.47 s**. Both placements reached about **27.5×** the one-thread speed at 112 threads. That pattern is consistent with threads competing for memory bandwidth as each region fills up.
 
 {% include figure.liquid path="assets/img/hpc_openmp_speedup.png" class="img-fluid rounded z-depth-1 my-3" alt="The spread placement scales faster at moderate thread counts. Both placements reach about 27.5 times the one-thread speed at 112 threads." zoomable=true zoom_original=true %}
 

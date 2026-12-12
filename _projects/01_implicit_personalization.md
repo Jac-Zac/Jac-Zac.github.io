@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Implicit Personalization
-description: Probing how language models represent user attributes and testing whether steering changes their answers
+description: Reading user traits from model activations and testing whether steering changes answers
 img: assets/img/implicit_personalization.png
 thumbnail_padded: true
 importance: 1
@@ -14,13 +14,21 @@ slides: https://docs.google.com/presentation/d/1rfmxho99iahgwKHRj2MvYjVk0xDcWKvN
 slides_label: Lightning talk slides
 ---
 
-<img src="{{ '/assets/img/persona_icon_256.webp' | relative_url }}" alt="" width="32" height="32" style="height: 2rem; width: auto; vertical-align: middle; margin-bottom: 0.4rem;"> During my [SPAR](https://sparai.org) fellowship, we gave language models realistic synthetic biographies and tested which user traits we could recover from their activations. I extracted persona vectors, trained probes, and built a web app to inspect the vectors and test steering.
+At [SPAR](https://sparai.org/), Vinit Patel, Hengxu Li and I studied how language models represent fictional users. Gabriele Sarti mentored us. I wrote the code to extract persona vectors, trained probes and built a [web app](https://huggingface.co/spaces/implicit-personalization/persona-ui) to inspect the vectors and try steering the model.
 
 {% include project_actions.liquid %}
 
-We ran instruction-tuned Gemma 3 27B on 50 question–answer pairs per persona, one pair at a time, with the biography as context. For each layer, we averaged the activations from the supplied answers into a persona vector. A linear classifier trained on these vectors reached **97.2% balanced accuracy** at predicting where a persona lived at age 16 (10 classes, 10% chance). We chose and scored the best layer on the same held-out set from a stratified 80/20 split of personas.
+## Reading traits from activations
 
-In a separate pilot, we changed the model's activations while it answered multiple-choice questions whose answers depended on the persona, with no biography in the prompt. When we steered Gemma 3 27B toward college-educated personas, it assigned **2 percentage points** more probability to the expected answers for that group and **3 percentage points** less for personas with a high school education or less. Education was the only trait with the expected shift for both groups in all three models.
+We gave Gemma 3 27B Instruct a synthetic biography and 50 question–answer pairs, one pair at a time. At each layer, we averaged the activations over the supplied answers to get one vector per persona.
+
+A linear probe predicted where the persona lived at age 16 with **97.2% balanced accuracy**. The ten classes were nine US regions and one category for living abroad (10% chance). We split personas 80/20, stratified by class. We used the same held-out 20% to select the best layer and report its score.
+
+## Steering answers without a biography
+
+In a separate pilot, we changed the model's activations as it answered multiple-choice questions without the biography. Steering Gemma 3 27B toward college-educated personas raised the mean probability of their expected answers from **30% to 32%**. For personas with a high school education or less, it fell from **22% to 19%**.
+
+Education was the only trait that shifted both groups in the expected directions across Gemma 3 27B, Llama 3.1 70B and Gemma 2 9B. Gemma 2 started well below the 20% chance level and stayed below it after steering.
 
 ## Code and data
 
@@ -32,6 +40,6 @@ In a separate pilot, we changed the model's activations while it answered multip
 
 {% include figure.liquid path="assets/img/what_are_rich_persona_vectors.png" class="img-fluid rounded z-depth-1 my-3" alt="Persona vectors are computed by averaging answer-token activations across questions under biography or template conditioning" zoomable=true zoom_original=true %}
 
-[`persona-ui`](https://github.com/implicit-personalization/persona-ui) is a Streamlit app for extracting and visualizing vectors, training probes, and chatting with persona-steered models. The app is available on [Hugging Face Spaces](https://huggingface.co/spaces/implicit-personalization/persona-ui).
+[`persona-ui`](https://github.com/implicit-personalization/persona-ui) contains the Streamlit app for training probes and chatting with persona-steered models.
 
 The [SPAR report]({{ page.report }}) also compares giving the model a biography in the prompt with using Doc-to-LoRA to generate model adapters from biographies.

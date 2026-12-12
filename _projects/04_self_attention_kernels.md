@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Self-Attention Kernels
-description: Causal self-attention on CPU and GPU, with 94× OpenMP speedup from 1 to 128 threads
+description: C++ and CUDA kernels for causal self-attention, benchmarked against two PyTorch implementations
 img: assets/img/sak_benchmark_strong_scaling.png
 thumbnail_padded: true
 importance: 1
@@ -9,13 +9,15 @@ category: HPC
 code: https://github.com/Jac-Zac/Self_Attention_Kernels
 ---
 
-I wrote C++ and CUDA kernels for causal multi-head self-attention to see how vectorization, cache reuse, and synchronization affect runtime. I timed them against a naive PyTorch implementation built from basic operations and PyTorch's `scaled_dot_product_attention` (SDPA). I checked the kernel outputs against SDPA using query, key, and value tensors from GPT-2.
+My fastest CUDA kernel took **97 ms** on an A100. The same workload took **105 ms** in naive PyTorch and **21 ms** with PyTorch's optimized `scaled_dot_product_attention` (SDPA).
+
+I wrote these kernels to see how vectorization, cache reuse and synchronization affect runtime. I built the naive baseline from basic PyTorch operations and checked the kernel outputs against SDPA using query, key and value tensors from GPT-2.
 
 {% include project_actions.liquid %}
 
 | Benchmark                  | Result                                                                              |
 | -------------------------- | ----------------------------------------------------------------------------------- |
-| CUDA (A100)                | **97 ms** for v4.6, versus 105 ms for naive PyTorch and 21 ms for PyTorch SDPA      |
+| CUDA (A100)                | **4.88 s to 97 ms** from the first kernel to v4.6                                   |
 | OpenMP (EPYC 7H12)         | **94× speedup** from 1 to 128 threads for the same tiled kernel (20.61 s to 0.22 s) |
 | Single thread (EPYC 9374F) | **30× speedup** over my first single-threaded kernel (11.17 s to 0.371 s)           |
 
@@ -23,7 +25,9 @@ The benchmarks used random inputs with sequence length 4,096 and head dimension 
 
 ## Single-threaded SIMD
 
-I skipped masked positions and reordered the loops before looking at the assembly. The first SIMD build used 16 scalar adds after each AVX-512 multiply. Allowing GCC to reorder the additions kept partial sums in vector registers, cutting runtime from 2.22 s to 0.604 s. Row alignment and vectorized `expf` for softmax brought the runtime down to 0.371 s. Naive PyTorch took 1.048 s and SDPA took 0.180 s.
+I based my first CPU kernel on [Open-VIT-bench](https://github.com/HicrestLaboratory/Open-VIT-bench/blob/976c148a3fdda227918df4a8419e8cb25ef7ff89/omp_src/attention.cpp#L170). I skipped masked positions and reordered the loops before looking at the assembly. The first SIMD build used 16 scalar adds after each AVX-512 multiply. Allowing GCC to reorder the additions kept partial sums in vector registers, cutting runtime from 2.22 s to 0.604 s.
+
+Row alignment and vectorized `expf` for softmax brought the runtime down to 0.371 s. Naive PyTorch took 1.048 s and SDPA took 0.180 s.
 
 ## OpenMP cache tiling
 

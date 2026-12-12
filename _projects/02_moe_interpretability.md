@@ -1,7 +1,7 @@
 ---
 layout: page
-title: MoE Interpretability
-description: Summarizing expert outputs with vocabulary tokens and measuring what changes when experts are disabled
+title: Expert Pursuit
+description: Describing MoE experts with vocabulary tokens and testing what changes when I disable them
 img: assets/img/moe_evr_heatmap.png
 thumbnail_padded: true
 importance: 2
@@ -11,17 +11,21 @@ slides_label: Presentation
 code: https://github.com/Jac-Zac/MoE_Interp
 ---
 
-I developed **Expert Pursuit** to see whether a short list of vocabulary tokens could describe how individual experts in a mixture-of-experts (MoE) model respond to different inputs. On 10,000 documents from The Pile, 50 vocabulary directions explained a median of **4.2% of an expert's output variance** in both OLMoE-1B-7B-Instruct and GPT-OSS-20B. With 25 directions, the median was about **2.3%** in both models. In a separate TriviaQA run, some OLMoE experts had lists dominated by numbers, dates, or places.
+I developed **Expert Pursuit** to describe individual experts in a mixture-of-experts (MoE) model. For one expert in OLMoE, the method returned a list of tokens including `35`, `2004` and `twenty`.
+
+How much did the model rely on those experts? Disabling the ten selected for numbers lowered the number-token score by **0.05** from 3.70. Disabling a random set lowered it by 0.03.
 
 {% include project_actions.liquid %}
 
-## Expert Pursuit
+## How much do the tokens explain?
 
-I adapted **[HeadPursuit](https://github.com/lorenzobasile/HeadPursuit)** from attention heads to MoE feed-forward experts. I collected each expert's output, scaled by its routing weight, at the final token of each prompt. **Simultaneous Orthogonal Matching Pursuit (SOMP)** then selects token directions from the model's normalized unembedding matrix to explain how those outputs vary. Explained variance ratio (EVR) is the fraction of variance captured by the selected directions.
+I adapted [HeadPursuit](https://github.com/lorenzobasile/HeadPursuit) from attention heads to MoE feed-forward experts. At the final token of each prompt, I recorded each active expert's output scaled by its routing weight. Simultaneous Orthogonal Matching Pursuit (SOMP) selects token directions from the model's normalized unembedding matrix. The explained variance ratio (EVR) measures how much of the variation in an expert's output these directions capture.
+
+On 10,000 documents from The Pile, 50 directions explained a median of **4.2% of the variance** in both OLMoE-1B-7B-Instruct and GPT-OSS-20B. With 25 directions, the median was about **2.3%** in both models. I haven't tested how much variance a random dictionary of directions would capture.
 
 {% include figure.liquid path="assets/img/moe_evr_heatmap.png" class="img-fluid rounded z-depth-1 my-3" alt="Explained variance at 50 vocabulary directions for each layer and expert in GPT-OSS-20B on The Pile, with missing entries in grey" zoomable=true %}
 
-In The Pile run, 748 of 768 layer–expert pairs had enough data for an estimate in GPT-OSS-20B. The other 20 cells are grey. The OLMoE median covers all 1,024 pairs.
+The heatmap covers 748 of 768 layer–expert pairs in GPT-OSS-20B. The 20 grey cells lacked enough data. The darkest cell is based on just five activations. The OLMoE median covers all 1,024 pairs.
 
 ### Examples from OLMoE
 
@@ -64,11 +68,11 @@ I compared SOMP with a baseline that ranks vocabulary directions by how well the
 
 </div>
 
-At ten directions, SOMP captured about twice as much variance as the baseline. Both captured less than 2% on average.
+The baseline used at most 1,500 activations per expert. SOMP used all available activations. Restricting the comparison to the 795 experts with matching counts gave similar results at ten directions, **0.68%** for the baseline and **1.41%** for SOMP.
 
-## Causal follow-up
+## What changed when I disabled experts?
 
-I used gate attribution patching to estimate how disabling each expert would change a score for a group of tokens. I ranked experts by that estimate, then zeroed the top experts' routing weights during generation.
+I used gate attribution patching to estimate how disabling each expert would change a score for a group of tokens. I ranked experts by that estimate, then zeroed the top experts' routing weights during generation. For comparison, I selected experts whose token lists overlapped most with the target group and tested a random set as well.
 
 <div class="row">
   <div class="col-md-4">
@@ -84,6 +88,18 @@ I used gate attribution patching to estimate how disabling each expert would cha
 
 Red marks experts whose removal is estimated to lower the score. Blue marks those whose removal is estimated to raise it. Each panel uses its own colour scale and clips the most extreme values.
 
-On 18 held-out prompts written to elicit country names, zeroing the routing weights of the ten highest-ranked OLMoE experts reduced the country-token score by **0.49 from a baseline of 2.38**. The 95% paired bootstrap interval for the drop was **0.29–0.70**. Zeroing ten experts chosen by Expert Pursuit reduced the score by **0.40**, and one random set from the same layers reduced it by **0.17**.
+I disabled ten experts at a time in OLMoE. Each score is the mean logit of the target tokens minus the vocabulary mean, averaged over the generated continuation. The last three columns show the **drop from the unmodified model**, in logit units.
 
-The score is the mean country-token logit minus the vocabulary mean, averaged over the generated continuation. The interval compares the top-ranked ablation with the unmodified model. Differences between selection methods are descriptive. The country and number evaluations each included another 18 neutral prompts as a control. The full prompt lists are absent from the public repository. The offensive-word evaluation used a separate dataset and a lexical proxy, so the comparisons across concepts are exploratory.
+<div class="table-responsive" role="region" aria-label="Score changes after disabling ten experts" tabindex="0" markdown="1">
+
+| Target tokens   | Original score | Gate attribution | Expert Pursuit | Random |
+| --------------- | -------------: | ---------------: | -------------: | -----: |
+| Country names   |           2.38 |             0.49 |           0.40 |   0.17 |
+| Numbers         |           3.70 |             0.26 |           0.05 |   0.03 |
+| Offensive words |           2.09 |             0.10 |           0.03 |   0.06 |
+
+</div>
+
+On 18 held-out country prompts, the drop of **0.49** for gate attribution had a 95% paired bootstrap interval of **0.29–0.70**. That interval compares the intervention with the unmodified model. I used one random set per concept, matched by layer to the gate-attribution set. Differences between selection methods are descriptive.
+
+The country and number evaluations each included 18 additional neutral prompts. The full prompt lists are absent from the public repository. The offensive-word score uses a separate dataset and a word list, so it only measures the model's tendency to use those words.

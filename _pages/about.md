@@ -2,9 +2,9 @@
 layout: about
 title: About
 permalink: /
-description: Jacopo Zacchigna is a Data Science & AI master's student at the University of Trieste and a Research Visitor at UCL Linguistics working on mechanistic interpretability.
+description: Jacopo Zacchigna studies how language model agents update their beliefs. He is an MSc student at the University of Trieste and a Research Visitor at UCL Linguistics.
 subtitle: >
-  Master's student in Data Science & AI · Research Visitor at UCL Linguistics
+  Final-year MSc student at the University of Trieste · Research Visitor at UCL Linguistics
 
 profile:
   align: right
@@ -26,15 +26,15 @@ latest_posts:
   enabled: false
 ---
 
-I'm Jacopo Zacchigna, a final-year master's student in Data Science and Artificial Intelligence at the University of Trieste. I'm interested in <a class="research-link" href="{{ '/projects/' | relative_url }}#Machine%20Learning">deep learning</a> and <a class="research-link" href="{{ '/projects/' | relative_url }}#Mechanistic%20Interpretability">mechanistic interpretability</a>.
+I study how language model agents update their beliefs. In my master's thesis, an agent explores a simulated computer network one step at a time. I'm interested in what it infers about the parts it can't see.
 
-I study how language models represent beliefs and goals in their activations. If you'd like to work together, <a href="mailto:{{ site.data.socials.email | encode_email }}">get in touch</a>.
+I built a viewer to replay the agent's decisions. I train probes to test which network properties I can recover from the model's activations.
 
----
+I work on this with [Mario Giulianelli](https://glnmario.github.io/) and [Gabriele Sarti](https://gsarti.com/) as a [Parallax](https://parallx.ai/) Research Fellow.
 
-As a [Parallax](https://parallx.ai/) Research Fellow and a visitor at UCL Linguistics, I work with [Mario Giulianelli](https://glnmario.github.io/) and [Gabriele Sarti](https://gsarti.com/) to infer what language model agents believe about hidden properties of a simulated computer network. A [BlueDot Impact grant](https://bluedot.org/grants/rapid) supports this work.
+At [SPAR](https://sparai.org/), I studied [how models represent the people they talk to]({% link _projects/01_implicit_personalization.md %}). I've also worked on [interpreting mixture-of-experts models]({% link _projects/02_moe_interpretability.md %}) and [speeding up self-attention]({% link _projects/04_self_attention_kernels.md %}).
 
-During my [SPAR](https://sparai.org) fellowship, I worked on [Implicit Personalization]({% link _projects/01_implicit_personalization.md %}), testing which user traits I could recover from model activations after the model read a synthetic biography.
+If you'd like to work together, <a href="mailto:{{ site.data.socials.email | encode_email }}">get in touch</a>.
 
 ---
 
@@ -48,11 +48,11 @@ During my [SPAR](https://sparai.org) fellowship, I worked on [Implicit Personali
       </li>
       <li>
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <strong>Mechanistic Interpretability</strong>
+        <strong><a href="{{ '/projects/' | relative_url }}#Mechanistic%20Interpretability">Mechanistic Interpretability</a></strong>
       </li>
       <li>
         <i class="fa-solid fa-brain" aria-hidden="true"></i>
-        <strong>Deep Learning</strong>
+        <strong><a href="{{ '/projects/' | relative_url }}#Machine%20Learning">Deep Learning</a></strong>
       </li>
     </ul>
   </div>
@@ -63,15 +63,15 @@ During my [SPAR](https://sparai.org) fellowship, I worked on [Implicit Personali
       <li>
         <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
         <div>
-          <strong>M.S. in Data Science &amp; AI</strong>
-          <span><a href="https://www.units.it/">University of Trieste</a> (IT), 2024–2027</span>
+          <strong>MSc in Data Science &amp; AI</strong>
+          <span><a href="https://portale.units.it/en">University of Trieste</a>, 2024–2027 (expected)</span>
         </div>
       </li>
       <li>
         <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
         <div>
-          <strong>B.S. in AI &amp; Data Analytics</strong>
-          <span><a href="https://www.units.it/">University of Trieste</a> (IT), 2021–2024</span>
+          <strong>BSc in AI &amp; Data Analytics</strong>
+          <span><a href="https://portale.units.it/en">University of Trieste</a>, 2021–2024</span>
         </div>
       </li>
     </ul>
