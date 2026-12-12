@@ -1,0 +1,119 @@
+// Times in _data/openmp.csv are seconds. Both placements use the same scale.
+.project-page .timing-plot {
+  margin: 2rem 0;
+
+  fieldset {
+    min-width: 0;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.75rem;
+    padding: clamp(0.75rem, 3vw, 1.4rem);
+  }
+
+  legend {
+    float: left;
+    font-weight: 550;
+    font-size: 1.175rem;
+    letter-spacing: -0.015em;
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
+  }
+
+  .metric-switch {
+    display: flex;
+    flex-wrap: wrap;
+    clear: both;
+    gap: 0.4rem;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.65rem;
+      min-height: 2.5rem;
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 0.4rem;
+      color: var(--global-text-color);
+
+      &:has(:checked) {
+        border-color: var(--global-theme-color);
+        background: var(--global-theme-color-subtle);
+      }
+    }
+
+    input {
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--global-theme-color);
+    }
+  }
+
+  p {
+    color: var(--global-text-color-light);
+    margin: 0.75rem 0;
+    font-size: 0.925rem;
+    line-height: 1.45;
+  }
+
+  th,
+  td {
+    font-size: 0.925rem;
+    font-weight: 400;
+    text-align: right;
+    border: none;
+    padding: 0.35rem clamp(0.25rem, 2vw, 1.2rem);
+    background: transparent;
+  }
+
+  thead th {
+    font-weight: 600;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  tr th:first-child {
+    width: 1%;
+    padding-left: 0;
+  }
+
+  td {
+    width: 49.5%;
+  }
+
+  .timing-bar {
+    display: block;
+    height: 0.45rem;
+    margin-top: 0.2rem;
+    border-radius: 0.15rem;
+    background: var(--global-divider-color);
+  }
+
+  .timing-bar::before {
+    content: "";
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--global-theme-color);
+    transform-origin: left center;
+    transform: scaleX(var(--speed));
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 220ms ease-out;
+    }
+  }
+
+  td:last-child .timing-bar::before {
+    background: var(--global-research-accent-color);
+  }
+
+  &:has([value="speedup"]:checked) .seconds,
+  &:has([value="seconds"]:checked) .speedup {
+    display: none;
+  }
+
+  &:has([value="seconds"]:checked) .timing-bar::before {
+    transform: scaleX(var(--time));
+  }
+}

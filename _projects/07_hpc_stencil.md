@@ -48,9 +48,13 @@ The slides report a separate ~33% improvement from non-temporal stores, which ke
 
 The solver divides the grid into rows for the OpenMP update. I initialized the grid with the same row schedule so each thread would first touch the memory it later uses, placing those pages near its own core.
 
-On one Leonardo node, I ran 200 iterations on a 25,000 × 25,000 grid. Spreading threads across the eight memory regions (`spread`) gave **7.83×** at eight threads. At 32 threads, `spread` took **8.83 s** and `close` took **19.47 s**. Both placements reached about **27.5×** the one-thread speed at 112 threads. That pattern is consistent with threads competing for memory bandwidth as each region fills up.
+At 32 threads, spreading work across the node’s memory regions (`spread`) took **8.83 s**. Keeping the threads close together (`close`) took **19.47 s**. By 112 threads both placements took about **5.6 s**, roughly 27.5 times faster than one thread.
 
-{% include figure.liquid path="assets/img/hpc_openmp_speedup.png" class="img-fluid rounded z-depth-1 my-3" alt="The spread placement scales faster at moderate thread counts. Both placements reach about 27.5 times the one-thread speed at 112 threads." zoomable=true zoom_original=true %}
+{% include openmp_comparison.liquid %}
+
+The widest relative gap came at 16 threads. With `close`, the same update took **3.5 times as long** as with `spread`. Adding threads sometimes slowed the solver down. With `spread`, runtime rose from 6.37 s at 56 threads to 7.48 s at 84 threads.
+
+My run notes record **200 iterations** for this comparison. The [benchmark script](https://github.com/Jac-Zac/HPC_Final_Project/blob/601e6bafe436257bfc2c062956b6b0a466269707/slurm_files/cineca/openmp_scaling#L13) sets 1,000 iterations by default.
 
 ## MPI
 

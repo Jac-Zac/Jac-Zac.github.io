@@ -1,0 +1,54 @@
+{% assign runs = site.data.openmp %}
+{% assign baseline = runs.first.spread | times: 1.0 %}
+{% assign shortest = baseline %}
+{% assign longest = baseline %}
+{% for run in runs %}
+  {% assign shortest = run.spread | times: 1.0 | at_most: shortest %}
+  {% assign shortest = run.close | times: 1.0 | at_most: shortest %}
+  {% assign longest = run.spread | times: 1.0 | at_least: longest %}
+  {% assign longest = run.close | times: 1.0 | at_least: longest %}
+{% endfor %}
+{% assign policies = 'spread,close' | split: ',' %}
+<figure class="timing-plot">
+  <fieldset>
+    <legend>OpenMP thread placement</legend>
+    <div class="metric-switch">
+      <label><input type="radio" name="metric" value="speedup" checked> Speedup</label>
+      <label><input type="radio" name="metric" value="seconds"> Elapsed time</label>
+    </div>
+    <p class="speedup">Each bar shows the speedup over one thread. Longer is faster.</p>
+    <p class="seconds">Each bar shows the time for the same grid in seconds. Shorter is faster.</p>
+    <table aria-label="OpenMP performance by thread count and placement">
+      <thead>
+        <tr>
+          <th scope="col">Threads</th>
+          <th scope="col">Spread</th>
+          <th scope="col">Close</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for run in runs %}
+          <tr>
+            <th scope="row">{{ run.threads }}</th>
+            {% for policy in policies %}
+              {% assign seconds = run[policy] | times: 1.0 %}
+              <td>
+                <span class="speedup">{{ baseline | divided_by: seconds | round: 2 }}×</span>
+                <span class="seconds">{{ seconds | round: 2 }} s</span>
+                <span
+                  class="timing-bar"
+                  style="--speed: {{ shortest | divided_by: seconds | round: 5 }}; --time: {{ seconds | divided_by: longest | round: 5 }}"
+                  aria-hidden="true"
+                ></span>
+              </td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </fieldset>
+  <figcaption class="caption">
+    One Leonardo node, 25,000 × 25,000 cells. The two columns share a linear scale starting at zero.
+    <a href="{{ '/assets/img/hpc_openmp_speedup.png' | relative_url }}">Original log–log plot</a>
+  </figcaption>
+</figure>
