@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
   <title id="title">Structured pruning accuracy across neuron sparsity</title>
   <desc id="desc">Uniform-crossover genetic search retains the highest test accuracy at severe neuron sparsity, reaching 80.26 percent at 85 percent sparsity.</desc>
   <style>

@@ -160,14 +160,17 @@
   <script src="{{ '/assets/js/tooltips-setup.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
-{% if site.enable_medium_zoom and content contains 'data-zoomable' %}
-  <!-- Medium Zoom JS -->
-  <script
-    defer
-    src="{{ site.third_party_libraries.medium_zoom.url.js }}"
-    integrity="{{ site.third_party_libraries.medium_zoom.integrity.js }}"
-    crossorigin="anonymous"
-  ></script>
+{% if site.enable_medium_zoom and content contains 'figure-zoom' %}
+  <dialog id="figure-viewer" aria-label="Figure viewer">
+    <div class="viewer-controls">
+      <button type="button" class="viewer-size">Actual size</button>
+      <a target="_blank" rel="noopener">Open image</a>
+      <form method="dialog">
+        <button autofocus>Close</button>
+      </form>
+    </div>
+    <div class="viewer-frame" role="region" aria-label="Enlarged figure" tabindex="0"></div>
+  </dialog>
   <script defer src="{{ '/assets/js/zoom.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 

@@ -36,10 +36,85 @@ ul.task-list input[type="checkbox"] {
 
 .figure-zoom {
   display: block;
+  cursor: zoom-in;
 
   &:focus-visible {
     outline: 2px solid var(--global-theme-color);
     outline-offset: 3px;
+  }
+}
+
+#figure-viewer {
+  padding: 0;
+  border: 0;
+  background: var(--global-bg-color);
+  color: var(--global-text-color);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+  }
+
+  .viewer-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--global-divider-color);
+    font-size: 0.9375rem;
+
+    a,
+    button {
+      border: none;
+      border-radius: 0.35rem;
+      color: var(--global-theme-color);
+      background: transparent;
+      font-size: inherit;
+      padding: 0.625rem;
+
+      &:hover,
+      &:focus-visible {
+        background: var(--global-theme-color-subtle);
+        text-decoration: none;
+      }
+    }
+
+    form button {
+      font-weight: 600;
+    }
+  }
+
+  &:has(.viewer-size[hidden]) .viewer-frame img {
+    cursor: default;
+  }
+
+  .viewer-frame {
+    display: flex;
+    flex: 1;
+    overflow: auto;
+    overscroll-behavior: contain;
+    outline-offset: -3px;
+    cursor: zoom-out;
+
+    img {
+      display: block;
+      flex: none;
+      margin: auto;
+      max-width: 100%;
+      max-height: 100%;
+      cursor: zoom-in;
+    }
+
+    &.actual-size img {
+      max-width: none;
+      max-height: none;
+      cursor: zoom-out;
+    }
   }
 }
 

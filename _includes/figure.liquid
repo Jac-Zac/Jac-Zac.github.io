@@ -63,10 +63,6 @@
       {% if include.title %}
         title="{{ include.title | escape }}"
       {% endif %}
-      {% if include.zoomable %}
-        data-zoomable
-        data-zoom-src="{{ zoom_url }}"
-      {% endif %}
       {% if include.loading %}
         loading="{{ include.loading }}"
       {% elsif site.lazy_loading_images %}

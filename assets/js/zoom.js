@@ -1,29 +1,59 @@
 (() => {
-  if (typeof mediumZoom !== "function") return;
+  const viewer = document.getElementById("figure-viewer");
+  if (!viewer?.showModal) return;
+  const frame = viewer.querySelector(".viewer-frame");
+  const original = viewer.querySelector("a");
+  const size = viewer.querySelector(".viewer-size");
 
-  const zoom = mediumZoom("[data-zoomable]", {
-    background: getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color") + "ee",
-  });
-  window.medium_zoom = zoom;
+  function setSize(actual) {
+    const image = frame.querySelector("img");
+    if (!image) return;
+    size.hidden = image.naturalWidth <= frame.clientWidth && image.naturalHeight <= frame.clientHeight;
+    if (size.hidden) actual = false;
+    frame.classList.toggle("actual-size", actual);
+    size.textContent = actual ? "Fit to screen" : "Actual size";
+    frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2;
+    frame.scrollTop = (frame.scrollHeight - frame.clientHeight) / 2;
+  }
 
-  // The library keeps the transition running if Escape is pressed during opening.
-  const closeZoom = () => zoom.close();
-  zoom.on("open", ({ target }) => {
-    const cancelOpening = ({ key }) => {
-      if (key === "Escape") target.addEventListener("medium-zoom:opened", closeZoom, { once: true });
-    };
-    document.addEventListener("keyup", cancelOpening);
-    target.addEventListener("medium-zoom:opened", () => document.removeEventListener("keyup", cancelOpening), { once: true });
-  });
-
-  document.querySelectorAll(".figure-zoom").forEach((link) => {
-    const image = link.querySelector("[data-zoomable]");
+  for (const link of document.querySelectorAll(".figure-zoom")) {
+    link.setAttribute("aria-haspopup", "dialog");
     link.addEventListener("click", (event) => {
-      event.stopPropagation();
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !image.complete || !image.naturalWidth) return;
-
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      zoom.toggle({ target: image });
+      const thumbnail = link.querySelector("img");
+      const image = new Image();
+      image.alt = thumbnail.alt;
+      image.src = thumbnail.currentSrc || thumbnail.src;
+      frame.replaceChildren(image);
+      original.href = link.href;
+      viewer.showModal();
+      setSize(false);
+
+      // Keep the thumbnail visible until the original has decoded.
+      const full = new Image();
+      full.alt = image.alt;
+      full.src = link.href;
+      full
+        .decode()
+        .then(() => {
+          if (image.parentElement !== frame) return;
+          image.replaceWith(full);
+          setSize(frame.classList.contains("actual-size"));
+        })
+        .catch(() => {
+          // The displayed preview and direct link are still usable.
+        });
     });
+  }
+
+  size.addEventListener("click", () => setSize(!frame.classList.contains("actual-size")));
+  frame.addEventListener("click", (event) => {
+    if (event.target === frame) viewer.close();
+    else size.click();
+  });
+  new ResizeObserver(() => setSize(frame.classList.contains("actual-size"))).observe(frame);
+  viewer.addEventListener("close", () => {
+    if (!viewer.open) frame.replaceChildren();
   });
 })();
