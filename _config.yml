@@ -301,6 +301,7 @@ external_links:
 imagemagick:
   enabled: true # enables responsive images for your site (recommended, see https://github.com/alshedivat/al-folio/issues/537)
   widths: # keep ascending; the last width is also used as the zoomed-in image
+    - 320
     - 480
     - 800
     - 1400

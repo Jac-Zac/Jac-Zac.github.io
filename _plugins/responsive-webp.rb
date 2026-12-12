@@ -13,7 +13,10 @@ module ResponsiveWebp
       settings = site.config.fetch('imagemagick', {})
       return unless settings['enabled'] && site.config['enable_publication_thumbnails']
 
-      edge = settings.fetch('widths').first
+      # Cover the 220px desktop column at double pixel density when possible.
+      widths = settings.fetch('widths').select(&:positive?)
+      edge = widths.find { |width| width >= 440 } || widths.last
+      return unless edge
       Dir.glob(site.in_source_dir(PREVIEWS, '*.webp')).each do |source|
         filename = "#{File.basename(source, '.webp')}-#{edge}.webp"
         target = site.in_dest_dir(PREVIEWS, filename)

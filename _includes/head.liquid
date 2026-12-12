@@ -40,12 +40,24 @@
       root.dataset.theme = mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
     })();
   </script>
+  {% if page.chart
+    or page.calendar
+    or page.mermaid
+    or page.code_diff
+    or page.giscus_comments
+    or site.enable_cookie_consent
+    or content contains 'jupyter-notebook-iframe-container'
+  %}
+    <script defer src="{{ '/assets/js/theme-widgets.js' | relative_url | bust_file_cache }}"></script>
+  {% endif %}
   <script defer src="{{ '/assets/js/theme.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
-<!-- Bootstrap & MDB -->
+<!-- Bootstrap -->
 <link rel="stylesheet" href="{{ '/assets/css/bootstrap.min.css' | relative_url | bust_file_cache }}">
-<link rel="stylesheet" href="{{ '/assets/css/mdb.min.css' | relative_url | bust_file_cache }}">
+{% if page.mdb %}
+  <link rel="stylesheet" href="{{ '/assets/css/mdb.min.css' | relative_url | bust_file_cache }}">
+{% endif %}
 
 {% if page.pretty_table %}
   <!-- Bootstrap Table -->

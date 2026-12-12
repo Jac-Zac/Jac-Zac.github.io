@@ -4,16 +4,21 @@
   const input = dialog.querySelector("input");
   const results = dialog.querySelector(".search-results");
   const status = dialog.querySelector('[role="status"]');
-  const groups = [...results.querySelectorAll("section")];
+  const groups = [...results.children];
   const items = [...results.querySelectorAll("a, button")];
-  const normalize = (text) =>
+  const tokens = (text) =>
     text
       .toLowerCase()
-      .replace(/[’']/g, "")
-      .replace(/[^\p{Letter}\d]+/gu, " ")
-      .trim();
-  const labels = items.map((item) => normalize(item.textContent));
-  const terms = items.map((item, i) => labels[i] + " " + normalize(item.dataset.keywords || ""));
+      .normalize("NFD")
+      .replace(/\p{Mark}|[’']/gu, "")
+      .replace(/\bc\+\+/g, "cpp")
+      .match(/[\p{Letter}\d]+/gu) || [];
+
+  const index = items.map((node) => {
+    const title = tokens(node.textContent);
+    return { node, title, words: [...title, ...tokens(node.dataset.keywords || "")] };
+  });
+  const vocabulary = new Set(index.flatMap((entry) => entry.words));
 
   const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
   trigger.querySelector("span").textContent = shortcut;
@@ -21,14 +26,19 @@
 
   let matches = items;
   function filter() {
-    const words = normalize(input.value).split(" ");
-    const includesAll = (text) => words.every((word) => text.includes(word));
-    const index = labels.some(includesAll) ? labels : terms;
-    matches = items.filter((item, i) => {
-      item.hidden = !includesAll(index[i]);
-      return !item.hidden;
-    });
-    for (const group of groups) group.hidden = !group.querySelector("a:not([hidden]), button:not([hidden])");
+    const query = tokens(input.value);
+    // Match whole words when possible, so SPAR doesn't also find "sparsity".
+    const includesAll = (words) => query.every((term) => (vocabulary.has(term) ? words.includes(term) : words.some((word) => word.startsWith(term))));
+
+    if (input.value.trim()) {
+      const hits = query.length ? index.filter((entry) => includesAll(entry.words)) : [];
+      hits.sort((a, b) => Number(includesAll(b.title)) - Number(includesAll(a.title)));
+      matches = hits.map(({ node }) => node.cloneNode(true));
+      results.replaceChildren(...matches);
+    } else {
+      results.replaceChildren(...groups);
+      matches = items;
+    }
     results.scrollTop = 0;
     status.textContent = matches.length ? "" : "No results. Try a project name or topic.";
   }

@@ -4,6 +4,7 @@ permalink: /cv/
 title: CV
 nav: true
 nav_order: 4
+search_terms: curriculum vitae resume skills education experience awards grants employment MSc BSc
 meta_description: Jacopo Zacchigna's CV, with research experience, education, publications and selected projects.
 ---
 

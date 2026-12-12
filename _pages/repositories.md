@@ -5,6 +5,7 @@ permalink: /repositories/
 title: Repositories
 meta_description: Code for Jacopo Zacchigna's projects, publications and website.
 nav: false
+nav_order: 6
 ---
 
 My [GitHub profile](https://github.com/{{ site.data.socials.github_username }}) lists my public repositories and recent contributions.

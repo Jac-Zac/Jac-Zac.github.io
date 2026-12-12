@@ -25,6 +25,10 @@ ul.task-list input[type="checkbox"] {
   text-align: center;
 }
 
+.z-depth-1 {
+  box-shadow: 0 1px 4px var(--global-divider-color);
+}
+
 // Caption
 
 .caption {
