@@ -221,6 +221,8 @@ ul.task-list input[type="checkbox"] {
 @media (min-width: 768px) {
   .about {
     grid-template-columns: minmax(0, 1fr) 30%;
+    // Keep spare height from a taller profile below the intro, not under the subtitle.
+    grid-template-rows: auto 1fr;
     column-gap: 1rem;
 
     > * {
