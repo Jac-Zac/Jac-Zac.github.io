@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
   <title id="title">Search convergence at 85 percent neuron sparsity</title>
   <desc id="desc">Uniform and two-point genetic algorithms continue improving to 81.37 and 79.71 percent validation accuracy, respectively, ahead of hill climbing and random search.</desc>
   <style>
