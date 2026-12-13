@@ -16,21 +16,6 @@ meta_description: Jacopo Zacchigna's CV, with research experience, education, pu
   </a>
 </div>
 
-{% include background.liquid detailed=true %}
-
-## Selected work
-
-- [Implicit Personalization]({% link _projects/01_implicit_personalization.md %}) explores which user traits a model represents and how steering affects its answers.
-- [Expert Pursuit]({% link _projects/02_moe_interpretability.md %}) tests whether the tokens that describe individual experts predict what changes when those experts are disabled.
-- [Self-Attention Kernels]({% link _projects/04_self_attention_kernels.md %}) compares my C++ and CUDA implementations with PyTorch.
-- I shared first authorship with Weiwei Liu on a [paper about extracting metadata from herbarium labels]({{ '/publications/' | relative_url }}#zacchigna2026herbarium) in _Plants_ (2026).
-
-## Grants and awards
-
-{% include news.liquid awards=true %}
-
-## Skills
-
-I work with Python, PyTorch, nnsight, Hugging Face, Inspect, C, C++, CUDA, OpenMP, MPI, Slurm, Docker and Linux.
-
-I speak Italian (native) and English (C1).
+<object data="{{ cv_pdf }}" type="application/pdf" aria-label="Jacopo Zacchigna’s CV" width="100%" height="900" style="border: 1px solid var(--global-divider-color); border-radius: 4px;">
+  <p><a href="{{ cv_pdf }}">Open CV (PDF)</a></p>
+</object>

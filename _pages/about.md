@@ -27,11 +27,9 @@ latest_posts:
 
 <div class="intro" markdown="1">
 
-I study how language model agents update their beliefs when they can see only part of their environment.
+I study how language model agents update their beliefs when they can see only part of their environment. For my master's thesis, I compare agents' forecasts with Bayesian estimates and train probes to recover those forecasts from the model's activations. I work on this with [Mario Giulianelli](https://glnmario.github.io/) and [Gabriele Sarti](https://gsarti.com/) as a [Parallax](https://parallx.ai/) Research Fellow.
 
-As a [Parallax](https://parallx.ai/) Research Fellow, I work with [Mario Giulianelli](https://glnmario.github.io/) and [Gabriele Sarti](https://gsarti.com/) on my master's thesis.
-
-At [SPAR](https://sparai.org/), I studied how models represent [fictional users]({% link _projects/01_implicit_personalization.md %}){: .research-link}. I've also analyzed [mixture-of-experts models]({% link _projects/02_moe_interpretability.md %}){: .research-link} and written [self-attention kernels]({% link _projects/04_self_attention_kernels.md %}){: .research-link} in C++ and CUDA.
+Before that, I trained probes at [SPAR](https://sparai.org/) to study how models represent [fictional users]({% link _projects/01_implicit_personalization.md %}){: .research-link}. I've also tested whether a few tokens can describe what each expert does in [mixture-of-experts models]({% link _projects/02_moe_interpretability.md %}){: .research-link}, and written [self-attention kernels]({% link _projects/04_self_attention_kernels.md %}){: .research-link} in C++ and CUDA.
 
 If you'd like to work together, <a href="mailto:{{ site.data.socials.email | encode_email }}">get in touch</a>.
 

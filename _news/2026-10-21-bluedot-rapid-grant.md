@@ -7,4 +7,4 @@ award: true
 sitemap: false
 ---
 
-[BlueDot Impact](https://bluedot.org/grants/rapid) awarded us a **$6,000 Rapid Grant** to study how language model agents form beliefs from partial observations of a simulated network.
+We received a **$6,000 [BlueDot Impact Rapid Grant](https://bluedot.org/grants/rapid)** to study how language model agents form beliefs.
