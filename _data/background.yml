@@ -24,7 +24,7 @@ experience:
     organization: UCL Linguistics
     years: 2026–present
     dates: Oct 2026–present
-    description: As a Parallax Research Fellow, I study what language model agents infer about a partially observed network. I integrated the NASim simulator with Inspect AI and built a viewer to replay agent decisions.
+    description: As a Parallax Research Fellow, I integrated the NASim network simulator with Inspect AI to study how agents update their beliefs from partial observations.
   - title: Research Fellow
     icon: flask
     organization: SPAR

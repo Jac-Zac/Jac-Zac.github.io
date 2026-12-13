@@ -4,9 +4,6 @@
     class="contact-icons"
   {% endunless %}
 >
-  <a href="{{ socials.cv_pdf | relative_url }}" title="CV (PDF)" aria-label="CV (PDF)">
-    {% if include.search %}CV (PDF){% else %}<i class="fa-solid fa-file-pdf" aria-hidden="true"></i>{% endif %}
-  </a>
   <a href="mailto:{{ socials.email | encode_email }}" title="Email" aria-label="Email">
     {% if include.search %}Email{% else %}<i class="fa-solid fa-envelope" aria-hidden="true"></i>{% endif %}
   </a>

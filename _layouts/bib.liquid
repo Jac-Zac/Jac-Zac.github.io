@@ -209,6 +209,20 @@
       {% if entry.website %}
         <a href="{{ entry.website }}" class="resource-link">Website</a>
       {% endif %}
+      {% if entry.abstract %}
+        <details name="paper-{{ entry.key }}">
+          <summary class="resource-link">Abstract</summary>
+          <div class="paper-panel">{{ entry.abstract }}</div>
+        </details>
+      {% endif %}
+      {% if entry.bibtex_show %}
+        <details name="paper-{{ entry.key }}">
+          <summary class="resource-link" aria-label="Cite this paper (BibTeX)">Cite</summary>
+          <div class="paper-panel">
+            <pre class="bibtex"><code>{{ entry.bibtex | hideCustomBibtex | strip | escape }}</code></pre>
+          </div>
+        </details>
+      {% endif %}
     </div>
     {% if site.enable_publication_badges %}
       {% assign entry_has_altmetric_badge = false %}
@@ -315,18 +329,6 @@
       <details>
         <summary>{{ entry.award_name | default: 'Award' }}</summary>
         {{ entry.award | markdownify }}
-      </details>
-    {% endif %}
-    {% if entry.abstract %}
-      <details>
-        <summary>Abstract</summary>
-        <p>{{ entry.abstract }}</p>
-      </details>
-    {% endif %}
-    {% if entry.bibtex_show %}
-      <details>
-        <summary>Cite this paper (BibTeX)</summary>
-        <pre class="bibtex"><code>{{ entry.bibtex | hideCustomBibtex | strip | escape }}</code></pre>
       </details>
     {% endif %}
     {% if entry.video and site.enable_video_embedding %}

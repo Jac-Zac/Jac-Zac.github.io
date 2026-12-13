@@ -4,7 +4,7 @@ permalink: /cv/
 title: CV
 nav: true
 nav_order: 4
-search_terms: curriculum vitae resume skills education experience awards grants employment MSc BSc
+search_terms: curriculum vitae resume PDF skills education experience awards grants employment MSc BSc
 meta_description: Jacopo Zacchigna's CV, with research experience, education, publications and selected projects.
 ---
 
@@ -14,7 +14,6 @@ meta_description: Jacopo Zacchigna's CV, with research experience, education, pu
   <a class="resource-link primary" href="{{ cv_pdf }}" download>
     <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download CV (PDF)
   </a>
-  <a class="resource-link" href="{{ cv_pdf }}">Open PDF</a>
 </div>
 
 {% include background.liquid detailed=true %}

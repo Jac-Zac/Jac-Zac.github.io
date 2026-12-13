@@ -77,32 +77,58 @@
     .links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.525rem;
-      margin: 1rem 0;
-    }
+      gap: 0.45rem;
+      margin-top: 0.75rem;
 
-    details {
-      border-top: 1px solid var(--global-divider-color);
-
-      &:last-child {
-        border-bottom: 1px solid var(--global-divider-color);
+      .resource-link {
+        padding-inline: clamp(0.35rem, 8vw - 1.25rem, 0.75rem);
       }
-    }
 
-    summary {
-      padding: 0.65rem 0;
-      color: var(--global-theme-color);
-      font-weight: 400;
-      cursor: pointer;
-      list-style: disclosure-closed inside;
+      summary {
+        cursor: pointer;
+        list-style: none;
 
-      &:hover {
-        color: var(--global-link-hover-color);
+        &::-webkit-details-marker {
+          display: none;
+        }
+
+        &::after {
+          content: "";
+          width: 0.45em;
+          height: 0.45em;
+          border: solid currentColor;
+          border-width: 0 1.5px 1.5px 0;
+          transform: translateY(-0.1em) rotate(45deg);
+        }
       }
-    }
 
-    details[open] summary {
-      list-style-type: disclosure-open;
+      details[open] {
+        flex-basis: 100%;
+        min-width: 0;
+
+        summary {
+          background: var(--global-theme-color-subtle);
+
+          &::after {
+            transform: translateY(0.1em) rotate(225deg);
+          }
+        }
+      }
+
+      // Keep the controls in place and put the open panel below the whole row.
+      @supports selector(details::details-content) {
+        details[open],
+        details[open]::details-content {
+          display: contents;
+        }
+      }
+
+      .paper-panel {
+        order: 1;
+        flex: 0 0 100%;
+        min-width: 0;
+        margin-top: 0.5rem;
+      }
     }
 
     pre.bibtex {
