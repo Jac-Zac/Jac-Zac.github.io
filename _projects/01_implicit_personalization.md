@@ -3,10 +3,10 @@ layout: page
 title: Implicit Personalization
 description: Can we read a fictional user’s traits from a model’s activations? Does steering those activations change its answers?
 search_terms: SPAR personas probes Gemma Llama steering SynthPersona
-img: assets/img/persona_steering.svg
-img_width: 480
-img_height: 270
-img_alt: In Gemma 3 27B, steering raised the probability of expected answers for college-educated personas from 30% to 32% and lowered it for the other group from 22% to 19%.
+img: assets/img/implicit_personalization.png
+img_width: 1632
+img_height: 1007
+img_alt: PCA of layer 40 persona vectors coloured by age. Older personas cluster on the left and younger personas on the right.
 importance: 1
 category: Mechanistic Interpretability
 report: https://library.sparai.org/reports/monitoring-and-attributing-implicit-personalization-in-conversational-agents-0zgx2q/

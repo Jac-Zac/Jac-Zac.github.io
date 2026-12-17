@@ -402,6 +402,11 @@ ul.task-list input[type="checkbox"] {
     object-fit: cover;
   }
 
+  // Hide the animation controls in the static layer 40 plot.
+  .card-img-top[src$="/implicit_personalization.png"] {
+    clip-path: inset(7% 0 5.4%);
+  }
+
   .project-thumbnail-padded .card-img-top {
     padding: 0.65rem;
     object-fit: contain;
